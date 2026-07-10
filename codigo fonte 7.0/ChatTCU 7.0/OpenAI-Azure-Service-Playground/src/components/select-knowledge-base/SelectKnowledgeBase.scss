@@ -1,0 +1,84 @@
+.select-knowledge-base {
+    &__contador-especialista {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        margin-right: -10px;
+        align-content: flex-start;
+        flex-wrap: wrap;
+
+        @media screen and (max-width: 500px) {
+            flex-direction: column;
+        }
+    }
+
+    &__especialista {
+        margin-bottom: 4px !important;
+        box-shadow: unset !important;
+        cursor: pointer;
+        .App-dark & {
+            background-color: unset !important;
+        }
+
+        &-chip {
+            background-color: #f1f5fa !important;
+            padding: 12px 8px !important;
+            margin-bottom: 8px !important;
+            border-radius: 8px !important;
+            border: 1px solid #4460f1 !important;
+
+            &:hover {
+                background-color: #f4f4f4 !important;
+            }
+
+            .App-dark & {
+                color: #88a6ff !important;
+                background-color: #212428 !important;
+            }
+
+            & > span {
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+                font-size: 12px;
+                font-weight: 500;
+                color: #4460f1;
+
+                .App-dark & {
+                    color: #cecece;
+                }
+            }
+
+            span.MuiChip-avatar {
+                color: #4460f1 !important;
+                font-size: 18px;
+                width: 18px;
+                display: flex;
+                align-items: center;
+                padding: 0 !important;
+                margin: 0 !important;
+
+                .App-dark & {
+                    color: #88a6ff !important;
+                }
+            }
+
+            & :nth-child(3) {
+                color: #4460f1 !important;
+
+                .App-dark & {
+                    color: #88a6ff !important;
+                }
+            }
+
+            & > svg {
+                font-size: 12px !important;
+                margin: 0 !important;
+                border-radius: 50% !important;
+
+                & > g {
+                    box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.43) !important;
+                }
+            }
+        }
+    }
+}

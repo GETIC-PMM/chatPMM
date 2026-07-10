@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chattcu-backend
+  namespace: openai-azure
+  labels:
+    app: openai-azure
+    tier: backend
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: openai-azure
+      tier: backend
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: openai-azure
+        tier: backend
+    spec:
+      # Fixa o pod no worker, onde a imagem foi importada no containerd.
+      nodeSelector:
+        kubernetes.io/hostname: k8s-worker-01
+      containers:
+        - name: chattcu-backend
+          # Imagem importada localmente no containerd do k3s (docker save + ctr import).
+          # Ajuste a tag conforme a versão que você buildar.
+          image: docker.io/library/chattcu-backend:1.0.0
+          imagePullPolicy: Never   # usa a imagem local, não tenta baixar de registry
+          ports:
+            - name: app-port
+              containerPort: 8000
+          env:
+            - name: PROFILE
+              value: dev
+          # Todas as demais variáveis vêm de dois Secrets (criados no guia):
+          #  - chattcu-backend-env : config + auth (a partir do .env.local)
+          #  - chattcu-azure-sp    : credenciais do Service Principal p/ Key Vault
+          envFrom:
+            - secretRef:
+                name: chattcu-backend-env
+            - secretRef:
+                name: chattcu-azure-sp
+          resources:
+            requests:
+              cpu: 50m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          livenessProbe:
+            httpGet:
+              path: /api/health/check
+              port: app-port
+            initialDelaySeconds: 30
+            failureThreshold: 6
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /api/health/check
+              port: app-port
+            initialDelaySeconds: 30
+            failureThreshold: 6
+            periodSeconds: 10
+            timeoutSeconds: 2

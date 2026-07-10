@@ -1,0 +1,136 @@
+.situacao-modal {
+    .MuiDialog-paper {
+        .App-dark & {
+            background-color: var(--cor-cinza-50) !important;
+        }
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        gap: 1rem;
+    }
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__title {
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        margin: 0 !important;
+
+        .App-dark & {
+            color: var(--cor-texto-primario) !important;
+        }
+    }
+
+    &__close-btn {
+        .App-dark & {
+            color: var(--cor-texto-terciario) !important;
+        }
+
+        .icon-x {
+            font-size: 18px;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__description {
+        color: #666;
+        font-size: 13px;
+
+        .App-dark & {
+            color: var(--cor-texto-terciario) !important;
+        }
+    }
+
+    &__radio-group {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    &__radio-option {
+        margin: 0 !important;
+        flex: 1 1 auto;
+
+        .MuiFormControlLabel-label {
+            font-size: 14px;
+            font-weight: 400;
+
+            .App-dark & {
+                color: var(--cor-texto-secundario) !important;
+            }
+        }
+    }
+
+    &__nota-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__nota-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #2d2d2f;
+
+        .App-dark & {
+            color: var(--cor-texto-primario) !important;
+        }
+    }
+
+    &__nota-input {
+        .MuiOutlinedInput-root {
+            border-radius: 6px;
+
+            .App-dark & {
+                background-color: var(--cor-cinza-100) !important;
+                color: var(--cor-texto-primario) !important;
+
+                fieldset {
+                    border-color: var(--cor-cinza-300) !important;
+                }
+
+                &:hover fieldset {
+                    border-color: var(--cor-cinza-400) !important;
+                }
+            }
+        }
+
+        .App-dark & {
+            .MuiInputBase-input {
+                color: var(--cor-texto-primario) !important;
+            }
+        }
+    }
+
+    &__actions {
+        padding: 16px 20px !important;
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+
+        button {
+            text-transform: none !important;
+            padding: 8px 20px !important;
+        }
+    }
+}

@@ -1,0 +1,139 @@
+[project]
+name = "chattcu"
+version = "0.1.0"
+description = "Libs para o ChatTCU"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiohttp~=3.12",
+    "azure-ai-projects==2.0.0b3",
+    "azure-identity~=1.23",
+    "azure-keyvault-secrets~=4.10",
+    "azure-search-documents~=11.5",
+    "azure-storage-blob~=12.25",
+    "black>=25.12.0",
+    "boto3~=1.39.8",
+    "cachetools~=5.5",
+    "config-client~=1.4",
+    "diskcache>=5.6.3",
+    "fastapi[standard]~=0.115.14",
+    "google-genai~=1.52.0",
+    "hvac~=2.3",
+    "langchain~=0.3.26",
+    "langchain-aws~=0.2.28",
+    "langchain-community~=0.3.27",
+    "langchain-core~=0.3.69",
+    "langchain-experimental~=0.3.4",
+    "langchain-google-vertexai~=2.0.27",
+    "langchain-mcp-adapters>=0.1.9",
+    "langchain-openai~=0.3.28",
+    "langchain-unstructured~=0.1.6",
+    "langgraph~=0.5.3",
+    "langgraph-checkpoint~=2.1.1",
+    "langgraph-checkpoint-mongodb~=0.1.4",
+    "langgraph-prebuilt~=0.5.2",
+    "langgraph-sdk~=0.1.73",
+    "motor~=3.7",
+    "openai~=2.17.0",
+    "openpyxl~=3.1",
+    "orjson~=3.10",
+    "opentelemetry-api>=1.40,<1.41",
+    "opentelemetry-exporter-otlp>=1.40,<1.41",
+    "opentelemetry-instrumentation>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-asgi>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-dbapi>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-django>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-fastapi>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-flask>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-psycopg2>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-redis>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-requests>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-urllib>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-logging>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-urllib3>=0.61b0,<0.62",
+    "opentelemetry-instrumentation-wsgi>=0.61b0,<0.62",
+    "opentelemetry-resource-detector-azure~=0.1.5",
+    "opentelemetry-sdk>=1.40,<1.41",
+    "opentelemetry-semantic-conventions>=0.61b0,<0.62",
+    "opentelemetry-util-http>=0.61b0,<0.62",
+    "overrides~=7.7",
+    "pdfplumber~=0.11.7",
+    "pydantic-settings~=2.9",
+    "pydub~=0.25.1",
+    "pyjwt~=2.10",
+    "pymongo~=4.11",
+    "pymupdf~=1.26",
+    "pypdf~=5.6",
+    "pypdf2~=3.0",
+    "pytest-xdist>=3.8.0",
+    "python-docx~=1.1",
+    "redis~=5.2",
+    "setuptools~=80.0",
+    "structlog>=25.5.0",
+    "tiktoken~=0.9.0",
+    "tornado>=6.5.5",
+    "traceloop-sdk~=0.50",
+    "unstructured[csv,docx,xlsx]~=0.17.2",
+    "yt-dlp==2025.12.8",
+]
+
+[dependency-groups]
+dev = [
+    "aioresponses>=0.7.8",
+    "diskcache>=5.6.3",
+    "hypothesis>=6.135.16",
+    "poethepoet>=0.36.0",
+    "pre-commit>=4.2.0",
+    "pylint>=3.3.7",
+    "pytest>=8.4.1",
+    "pytest-asyncio>=1.0.0",
+    "pytest-cov>=6.2.1",
+    "pytest-dotenv>=0.5.2",
+    "pytest-mock>=3.14.1",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.12.2",
+]
+
+[tool.basedpyright]
+reportMissingParameterType = false
+reportUnknownMemberType = false
+reportUnknownParameterType = false
+reportUnknownVariableType = false
+reportMissingTypeStubs = false
+
+[tool.poe.tasks.check-lint-format]
+help = "Identifica os problemas de linting e formatação"
+sequence = [
+  {cmd = "ruff format . --check"},
+  {cmd = "ruff check ."},
+]
+
+[tool.poe.tasks.fix-lint-format]
+help = "Corrige, onde possível, os problemas de linting e foramtação"
+sequence = [
+  {cmd = "ruff format ."},
+  {cmd = "ruff check . --fix --show-fixes"},
+]
+
+[tool.poe.tasks.install-all-packages]
+help = "Instala todos os pacotes"
+cmd = "uv sync --all-packages"
+
+[tool.poe.tasks.test]
+help = "Executa os testes"
+cmd = "pytest -vv"
+
+[tool.ruff.format]
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "F", # Pyflakes
+    "I", # isort
+]
+fixable = ["ALL"]
+ignore = ["F403", "F405", "F601", "F811", "F821", "F841"]
+
+[tool.uv.build-backend]
+namespace = true

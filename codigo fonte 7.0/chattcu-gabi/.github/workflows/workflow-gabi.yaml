@@ -1,0 +1,114 @@
+name: CI/CD Pipeline
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+env:
+  REGISTRY_HOST: registry.rancher.tcu.gov.br
+  IMAGE_NAME: registry.rancher.tcu.gov.br/aplicacoes/chattcu-gabi
+  MODULE_NAME: backend
+  PROJECT_NAME: chattcu-gabi
+  NAMESPACE: openai-azure
+
+jobs:
+  checa-codigo-e-efetua-build:
+    name: Validação de Código e Efetua build e push da imagem
+    runs-on: aks-runner
+    outputs:
+      docker-tag: ${{ steps.meta.outputs.tags }}
+      git-hash: ${{ steps.set-env.outputs.git-hash }}
+      committer-name: ${{ steps.set-env.outputs.committer-name }}
+      committer-email: ${{ steps.set-env.outputs.committer-email }}
+      committer-comment: ${{ steps.set-env.outputs.committer-comment }}
+    steps:
+      - name: Executa o checkout
+        uses: actions/checkout@v4
+
+      - name: Definir variáveis de ambiente
+        id: set-env
+        run: |
+          echo "git-hash=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+          echo "committer-name=$(git show -s --pretty=%an)" >> $GITHUB_OUTPUT
+          echo "committer-email=$(git show -s --format=%ae)" >> $GITHUB_OUTPUT
+          echo "committer-comment=$(git show -s --pretty=%B)" >> $GITHUB_OUTPUT
+
+      - name: Login no Harbor Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY_HOST }}
+          username: ${{ vars.HARBOR_USER }}
+          password: ${{ secrets.USR_HARBOR_JENKINS_PW }}
+
+      - name: Constrói metadados da imagem
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE_NAME }}-${{ env.MODULE_NAME }}
+          tags: |
+            type=sha
+
+      - name: Executa o build e push da imagem
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-para-o-rancher:
+    name: Deploy nos Ambientes
+    needs: checa-codigo-e-efetua-build
+    runs-on: aks-runner
+    strategy:
+      matrix:
+        include:
+          - env: dev
+            ambiente: desenvol
+            deployment_name: chattcu-gabi-backend-deploy
+            kubeconfig_secret: KUBE_CONFIG_DESENVOL
+          - env: prod
+            ambiente: producao
+            deployment_name: chattcu-gabi-backend-deploy
+            kubeconfig_secret: KUBE_CONFIG_PRODUCAO
+          - env: aceite
+            ambiente: aceite
+            deployment_name: chattcu-gabi-backend-deploy
+            kubeconfig_secret: KUBE_CONFIG_ACEITE
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: latest
+
+      - uses: Azure/k8s-set-context@v4
+        with:
+          kubeconfig: ${{ secrets[matrix.kubeconfig_secret] }}
+
+      - name: Preparar manifests com substituições
+        run: |
+          mkdir -p manifests
+          sed "s/\${tag-imagem-docker}/${{ needs.checa-codigo-e-efetua-build.outputs.git-hash }}/g" k8s/${{ matrix.env }}-${{ env.PROJECT_NAME }}-deploy.yaml | \
+          sed "s~\${image-name}~${{ env.IMAGE_NAME }}~g" | \
+          sed "s/\${module-name}/${{ env.MODULE_NAME }}/g" | \
+          sed "s/\${profile}/${{ matrix.env }}/g" > manifests/${{ matrix.env }}-deploy.yaml
+          cp k8s/${{ matrix.env }}-${{ env.PROJECT_NAME }}-svc.yaml manifests/
+          sed "s/\${ambiente}/${{ matrix.ambiente }}/g" k8s/${{ matrix.env }}-${{ env.PROJECT_NAME }}-ing.yaml > manifests/${{ matrix.env }}-ing.yaml
+          cp k8s/${{ matrix.env }}-${{ env.PROJECT_NAME }}-ns.yaml manifests/
+
+      - name: Deploy no ambiente ${{ matrix.env }}
+        uses: Azure/k8s-deploy@v5
+        with:
+          namespace: ${{ env.NAMESPACE }}
+          images: ${{ needs.checa-codigo-e-efetua-build.outputs.docker-tag }}
+          manifests: manifests/
+
+      - name: Verificar rollout
+        run: |
+          kubectl rollout status deployment.apps/${{ matrix.deployment_name }} --timeout 20m -n ${{ env.NAMESPACE }}

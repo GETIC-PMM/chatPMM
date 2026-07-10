@@ -1,0 +1,301 @@
+@use "../../../components/sass/mixins" as *;
+
+@media screen and (max-width: 500px) {
+    .parts-process {
+        min-width: 92%;
+    }
+}
+
+.agente-voto {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 66px);
+    margin: 0 auto;
+    overflow-y: visible !important;
+
+    @media screen and (max-width: 1440px) {
+        width: 100%;
+        margin: 0;
+    }
+
+    &__teams {
+        padding: 0 !important;
+
+        @media screen and (min-width: 900px) {
+            padding-top: 1rem !important;
+        }
+
+        .panel__img-logo {
+            @media screen and (max-width: 500px) {
+                margin-top: 0;
+            }
+        }
+
+        .toolbar-ajuste {
+            display: none;
+        }
+
+        @include inteams;
+    }
+
+    &__scroll {
+        height: 100%;
+        overflow-y: auto;
+        width: 100%;
+        @include barra-de-rolagem;
+    }
+
+    &__container {
+        padding: 1rem;
+        margin: 0 auto;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        max-width: 850px;
+
+        & .message {
+            &__box-paragrafo-chattcu {
+                width: 100%;
+                @media screen and (max-width: 1280px) {
+                    max-width: 98%;
+                }
+                @media screen and (max-width: 636px) {
+                    width: 100%;
+                }
+                @media screen and (max-width: 826px) {
+                    width: 95%;
+                }
+            }
+
+            &__avatar-chattcu {
+                width: 30px;
+                height: 30px;
+                display: flex;
+                justify-content: center !important;
+                align-items: center !important;
+                padding-bottom: 0px !important;
+
+                & .icon-chat-bot {
+                    font-size: 24px;
+                    color: #4460f1;
+
+                    .App-dark & {
+                        color: #fff;
+                    }
+                }
+            }
+
+            &__box-paragrafo {
+                max-width: 100%;
+            }
+
+            &__box-avatar-text-chattcu {
+                max-width: 100%;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            padding-bottom: 0px;
+        }
+
+        @media screen and (max-width: 512px) {
+            padding: 24px 12px;
+            padding-top: 0px;
+            gap: 12px;
+        }
+
+        @media (min-width: 1024px) and (max-width: 1366px) {
+            max-width: 850px;
+        }
+    }
+
+    &__selects-box {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__selects {
+        display: flex;
+        justify-self: flex-end;
+    }
+
+    &__button-select-style {
+        &.MuiButton-root {
+            color: #2d2d2f;
+            background-color: #fff;
+            border: 1.5px solid #949495;
+
+            .App-dark & {
+                background-color: #2f2f2f;
+                color: #e3e3e3;
+                border: 1px solid #ccc;
+            }
+        }
+    }
+
+    &__container-pesquisa {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    &__status {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .message-box__botao-rolagem {
+        background-color: #f6f7fe !important;
+        color: #4460f1 !important;
+        box-shadow: none !important;
+    }
+
+    &__botao-desarquivar {
+        padding: 1rem;
+        width: 100%;
+        margin: 1rem;
+
+        @media screen and (max-width: 600px) {
+            margin: 0px;
+        }
+
+        &-button {
+            height: 40px !important;
+            text-transform: unset !important;
+            font-weight: 400 !important;
+            border-radius: 8px !important;
+
+            .icon-unarchive {
+                font-size: 16px !important;
+            }
+        }
+    }
+
+    &__mensagem-atencao {
+        color: #767676;
+        text-align: center;
+        font-size: 12px;
+        line-height: normal;
+        padding: 0.5rem 0;
+    }
+
+    &__shared-actions {
+        align-self: center;
+        padding: 1rem;
+        width: 100%;
+        margin: 1rem;
+
+        &__botao-fechar {
+            margin-right: 8px !important;
+            text-transform: unset !important;
+        }
+
+        &__botao-ir-para-o-chat {
+            height: 40px !important;
+            text-transform: unset !important;
+            font-weight: 400 !important;
+            border-radius: 8px !important;
+        }
+    }
+
+    &__avatar-titulo {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 1rem;
+        background-color: rgba(241, 245, 250, 0.7607843137);
+        padding: 1rem;
+        border-radius: 8px;
+
+        .App-dark & {
+            background-color: #2f2f2f !important;
+        }
+
+        @media screen and (max-width: 600px) {
+            gap: 12px;
+        }
+    }
+
+    &__header {
+        width: 100%;
+        padding: 1rem 1rem 0 1rem;
+        max-width: 850px;
+        margin: 0 auto;
+
+        @media screen and (max-width: 600px) {
+            padding: 1rem;
+        }
+
+        &__avatar-titulo {
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            gap: 1.25rem;
+
+            @media screen and (max-width: 600px) {
+                gap: 12px;
+            }
+        }
+    }
+
+    &__avatar-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 45px;
+
+        & .icon-chat-bot {
+            font-size: 32px;
+            color: #4460f1;
+
+            .App-dark & {
+                color: #fff;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            min-height: 28px;
+        }
+    }
+
+    &__box-titulo {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+
+        &__title {
+            font-weight: 500 !important;
+            font-size: 18px !important;
+            color: var(--cor-texto-primario);
+
+            @media screen and (max-width: 600px) {
+                font-size: 16px !important;
+            }
+
+            .App-dark & {
+                color: #e3e3e3;
+            }
+        }
+
+        &__subtitle {
+            color: var(--cor-texto-secundario) !important;
+            font-weight: 400 !important;
+            font-size: 14px !important;
+            text-align: left !important;
+
+            @media screen and (max-width: 600px) {
+                font-size: 11px !important;
+            }
+
+            .App-dark & {
+                color: #b0b0b0 !important;
+            }
+        }
+    }
+}

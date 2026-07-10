@@ -1,0 +1,174 @@
+@use "../sass/mixins" as *;
+
+/* ==========================================================================
+   # HEADER
+   ========================================================================== */
+.header {
+    background-color: white !important;
+    box-shadow: 0px 4px 8px 0px rgba(45, 45, 47, 0.1) !important;
+    border-radius: unset !important;
+
+    .App-dark & {
+        background-color: #171717 !important;
+        border-bottom: none !important;
+    }
+
+    &__notification .MuiBadge-badge {
+        background-color: #c61010;
+        height: 14px;
+        min-width: 14px;
+        border-radius: 50%;
+        border: 1px solid white;
+        top: 10px;
+        right: 12px;
+    }
+
+    &__itens {
+        justify-content: space-between;
+        padding: 0 1rem;
+
+        @media screen and (max-width: 500px) {
+            padding: 0;
+        }
+    }
+
+    &__item-left {
+        display: flex;
+        align-items: center;
+
+        & .icon-menu {
+            font-size: 18px;
+            .App-dark & {
+                color: #cecece;
+            }
+        }
+    }
+
+    &__titulo {
+        color: #2d2d2e !important;
+        font-size: 20px !important;
+        font-weight: 500 !important;
+        line-height: 24px !important;
+        text-decoration: none !important;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+
+    .MuiAvatar-circular {
+        color: #49494b !important;
+        background-color: #b6b6b7 !important;
+        font-weight: 600;
+        font-size: 14px !important;
+        border: 2px solid #ebebeb;
+
+        .App-dark & {
+            background-color: #323232 !important;
+            color: #fff !important;
+        }
+    }
+
+    &__dark-login {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        .button-icon-info,
+        .button-icon-dashboard {
+            @media screen and (max-width: 1200px) {
+                display: none !important;
+            }
+        }
+
+        .icon-bell,
+        .icon-settings,
+        .icon-dashboard,
+        .icon-contact-us,
+        .icon-help,
+        .icon-onboarding-tour {
+            color: #2d2d2e;
+            font-size: 20px;
+
+            .App-dark & {
+                color: #ececec !important;
+            }
+        }
+
+        .dark-mode__icon > svg {
+            font-size: 20px;
+        }
+    }
+
+    &__icon-menu {
+        .App-dark & {
+            color: #ececec;
+        }
+    }
+}
+
+.logo {
+    background-image: url(../../assets/imagens/logo-chat-tcu.svg);
+    background-size: contain;
+    width: 140px;
+    height: 30px;
+    background-repeat: no-repeat;
+
+    .App-dark & {
+        background-image: url(../../assets/imagens/logo-chat-tcu-dark.svg);
+    }
+
+    @media screen and (max-width: 360px) {
+        background-image: url(../../assets/imagens/logo.svg) !important;
+        width: 50px;
+    }
+
+    @media screen and (max-width: 540px) {
+        background-image: url(../../assets/imagens/logo.svg) !important;
+        width: 50px;
+    }
+}
+.avatar-menu {
+    &__icon {
+        font-size: 14px;
+        font-size: #2d2d2f;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+
+        .icon-logout {
+            font-size: 18px;
+            color: #2d2d2f;
+        }
+
+        .MuiListItemIcon-root {
+            min-width: 24px !important;
+        }
+    }
+}
+
+.header__admin-badge .MuiBadge-badge {
+    /* Cor e fundo (herda cor dos ícones) */
+    background-color: transparent !important;
+    color: #2d2d2e !important;
+    border: none !important;
+
+    /* Estilo para Modo Escuro */
+    .App-dark & {
+        color: #ececec !important;
+    }
+
+    /* Tamanho e formato */
+    font-size: 10px !important;
+    font-weight: 500;
+    height: auto;
+    min-width: unset;
+    padding: 0 4px;
+
+    /* Posição (ajuste 'top' e 'right' conforme a necessidade ) */
+    top: 18px !important;
+    right: 17px !important;
+
+    border-radius: 4px !important;
+}

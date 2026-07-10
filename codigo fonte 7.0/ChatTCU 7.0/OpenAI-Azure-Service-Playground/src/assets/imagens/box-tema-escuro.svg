@@ -1,0 +1,36 @@
+<svg width="119" height="85" viewBox="0 0 119 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_497_13815" fill="white">
+<path d="M0 2C0 0.89543 0.895431 0 2 0H117C118.105 0 119 0.895431 119 2V85H0V2Z"/>
+</mask>
+<path d="M0 2C0 0.89543 0.895431 0 2 0H117C118.105 0 119 0.895431 119 2V85H0V2Z" fill="#BACAD2"/>
+<path d="M0 0H119H0ZM119 85H0H119ZM0 85V0V85ZM117 0C118.657 0 120 1.34315 120 3V85H118V2C118 0.895431 117.552 0 117 0Z" fill="#EBEBEB" mask="url(#path-1-inside-1_497_13815)"/>
+<g clip-path="url(#clip0_497_13815)">
+<rect width="113" height="79" transform="translate(6 6)" fill="#2D2D2F"/>
+<rect width="113" height="10" transform="translate(6 6)" fill="#2D2D2F"/>
+<circle cx="12" cy="11" r="2" fill="#C04B4B"/>
+<circle cx="18" cy="11" r="2" fill="#FFC72E"/>
+<circle cx="24" cy="11" r="2" fill="#68C99A"/>
+<g clip-path="url(#clip1_497_13815)">
+<path d="M34.75 8.75H31.25C30.9739 8.75 30.75 8.97386 30.75 9.25V12.75C30.75 13.0261 30.9739 13.25 31.25 13.25H34.75C35.0261 13.25 35.25 13.0261 35.25 12.75V9.25C35.25 8.97386 35.0261 8.75 34.75 8.75Z" stroke="#49494B" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32.25 8.75V13.25" stroke="#49494B" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M41.4583 11.0002C41.4583 10.946 41.4792 10.8939 41.5188 10.8523L42.9771 9.39395C43.0583 9.3127 43.1896 9.3127 43.2708 9.39395C43.3521 9.4752 43.3521 9.60645 43.2708 9.6877L41.9604 10.9981L43.2708 12.3085C43.3521 12.3898 43.3521 12.521 43.2708 12.6023C43.1896 12.6835 43.0583 12.6835 42.9771 12.6023L41.5188 11.1481C41.4771 11.1064 41.4583 11.0544 41.4583 11.0002Z" fill="#49494B"/>
+<path d="M49.3333 11.0002C49.3333 11.0544 49.3125 11.1064 49.2729 11.1481L47.8146 12.6064C47.7333 12.6877 47.6021 12.6877 47.5208 12.6064C47.4396 12.5252 47.4396 12.3939 47.5208 12.3127L48.8313 11.0023L47.5188 9.68978C47.4375 9.60853 47.4375 9.4752 47.5188 9.39395C47.6 9.3127 47.7333 9.3127 47.8146 9.39395L49.2729 10.8523C49.3146 10.8939 49.3333 10.946 49.3333 11.0002Z" fill="#49494B"/>
+<rect width="56" height="69" transform="translate(6 16)" fill="#2D2D2F"/>
+<rect width="48" height="9.25" transform="translate(10 20)" fill="#4460F1"/>
+<rect width="48" height="9.25" transform="translate(10 35.25)" fill="#717172"/>
+<rect width="48" height="9.25" transform="translate(10 50.5)" fill="#717172"/>
+<rect width="48" height="9.25" transform="translate(10 65.75)" fill="#717172"/>
+<rect width="33" height="30" transform="translate(66 20)" fill="#4460F1"/>
+<rect width="16" height="30" transform="translate(103 20)" fill="#717172"/>
+<rect width="53" height="31" transform="translate(66 54)" fill="#717172"/>
+</g>
+<defs>
+<clipPath id="clip0_497_13815">
+<rect width="113" height="79" fill="white" transform="translate(6 6)"/>
+</clipPath>
+<clipPath id="clip1_497_13815">
+<rect width="6" height="6" fill="white" transform="translate(30 8)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,93 @@
+.count-likes {
+  &__container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 34px;
+    align-self: stretch;
+  }
+
+  &__card {
+    border-radius: 8px;
+    width: 217px;
+    box-shadow: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+
+    &--like {
+      background: #cff4e2;
+
+      .App-dark & {
+        background-color: #102f23;
+      }
+
+      .count-likes__icon-wrapper {
+        background-color: #2a513e;
+        color: #fff;
+      }
+
+      .count-likes__title,
+      .count-likes__value {
+        color: #2a513e;
+
+        .App-dark & {
+          color: #a2cdb6;
+        }
+      }
+    }
+
+    &--dislike {
+      background: #f7e7e7;
+
+      .App-dark & {
+        background-color: #332727;
+      }
+
+      .count-likes__icon-wrapper {
+        background-color: #950f0f;
+        color: #fff;
+      }
+
+      .count-likes__title,
+      .count-likes__value {
+        color: #950f0f;
+
+        .App-dark & {
+          color: #e3876d;
+        }
+      }
+    }
+  }
+
+  &__icon-wrapper {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 24px;
+    margin-bottom: 1rem;
+
+    svg {
+      font-size: 24px;
+    }
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  &__value {
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0;
+  }
+}

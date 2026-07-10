@@ -1,0 +1,378 @@
+@use "../../sass/mixins" as *;
+//importando o mixin da pastas sass
+
+.archive {
+    .MuiAccordion-root {
+        box-shadow: none !important;
+        border: 1px solid #cfcfcf !important;
+        border-radius: 8px !important;
+
+        .App-dark & {
+            border-color: #444444 !important;
+        }
+
+        &:before {
+            display: none !important;
+        }
+    }
+
+    .MuiPaper-root {
+        box-shadow: none !important;
+        border-radius: 8px !important;
+
+        .App-dark & {
+            border-color: #444444 !important;
+        }
+    }
+
+    &__accordion-summary {
+        flex-direction: row-reverse;
+        width: 100%;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        min-height: 52px !important;
+        position: relative;
+        color: #4460f1;
+
+        &.Mui-expanded {
+            color: #4460f1;
+            min-height: 52px !important;
+
+            &::after {
+                background: #4460f1;
+            }
+        }
+    }
+
+    &__titulo {
+        color: #49494b;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        text-align: left;
+        width: 100%;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+
+        &--expanded {
+            color: var(--cor-primaria-azul) !important;
+
+            .App-dark & {
+                color: var(--cor-primaria-azul) !important;
+            }
+        }
+    }
+
+    &__main {
+        border-radius: 8px;
+        padding: 2rem 1rem 1rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        @media screen and (max-width: 360px) {
+            padding: 2rem 0.5rem;
+            height: 100vh;
+        }
+
+        @media screen and (max-width: 996px) {
+            padding: 2rem 0.5rem;
+            height: 100vh;
+        }
+
+        .App-dark & {
+            background-color: #2f2f2f !important;
+        }
+    }
+
+    &__selection-checkbox,
+    &__select-all-checkbox {
+        position: absolute !important;
+        left: 16px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        z-index: 10 !important;
+        padding: 0 !important;
+    }
+
+    &__container-texto {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    &__texto {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        font-size: 14px !important;
+        gap: 4px;
+    }
+
+    &__nenhum-arquivo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 1rem;
+
+        .icon-archive {
+            font-size: 20px;
+        }
+
+        &-icon {
+            padding: 10px 12px;
+            border-radius: 16px;
+            background-color: #f5f5f5;
+
+            .App-dark & {
+                background-color: #3a3a3a !important;
+            }
+        }
+
+        &-title {
+            font-size: 14px;
+            color: var(--cor-texto-secundario);
+            font-weight: 500;
+        }
+
+        &-subtitle {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--cor-texto-terciario);
+            max-width: 220px;
+        }
+
+        .App-dark & {
+            color: #ececec;
+        }
+    }
+
+    &__checkbox {
+        padding: 0 !important;
+        margin-right: 8px !important;
+    }
+
+    &__title {
+        max-width: 220px;
+        min-width: 189px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        font-size: 13px !important;
+        font-weight: 500;
+        line-height: 160%;
+        color: #2d2d2f;
+        margin: 0;
+        padding: 0;
+
+        @media screen and (max-width: 400px) {
+            max-width: 165px;
+        }
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+
+    &__chat-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__datehours {
+        max-width: 189px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        font-size: 10px !important;
+        line-height: 160%;
+        color: #49494b;
+        padding: 0;
+
+        @media screen and (max-width: 400px) {
+            max-width: 165px;
+        }
+
+        .App-dark & {
+            color: #c2c2c2 !important;
+        }
+    }
+
+    &__icones {
+        display: flex;
+        align-items: center;
+
+        .archive-actions .icon-more-vertical {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        & span,
+        .icon-more-vertical {
+            .App-dark & {
+                color: #cecece !important;
+            }
+        }
+    }
+
+    &__chat-list-name:hover &__icones .archive-actions .icon-more-vertical {
+        opacity: 1;
+    }
+
+    .MuiListItemButton-root.Mui-selected &__icones .archive-actions .icon-more-vertical {
+        opacity: 1;
+    }
+
+    .archive-actions--menu-open .icon-more-vertical {
+        opacity: 1 !important;
+    }
+
+    // Em mobile, sempre mostrar
+    @media (max-width: 900px) {
+        &__icones .archive-actions .icon-more-vertical {
+            opacity: 1;
+        }
+    }
+
+    &__selection-mode-actions {
+        position: absolute !important;
+        right: 16px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        z-index: 10 !important;
+    }
+
+    &__accordion-empty {
+        box-shadow: none !important;
+        border: 1px solid #cfcfcf !important;
+        border-radius: 8px !important;
+    }
+
+    &__title-accordion {
+        display: flex;
+        align-items: center;
+        min-height: 52px !important;
+        position: relative;
+
+        &.selection-mode-active {
+            position: relative !important;
+
+            .MuiAccordionSummary-root {
+                padding-left: 45px !important;
+                padding-right: 45px !important;
+            }
+        }
+
+        h6 {
+            width: 100%;
+            text-align: left;
+            font-size: 13px !important;
+            line-height: 1rem !important;
+            font-weight: 500;
+            color: #4460f1;
+            padding: 0 1rem;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            border-bottom: 1.5px solid #4460f1;
+            width: 100%;
+        }
+    }
+
+    &__tab-counter {
+        background-color: #fff;
+        color: #2d2d2f;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 11px;
+        padding: 2px 6px;
+
+        .App-dark & {
+            background-color: #212121 !important;
+            color: #ececec;
+        }
+    }
+
+    &__selection-counter {
+        margin: 0 4px;
+    }
+
+    &__chat-list-name {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__chat-item-content {
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        height: calc(100vh - 119px) !important;
+        overflow: auto;
+
+        @media screen and (max-width: 600px) {
+            height: calc(100vh - 220px) !important;
+            overflow: auto;
+        }
+
+        @include barra-de-rolagem;
+
+        &__tab-counter {
+            padding: 4px 6px;
+            background-color: #eceffe;
+            border-radius: 99px;
+            color: #4460f1;
+            font-weight: 500;
+            font-size: 11px;
+
+            .App-dark & {
+                background-color: #121212 !important;
+                color: #ececec;
+            }
+        }
+
+        .opcoes-enviadas-recebidas {
+            font-size: 18px !important;
+        }
+
+        &__teams {
+            @include inteams;
+        }
+    }
+
+    &__title-chevron {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+    }
+}
+
+.archive-actions {
+    &--menu-open {
+        .icon-more-vertical {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    }
+}

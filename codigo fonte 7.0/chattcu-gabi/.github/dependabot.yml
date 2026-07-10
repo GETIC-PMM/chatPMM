@@ -1,0 +1,123 @@
+version: 2
+registries:
+  docker-hub:
+    type: docker-registry
+    registry: registry.hub.docker.com
+    username: "${{secrets.DOCKERHUB_USERNAME}}"
+    password: "${{secrets.DOCKERHUB_TOKEN}}"
+
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "01:00"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 4
+    rebase-strategy: "auto"
+    labels:
+      - "dependabot"
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "deps(python)"
+      include: "scope"
+    groups:
+      azure-libs:
+        patterns:
+          - "azure-*"
+        update-types:
+          - "patch"
+          - "minor"
+          - "major"
+      langchain-libs:
+        patterns:
+          - "langchain*"
+          - "tiktoken"
+        update-types:
+          - "patch"
+          - "minor"
+          - "major"
+      openai-sdk:
+        patterns:
+          - "openai"
+        update-types:
+          - "patch"
+          - "minor"
+      opentelemetry:
+        patterns:
+          - "opentelemetry-*"
+          - "traceloop-sdk"
+        update-types:
+          - "patch"
+          - "minor"
+      core-services:
+        patterns:
+          - "fastapi"
+          - "uvicorn"
+          - "aiohttp"
+          - "aiofiles"
+          - "pymongo"
+          - "motor"
+          - "config-client"
+          - "pydantic-*"
+          - "hvac"
+        update-types:
+          - "patch"
+          - "minor"
+      media-libs:
+        patterns:
+          - "pydub"
+          - "yt-dlp"
+          - "pytz"
+        update-types:
+          - "patch"
+          - "minor"
+      tooling-and-tests:
+        patterns:
+          - "pytest*"
+          - "black"
+          - "isort"
+          - "pre-commit"
+          - "pylint"
+          - "aioresponses"
+        update-types:
+          - "patch"
+          - "minor"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "02:00"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 1
+    rebase-strategy: "auto"
+    labels:
+      - "dependabot"
+      - "dependencies"
+      - "docker"
+    commit-message:
+      prefix: "deps(docker)"
+      include: "scope"
+    registries:
+      - docker-hub
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "America/Sao_Paulo"
+    open-pull-requests-limit: 1
+    rebase-strategy: "auto"
+    labels:
+      - "dependabot"
+      - "dependencies"
+      - "gha"
+    commit-message:
+      prefix: "deps(actions)"
+      include: "scope"

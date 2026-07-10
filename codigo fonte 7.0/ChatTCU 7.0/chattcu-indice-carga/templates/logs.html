@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Atualização de índices</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .terminal {
+            background: #181818;
+            color: #e0e0e0;
+            font-family: monospace;
+            padding: 16px;
+            border-radius: 8px;
+            height: 400px;
+            overflow-y: auto;
+            margin-top: 24px;
+            white-space: pre-line;
+            width: 90vw;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .titulo {
+            color: #0078d4;
+            margin-bottom: 16px;
+        }
+        .btn-voltar {
+            margin-top: 24px;
+            background: #e0e0e0;
+            color: #222;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 24px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        .btn-voltar:hover {
+            background: #bdbdbd;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 32px 24px 24px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="display: flex; flex-direction: column; align-items: center;">
+        <h1 class="titulo">{{ titulo }}</h1>
+        <div id="terminal" class="terminal" style="white-space: pre-line;">Iniciando execução...</div>
+        <button class="btn-voltar" onclick="window.location.href='/'">Voltar</button>
+    </div>
+    <script>
+        const terminal = document.getElementById('terminal');
+        const evtSource = new EventSource('/stream_logs/{{ script_name }}');
+        evtSource.onmessage = function(event) {
+            terminal.innerHTML += event.data;
+            terminal.scrollTop = terminal.scrollHeight;
+        };
+        evtSource.onerror = function() {
+            terminal.innerHTML += '\n[Execução finalizada ou erro de conexão]';
+            evtSource.close();
+        };
+    </script>
+</body>
+</html>

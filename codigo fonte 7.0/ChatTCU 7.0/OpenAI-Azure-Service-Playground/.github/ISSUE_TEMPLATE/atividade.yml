@@ -1,0 +1,101 @@
+name: 📌 Registro de Funcionalidade
+description: Template para identificação e detalhamento de funcionalidades
+title: "[Funcionalidade]: "
+labels: ["funcionalidade"]
+body:
+
+  - type: markdown
+    attributes:
+      value: "## 📌 Identificação da Funcionalidade"
+
+  - type: checkboxes
+    id: tipo_funcionalidade
+    attributes:
+      label: "A.1 – Tipo de Funcionalidade"
+      description: |
+        Considere funcionalidade como algo completo (ex: tela completa, script completo ou webservice completo).
+        Alterações pontuais não caracterizam uma nova funcionalidade.
+      options:
+        - label: Nova
+        - label: Alterada/Modificada
+        - label: Excluída
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: tipo_processamento
+    attributes:
+      label: "A.2 – Tipo de Processamento"
+      description: "Indique como a funcionalidade é executada:"
+      options:
+        - label: Tela/Aba
+        - label: Rotina Batch
+        - label: Rotina Batch de execução única
+        - label: Webservice/Componente
+        - label: Outros
+    validations:
+      required: true
+
+  - type: input
+    id: outros_processamento
+    attributes:
+      label: "Caso tenha marcado 'Outros', descreva:"
+      placeholder: "Descreva o tipo de processamento"
+
+  - type: checkboxes
+    id: intencao
+    attributes:
+      label: "A.3 – Intenção Primária da Funcionalidade"
+      options:
+        - label: Realiza inclusão, alteração ou exclusão de dados
+        - label: Consulta dados
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: persistencia
+    attributes:
+      label: "A.3.2.1 – Persistência ou Cálculo de Dados (caso seja consulta)"
+      options:
+        - label: SIM
+        - label: NÃO
+
+  - type: markdown
+    attributes:
+      value: "## Descrição da Funcionalidade"
+
+  - type: textarea
+    id: descricao_funcionalidade
+    attributes:
+      label: "B – Descrição da Alteração"
+      description: |
+        Descreva detalhadamente o que foi realizado para atender a solicitação, em linguagem natural, sem ou com poucas referências técnicas se possível.
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## Alterações na Funcionalidade"
+
+  - type: textarea
+    id: campos_alterados
+    attributes:
+      label: "D.2 – Campos ALTERADOS"
+      description: |
+        Descreva todos os campos que estão sendo alterados na funcionalidade.
+
+        Inclua qualquer alteração de natureza (conforme item A.2).
+        Um campo alterado pode ser:
+        - Mudança de comportamento
+        - Mudança de exibição
+        - Inclusão de cálculo que não existia
+        - Ajuste de lógica durante inclusão/edição
+      placeholder: |
+        Exemplo:
+        - Tela A:
+          - Foram incluídos os campos X, Y e Z
+        - A api B
+          - Foram incluídos os campos X, Y
+          - Foi Alterado o campo Y
+    validations:
+      required: false

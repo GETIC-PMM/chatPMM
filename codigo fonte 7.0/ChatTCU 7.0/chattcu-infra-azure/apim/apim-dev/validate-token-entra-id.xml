@@ -1,0 +1,17 @@
+<!--
+    IMPORTANT:
+    - Policy fragment are included as-is whenever they are referenced.
+    - If using variables. Ensure they are setup before use.
+    - Copy and paste your code here or simply start coding
+-->
+<fragment>
+	<validate-jwt header-name="Authorization" failed-validation-httpcode="403" failed-validation-error-message="APIM Failed to verify Entra ID token" require-expiration-time="true" require-scheme="Bearer" require-signed-tokens="true" clock-skew="5" output-token-variable-name="entra-id-token">
+		<openid-config url="https://login.microsoftonline.com/bf158188-9a11-44c2-b7fc-21e85613ba27/v2.0/.well-known/openid-configuration" />
+		<audiences>
+			<audience>d17f9b30-94ec-4e8b-8ff8-998c1bf741cd</audience>
+		</audiences>
+		<issuers>
+			<issuer>"https://login.microsoftonline.com/bf158188-9a11-44c2-b7fc-21e85613ba27/discovery/v2.0/keys"</issuer>
+		</issuers>
+	</validate-jwt>
+</fragment>

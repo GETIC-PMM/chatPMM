@@ -1,0 +1,206 @@
+{
+  "tipo": "ATUALIZAR_DADOS",
+  "database": "chattcu",
+  "colecao": "modelos_llm",
+  "descricao": "Adiciona campo 'posicao' aos modelos LLM existentes com valores sequenciais",
+  "operacoes": [
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gpt-5.5-thinking" },
+      "atualizacao": { "$set": { "posicao": 1 } },
+      "descricao": "GPT-5.5 Thinking"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gpt-5.4-pro" },
+      "atualizacao": { "$set": { "posicao": 2 } },
+      "descricao": "GPT-5.4 Pro"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gpt-5.4-thinking" },
+      "atualizacao": { "$set": { "posicao": 3 } },
+      "descricao": "GPT-5.4 Thinking"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gpt-5.3-instant" },
+      "atualizacao": { "$set": { "posicao": 4 } },
+      "descricao": "GPT-5.3 Instant"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gpt-5.2-thinking" },
+      "atualizacao": { "$set": { "posicao": 5 } },
+      "descricao": "GPT-5.2 Thinking"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gpt-5.2-instant" },
+      "atualizacao": { "$set": { "posicao": 6 } },
+      "descricao": "GPT-5.2 Instant"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "GPT-5.1 Thinking" },
+      "atualizacao": { "$set": { "posicao": 7 } },
+      "descricao": "GPT-5.1 Thinking"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "GPT-5.1 Instant" },
+      "atualizacao": { "$set": { "posicao": 8 } },
+      "descricao": "GPT-5.1 Instant"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "GPT-5 Thinking" },
+      "atualizacao": { "$set": { "posicao": 9 } },
+      "descricao": "GPT-5 Thinking"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "GPT-5 Instant" },
+      "atualizacao": { "$set": { "posicao": 10 } },
+      "descricao": "GPT-5 Instant"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "GPT-4.1" },
+      "atualizacao": { "$set": { "posicao": 11 } },
+      "descricao": "GPT-4.1"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "GPT-4o" },
+      "atualizacao": { "$set": { "posicao": 12 } },
+      "descricao": "GPT-4o"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "o1" },
+      "atualizacao": { "$set": { "posicao": 13 } },
+      "descricao": "o1"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "o3" },
+      "atualizacao": { "$set": { "posicao": 14 } },
+      "descricao": "o3"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "o4-mini" },
+      "atualizacao": { "$set": { "posicao": 15 } },
+      "descricao": "o4-mini"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "claude-4-7-opus" },
+      "atualizacao": { "$set": { "posicao": 16 } },
+      "descricao": "Claude 4.7 Opus"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "claude-4-6-opus" },
+      "atualizacao": { "$set": { "posicao": 17 } },
+      "descricao": "Claude 4.6 Opus"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Claude 4.5 Opus" },
+      "atualizacao": { "$set": { "posicao": 18 } },
+      "descricao": "Claude 4.5 Opus"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Claude 4.1 Opus" },
+      "atualizacao": { "$set": { "posicao": 19 } },
+      "descricao": "Claude 4.1 Opus"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Claude 4 Opus" },
+      "atualizacao": { "$set": { "posicao": 20 } },
+      "descricao": "Claude 4 Opus"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Claude 4.6 Sonnet" },
+      "atualizacao": { "$set": { "posicao": 21 } },
+      "descricao": "Claude 4.6 Sonnet"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Claude 4.5 Sonnet" },
+      "atualizacao": { "$set": { "posicao": 22 } },
+      "descricao": "Claude 4.5 Sonnet"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Claude 4 Sonnet" },
+      "atualizacao": { "$set": { "posicao": 23 } },
+      "descricao": "Claude 4 Sonnet"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Claude 3.7 Sonnet" },
+      "atualizacao": { "$set": { "posicao": 24 } },
+      "descricao": "Claude 3.7 Sonnet"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "WHISPER" },
+      "atualizacao": { "$set": { "posicao": 25 } },
+      "descricao": "Whisper"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gemini-3.1-pro-preview" },
+      "atualizacao": { "$set": { "posicao": 26 } },
+      "descricao": "Gemini 3.1 Pro"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gemini-3.1-flash-lite" },
+      "atualizacao": { "$set": { "posicao": 27 } },
+      "descricao": "Gemini 3.1 Flash Lite"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gemini-3-Pro" },
+      "atualizacao": { "$set": { "posicao": 28 } },
+      "descricao": "Gemini 3 Pro"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "gemini-3-flash" },
+      "atualizacao": { "$set": { "posicao": 29 } },
+      "descricao": "Gemini 3 Flash"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Gemini 2.5 Pro" },
+      "atualizacao": { "$set": { "posicao": 30 } },
+      "descricao": "Gemini 2.5 Pro"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "Gemini 2.5 Flash" },
+      "atualizacao": { "$set": { "posicao": 31 } },
+      "descricao": "Gemini 2.5 Flash"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "DeepSeek R1" },
+      "atualizacao": { "$set": { "posicao": 32 } },
+      "descricao": "DeepSeek R1"
+    },
+    {
+      "tipo": "ATUALIZAR_UM",
+      "filtro": { "model_key": "TOOL_ROUTER" },
+      "atualizacao": { "$set": { "posicao": 33 } },
+      "descricao": "Tool Router"
+    }
+  ]
+}

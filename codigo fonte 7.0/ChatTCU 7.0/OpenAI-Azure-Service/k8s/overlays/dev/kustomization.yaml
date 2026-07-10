@@ -1,0 +1,6 @@
+resources:
+  - ../../base
+  - ing.yaml
+patches:
+  - path: patch-deploy.yaml
+  - path: patch-redis.yaml

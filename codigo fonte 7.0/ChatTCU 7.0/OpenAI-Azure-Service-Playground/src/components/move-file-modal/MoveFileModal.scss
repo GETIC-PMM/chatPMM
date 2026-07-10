@@ -1,0 +1,77 @@
+@use "../sass/mixins" as *;
+//importando o mixin da pastas sass
+
+.move-file-modal {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  box-sizing: border-box;
+  width: min(700px, 100%);
+  max-height: min(85vh, calc(100dvh - 32px));
+  overflow: auto;
+  border-radius: var(--borda-raio-8);
+
+  .App-dark & {
+    background-color: #202124;
+    color: #cecece;
+  }
+
+  &__container {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    & .icon-x {
+      font-size: 16px;
+    }
+  }
+
+  &__conteudo {
+    padding: 0 !important;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__header-texto {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__titulo {
+    color: var(--cor-texto-primario) !important;
+    margin: 0;
+    padding: 0 !important;
+    font-size: var(--fonte-tamanho-18) !important;
+    font-weight: var(--fonte-peso-600) !important;
+  }
+
+  &__subtitulo {
+    font-size: 14px !important;
+    color: var(--cor-texto-secundario) !important;
+    padding: 0 !important;
+
+    .App-dark & {
+      color: #ccc !important;
+    }
+  }
+  &__botao {
+    justify-content: flex-end;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 !important;
+    width: 100%;
+  }
+
+  &__placeholder {
+    color: var(--cor-texto-terciario);
+  }
+}

@@ -1,0 +1,190 @@
+div[data-name="nextstep-card"] {
+    min-width: 400px !important;
+    max-width: 500px !important;
+    font-family: inherit !important;
+    display: flex !important;
+    flex-direction: column !important;
+
+    & svg {
+        color: #ffffff !important;
+
+        .App-dark & {
+            color: #2a2a2a !important;
+        }
+    }
+
+    & > div {
+        .App-dark & {
+            background: #2a2a2a !important;
+            color: #ffffff !important;
+            border: unset !important;
+        }
+    }
+
+    // Força a quebra de linha no conteúdo quando usa \n
+    p,
+    div {
+        white-space: pre-line !important;
+        line-height: 1.6 !important;
+    }
+
+    // ============================================
+    // ESCONDE O CONTADOR "X de Y" EM TODOS OS STEPS
+    // ============================================
+    span[style*="color: rgb(107, 114, 128)"] {
+        display: none !important;
+    }
+}
+
+// ============================================
+// TRADUÇÃO DOS BOTÕES
+// ============================================
+
+// Botão Próximo
+div[data-name="nextstep-card"] button[style*="rgb(37, 99, 235)"] {
+    font-size: 0 !important;
+    min-height: 40px !important;
+    font-weight: 500 !important;
+
+    &::after {
+        content: "Próximo" !important;
+        font-size: 14px !important;
+    }
+}
+
+// Botão  Concluir
+div[data-name="nextstep-card"] button[style*="rgb(16, 185, 129)"] {
+    font-size: 0 !important;
+    min-height: 40px !important;
+    font-weight: 500 !important;
+    background-color: rgb(68, 96, 241) !important;
+
+    &::after {
+        content: "Concluir" !important;
+        font-size: 14px !important;
+    }
+}
+
+// Botão Anterior
+div[data-name="nextstep-card"] > div:last-child > div > button[style*="rgb(243, 244, 246)"] {
+    font-size: 0 !important;
+    color: #4460f1 !important;
+    border: 1px solid #4460f1 !important;
+    background-color: unset !important;
+    min-height: 40px !important;
+    font-weight: 500 !important;
+
+    &::after {
+        content: "Anterior" !important;
+        font-size: 14px !important;
+    }
+
+    & .App-dark {
+        color: rgb(68, 96, 241) !important;
+        border-color: rgb(68, 96, 241) !important;
+    }
+
+    &:disabled {
+        color: #c0c0c0 !important;
+        border-color: #c0c0c0 !important;
+        cursor: default !important;
+    }
+}
+
+// Botão Parar Tour
+div[data-name="nextstep-card"] > div:last-child > button[style*="rgb(243, 244, 246)"] {
+    font-size: 0 !important;
+    position: absolute !important;
+    top: -6px !important;
+    right: 12px !important;
+    width: 32px !important;
+    background-color: unset !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    &::after {
+        content: "\ec33" !important;
+        font-family: "UnionIcons", sans-serif !important;
+        font-size: 16px !important;
+        color: rgb(73, 73, 75) !important;
+        font-style: normal !important;
+        font-weight: 400 !important;
+        font-variant: normal !important;
+        line-height: 1 !important;
+
+        .App-dark & {
+            color: rgb(255, 255, 255) !important;
+        }
+    }
+
+    &:hover {
+        background-color: #ebebeb !important;
+        border-radius: 50% !important;
+
+        .App-dark & {
+            transition: all 0.2s ease;
+            background-color: #6c6c6c61 !important;
+            color: #ffffff !important;
+        }
+    }
+}
+
+// ============================================
+// ESCONDE O CONTADOR "X de Y" EM TODOS OS STEPS
+// (regra movida para o bloco principal acima para evitar
+//  selector duplicado — stylelint no-duplicate-selectors)
+// ============================================
+
+// ============================================
+// PRIMEIRO STEP — TELA DE BOAS-VINDAS
+// Detecta pelo botão "Anterior" estar :disabled
+// ============================================
+
+div[data-name="nextstep-card"]:has(> div:last-child > div > button[style*="rgb(243, 244, 246)"]:disabled) {
+    // Esconde o contador "1 of 8"
+    span[style*="color: rgb(107, 114, 128)"] {
+        display: none !important;
+    }
+
+    // Esconde a barra de progresso / stepper (todos os formatos possíveis)
+    div[style*="background: rgb(209, 213, 219)"],
+    div[style*="background-color: rgb(209, 213, 219)"],
+    div[style*="background: rgb(209,213,219)"],
+    div[style*="background-color: rgb(209,213,219)"],
+    div[style*="background: rgb(37, 99, 235)"],
+    div[style*="background-color: rgb(37, 99, 235)"],
+    div[style*="background-color: rgb(229, 231, 235)"],
+    div[style*="background: rgb(229, 231, 235)"],
+    div[style*="border-radius: 9999px"] {
+        display: none !important;
+    }
+
+    // Esconde qualquer div com height pequeno (track do stepper)
+    & > div:first-child > div[style*="height: 4px"],
+    & > div:first-child > div[style*="height: 8px"],
+    & > div:first-child > div[style*="height:4px"],
+    & > div:first-child > div[style*="height:8px"],
+    & > div:first-child > div[style*="height: 0.625rem"],
+    & > div:first-child > div[style*="height:0.625rem"] {
+        display: none !important;
+    }
+
+    // Esconde o botão "Anterior" desabilitado
+    & > div:last-child > div > button[style*="rgb(243, 244, 246)"]:disabled {
+        display: none !important;
+    }
+
+    // Botão "Próximo" vira "Iniciar" e ocupa 100%
+    & > div:last-child > div > button[style*="rgb(37, 99, 235)"] {
+        width: 100% !important;
+        min-height: 44px !important;
+        font-weight: 600 !important;
+
+        &::after {
+            content: "Iniciar" !important;
+            font-size: 15px !important;
+        }
+    }
+}

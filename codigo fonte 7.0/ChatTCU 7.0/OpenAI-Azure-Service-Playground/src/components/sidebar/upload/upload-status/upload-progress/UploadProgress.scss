@@ -1,0 +1,31 @@
+.upload-progress {
+    &__icone {
+        padding-right: 0.3rem;
+    }
+
+    &__content {
+        padding: 0.5rem;
+        background-color: #fff;
+        border: 0.538px solid #e3e3e3;
+        border-radius: 8px;
+
+        .App-dark & {
+            background-color: #171717 !important;
+            color: #ececec !important;
+        }
+    }
+
+    &__name {
+        color: #0f0f0f;
+        text-align: left;
+        font-size: 12px !important;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        max-width: 300px;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+}

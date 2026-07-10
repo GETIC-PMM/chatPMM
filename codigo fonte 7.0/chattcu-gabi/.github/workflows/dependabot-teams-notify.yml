@@ -1,0 +1,21 @@
+name: Dependabot Teams Notify
+
+on:
+  pull_request:
+    types: [opened, reopened]
+
+jobs:
+  notify:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify Teams via Power Automate
+        run: |
+          curl -X POST "${{ secrets.TEAMS_FLOW_URL }}" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "repo": "${{ github.event.repository.name }}",
+              "pr_number": ${{ github.event.pull_request.number }},
+              "title": "${{ github.event.pull_request.title }}",
+              "url": "${{ github.event.pull_request.html_url }}"
+            }'

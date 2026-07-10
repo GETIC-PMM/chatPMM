@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openai-azure-playground-frontend-deploy
+  namespace: openai-azure
+spec:
+  selector:
+    matchLabels:
+      app: openai-azure-playground-frontend
+      tier: frontend
+  replicas: 3
+  revisionHistoryLimit: 5
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: openai-azure-playground-frontend
+        tier: frontend
+    spec:
+      containers:
+        - name: openai-azure-playground-frontend
+          image: registry.rancher.tcu.gov.br/aplicacoes/openai-azure-playground-frontend:${GIT_HASH}
+          resources:
+            requests:
+              cpu: 200m
+              memory: 64Mi
+            limits:
+              cpu: 600m
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /
+              port: app-port
+            initialDelaySeconds: 5
+            failureThreshold: 6
+            periodSeconds: 5
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /
+              port: app-port
+            initialDelaySeconds: 5
+            failureThreshold: 2
+            periodSeconds: 5
+            timeoutSeconds: 2
+          env:
+            - name: GET_HOSTS_FROM
+              value: dns
+          ports:
+            - name: app-port
+              containerPort: 80

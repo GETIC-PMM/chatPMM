@@ -1,0 +1,25 @@
+.upload-drop-zone {
+    justify-content: center;
+    display: flex;
+    border-radius: 8px;
+    border: 1px dashed #b6b6b7;
+    background-color: #fff !important;
+    cursor: pointer;
+
+    @media screen and (max-width: 600px) {
+        width: 100%;
+    }
+
+    .App-dark & {
+        border: 1px dashed #e3e3e3 !important;
+        background: transparent !important;
+    }
+
+    &.dragActive {
+        border-color: #4557fc !important;
+    }
+
+    &.dragReject {
+        border-color: #c61010 !important;
+    }
+}

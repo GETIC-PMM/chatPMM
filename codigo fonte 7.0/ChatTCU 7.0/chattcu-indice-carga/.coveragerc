@@ -1,0 +1,12 @@
+[run]
+omit =
+    */venv/*
+    */__init__.py
+    */tests/*
+    */migrations/*
+
+[report]
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise NotImplementedError

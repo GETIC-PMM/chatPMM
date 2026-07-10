@@ -1,0 +1,67 @@
+[
+ {
+  "_id": {
+   "$oid": "6a456d5452fdcb229a48a6fc"
+  },
+  "script_index": "v1",
+  "nome_arquivo": "v1__create_migration_locks_collection.json",
+  "data_hora": {
+   "$date": "2026-07-01T19:41:08.472Z"
+  },
+  "sucesso": true,
+  "mensagem": "1 \u00edndices criados",
+  "tempo_execucao_ms": 152.10270881652832
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5552fdcb229a48a6fd"
+  },
+  "script_index": "v2",
+  "nome_arquivo": "v2__create_migration_logs_indices.json",
+  "data_hora": {
+   "$date": "2026-07-01T19:41:09.728Z"
+  },
+  "sucesso": true,
+  "mensagem": "5 \u00edndices criados",
+  "tempo_execucao_ms": 967.2420024871826
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5752fdcb229a48a6fe"
+  },
+  "script_index": "v3",
+  "nome_arquivo": "v3__create_modelo_llm_indices.json",
+  "data_hora": {
+   "$date": "2026-07-01T19:41:11.763Z"
+  },
+  "sucesso": true,
+  "mensagem": "7 \u00edndices criados",
+  "tempo_execucao_ms": 1781.1415195465088
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a720"
+  },
+  "script_index": "v4",
+  "nome_arquivo": "v4__insert_initial_modelo_llm_data.json",
+  "data_hora": {
+   "$date": "2026-07-01T19:41:12.355Z"
+  },
+  "sucesso": true,
+  "mensagem": "33 modelos inseridos",
+  "tempo_execucao_ms": 320.2650547027588
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5d52fdcb229a48a721"
+  },
+  "script_index": "v5",
+  "nome_arquivo": "v5__adicionar_campo_posicao_modello_llm.json",
+  "data_hora": {
+   "$date": "2026-07-01T19:41:17.014Z"
+  },
+  "sucesso": true,
+  "mensagem": "33 documentos atualizados em 33 opera\u00e7\u00f5es",
+  "tempo_execucao_ms": 4406.94260597229
+ }
+]

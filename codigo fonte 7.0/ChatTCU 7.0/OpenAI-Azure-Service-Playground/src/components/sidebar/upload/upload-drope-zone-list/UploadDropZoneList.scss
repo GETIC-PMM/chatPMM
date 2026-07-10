@@ -1,0 +1,23 @@
+.dropzone {
+    justify-content: center;
+    display: flex;
+    border-radius: 8px;
+    border: 1.5px dashed #b6b6b7;
+    background-color: #fff !important;
+    cursor: pointer;
+
+    .App-dark & {
+        border: 1px dashed #e3e3e3 !important;
+        background: transparent !important;
+    }
+
+    &.dragActive {
+        border-color: #4557fc !important;
+        background-color: #f1f3fc !important;
+    }
+
+    &.dragReject {
+        border-color: #c61010 !important;
+        background-color: #f5eded !important;
+    }
+}

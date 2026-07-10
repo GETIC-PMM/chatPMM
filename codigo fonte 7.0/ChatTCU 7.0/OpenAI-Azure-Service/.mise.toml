@@ -1,0 +1,8 @@
+[tools]
+python = "3.12"
+
+[settings]
+python.uv_venv_auto = "create|source"
+
+[env]
+PROFILE = "local"

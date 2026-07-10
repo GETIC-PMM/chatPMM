@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openai-azure-backend-deploy
+  namespace: openai-azure
+spec:
+  replicas: 10
+  template:
+    metadata:
+      annotations:
+        instrumentation.opentelemetry.io/inject-python: default/instrumentation
+    spec:
+      containers:
+        - name: openai-azure-backend
+          resources:
+            requests:
+              memory: 1Gi
+            limits:
+              memory: 6Gi
+          env:
+            - name: PROFILE
+              value: prod

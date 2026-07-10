@@ -1,0 +1,12 @@
+.folder,
+.folderIcon {
+    .material-symbols-rounded {
+        font-size: 22px;
+        color: #4460f1 !important;
+        margin: 6px 6px 0 0 !important;
+
+        .App-dark & {
+            color: #88a6ff !important;
+        }
+    }
+}

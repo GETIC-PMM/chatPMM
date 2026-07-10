@@ -1,0 +1,12 @@
+.select-folder {
+    display: flex !important;
+    align-items: center !important;
+
+    &__select {
+        font-size: 12px !important;
+    }
+
+    &__item {
+        font-size: 12px !important;
+    }
+}

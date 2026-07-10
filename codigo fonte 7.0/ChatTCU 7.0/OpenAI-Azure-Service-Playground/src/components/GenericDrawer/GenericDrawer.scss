@@ -1,0 +1,67 @@
+.prompt-library-drawer {
+    .MuiDrawer-paper {
+        width: 400px;
+        max-width: 90vw;
+        background-color: #fff;
+        color: var(--text-color);
+
+        @media (max-width: 768px) {
+            width: 100%;
+            max-width: 350px;
+        }
+
+        @media screen and (max-width:500px) {
+            width: 90% !important;
+        }
+
+        .App-dark & {
+            background-color: #2f2f2f !important;
+            background-image: none !important;
+        }
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        background-color: var(--background-color);
+        z-index: 1;
+    }
+
+    &__title {
+        font-weight: 600;
+        color: var(--text-color);
+        margin: 0;
+    }
+
+    &__close-button {
+        color: var(--text-color);
+
+        &:hover {
+            background-color: var(--hover-background-color);
+        }
+
+        .icon-x {
+            font-size: 18px;
+        }
+    }
+
+    &__content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+
+        .App-dark & {
+            background-color: #2f2f2f !important;
+        }
+    }
+}

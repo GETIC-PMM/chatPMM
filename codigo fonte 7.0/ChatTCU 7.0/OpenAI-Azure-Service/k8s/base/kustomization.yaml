@@ -1,0 +1,5 @@
+resources:
+  - deploy.yaml
+  - ns.yaml
+  - redis.yaml
+  - svc.yaml

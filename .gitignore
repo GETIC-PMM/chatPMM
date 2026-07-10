@@ -1,0 +1,11 @@
+.DS_Store
+**/.env
+**/.env.*
+*.gsheet
+*.gz
+*.tar.gz
+*.tgz
+*.zip
+*.rar
+*.7z
+*.mp4

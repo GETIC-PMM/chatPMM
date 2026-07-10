@@ -1,0 +1,68 @@
+.personalize-chat-section {
+    display: flex;
+    gap: 24px;
+    flex-direction: column;
+
+    &__title {
+        font-size: var(--fonte-tamanho-14) !important;
+        font-weight: var(--fonte-peso-600) !important;
+        color: var(--cor-texto-primario) !important;
+
+        .App-dark & {
+            color: #ffffff !important;
+        }
+    }
+
+    &__slider {
+        height: 6px !important;
+    }
+
+    &__description {
+        display: flex;
+        justify-content: space-between;
+        color: var(--cor-texto-terciario) !important;
+        font-size: var(--fonte-tamanho-12) !important;
+    }
+
+    &__description-highlight {
+        font-size: var(--fonte-tamanho-12) !important;
+        color: var(--cor-texto-terciario);
+    }
+
+    &__alert {
+        align-items: center !important;
+    }
+
+    &__group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        &--bordered {
+            border: 1px solid #b6b6b7;
+            border-radius: 8px;
+            padding: 24px;
+        }
+    }
+
+    &__label-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 24px;
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+        position: sticky;
+        bottom: 0;
+        background: inherit;
+
+        .App-dark & {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+    }
+}

@@ -1,0 +1,26 @@
+# Makefile para o projeto chattcu-indice-carga
+
+.PHONY: help merge merge-main-to-dev merge-dev-to-main
+
+# Target padrão
+all: help
+
+help:
+	@echo "📋 Comandos disponíveis:"
+	@echo ""
+	@echo "🔄 Merge entre branches:"
+	@echo "  make merge              - Script interativo para merge entre branches"
+	@echo "  make merge-main-to-dev  - Merge da main para dev (desenvolvimento)"
+	@echo "  make merge-dev-to-main  - Merge da dev para main (produção)"
+
+merge:
+	@echo "🔄 Executando script interativo de merge..."
+	@./scripts/merge-branches.sh
+
+merge-main-to-dev:
+	@echo "🔄 Fazendo merge: main -> dev"
+	@./scripts/merge-main-to-dev.sh
+
+merge-dev-to-main:
+	@echo "🔄 Fazendo merge: dev -> main"
+	@./scripts/merge-dev-to-main.sh

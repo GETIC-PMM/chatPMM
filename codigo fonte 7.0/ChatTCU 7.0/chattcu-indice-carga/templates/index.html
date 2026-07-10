@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Execução de Scripts - ChatTCU</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Execução de Scripts</h1>
+        <div class="exec-bloco">
+            <form method="get" action="/logs/Jurisprudência">
+                <button type="submit" class="btn tooltip-multiline">
+                    Executar Jurisprudência
+                    <span class="tooltiptext">
+                        Arquivo: {{ info_juris.nome if info_juris.nome else 'Jurisprudência' }}<br>
+                        Tamanho: {{ info_juris.tamanho_mb }} MB<br>
+                        Data de modificação: {{ data_juris }}<br>
+                        URL: {{ info_juris.url }}
+                    </span>
+                </button>
+            </form>
+            <span class="tooltip-destaque">Última atualização: <b>{{ data_juris }}</b></span>
+        </div>
+        <div class="exec-bloco">
+            <form method="get" action="/logs/Normas">
+                <button type="submit" class="btn tooltip-multiline">
+                    Executar Normas
+                    <span class="tooltiptext">
+                        Arquivo: {{ info_normas.nome if info_normas.nome else 'Normas' }}<br>
+                        Tamanho: {{ info_normas.tamanho_mb }} MB<br>
+                        Data de modificação: {{ data_normas }}<br>
+                        URL: {{ info_normas.url }}
+                    </span>
+                </button>
+            </form>
+            <span class="tooltip-destaque">Última atualização: <b>{{ data_normas }}</b></span>
+        </div>
+        <div class="exec-bloco">
+            <form method="get" action="/logs/AgpRudi">
+                <button type="submit" class="btn tooltip-multiline">
+                    Executar AGP Rudi
+                    <span class="tooltiptext">
+                        Arquivo: {{ info_normas.nome if info_normas.nome else 'AgpRudi' }}<br>
+                        Tamanho: {{ info_normas.tamanho_mb }} MB<br>
+                        Data de modificação: {{ data_normas }}<br>
+                        URL: {{ info_normas.url }}
+                    </span>
+                </button>
+            </form>
+            <span class="tooltip-destaque">Última atualização: <b>{{ data_normas }}</b></span>
+        </div>
+        <div class="exec-bloco">
+            <form method="get" action="/logs/AgpConecta">
+                <button type="submit" class="btn tooltip-multiline">
+                    Executar AGP CONECTA
+                    <span class="tooltiptext">
+                        Arquivo: {{ info_normas.nome if info_normas.nome else 'AgpConecta' }}<br>
+                        Tamanho: {{ info_normas.tamanho_mb }} MB<br>
+                        Data de modificação: {{ data_normas }}<br>
+                        URL: {{ info_normas.url }}
+                    </span>
+                </button>
+            </form>
+            <span class="tooltip-destaque">Última atualização: <b>{{ data_normas }}</b></span>
+        </div>
+    </div>
+</body>
+</html>

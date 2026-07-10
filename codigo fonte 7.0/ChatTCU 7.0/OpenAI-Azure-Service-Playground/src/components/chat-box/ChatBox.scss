@@ -1,0 +1,248 @@
+@use "../sass/mixins" as *;
+
+.chat-box {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 66px);
+    margin: 0 auto;
+    overflow-y: visible !important;
+
+    @media screen and (max-width: 1440px) {
+        width: 100%;
+        margin: 0;
+    }
+
+    &__teams {
+        padding: 0 !important;
+
+        @media screen and (min-width: 900px) {
+            padding-top: 1rem !important;
+        }
+
+        .panel__img-logo {
+            @media screen and (max-width: 500px) {
+                margin-top: 0;
+            }
+        }
+
+        .toolbar-ajuste {
+            display: none;
+        }
+
+        @include inteams;
+    }
+
+    &__shared-actions {
+        align-self: center;
+        padding: 1rem;
+        width: 100%;
+        margin: 1rem;
+
+        &__botao-fechar {
+            margin-right: 8px !important;
+            text-transform: unset !important;
+        }
+    }
+
+    // Estilos para o modal realtime (migrados do ModalRealtime.scss)
+    &__modal-realtime-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 20px 0;
+    }
+
+    &__modal-realtime-info {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 16px;
+        border-radius: 8px;
+        background: #f7f7f7;
+
+        .App-dark & {
+            background-color: #212428;
+        }
+
+        p {
+            font-size: 0.8rem !important;
+            margin: 0;
+            color: #4f4f4f !important;
+
+            .App-dark & {
+                color: #e3e3e3 !important;
+            }
+        }
+    }
+
+    //=====================Código abaixo não existe em ChatBox====================================================
+
+    &__selects-box {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .App-dark & {
+        background-color: #212121 !important;
+
+        @media screen and (max-width: 500px) and (max-height: 916px) {
+            padding: 0;
+        }
+    }
+
+    @media screen and (max-width: 900px) {
+        padding-top: 0px;
+    }
+
+    //TODO : verificar o uso dessa classe
+    &__selects {
+        display: flex;
+        justify-self: flex-end;
+    }
+
+    //TODO: Verificar o motivo dessa classe
+
+    //TODO: Sendo usado em diversos componentes. Retirar e colocar com a nomenclatura correta em cada componente
+    &__scroll {
+        height: 100%;
+        overflow-y: auto;
+        width: 100%;
+        @include barra-de-rolagem;
+    }
+
+    &__divider {
+        padding: 1rem 1rem 0 1rem;
+    }
+
+    //TODO: Sendo usado em diversos componentes. Retirar e colocar com a nomenclatura correta em cada componente
+    &__container {
+        padding: 1rem;
+        margin: 0 auto;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        max-width: 850px;
+
+        @media screen and (max-width: 900px) {
+            padding-bottom: 0px;
+        }
+
+        @media screen and (max-width: 512px) {
+            padding: 24px 12px;
+        }
+
+        @media (min-width: 1024px) and (max-width: 1366px) {
+            max-width: 850px;
+        }
+    }
+
+    //TODO: Sendo usado em diversos componentes. Retirar e colocar com a nomenclatura correta em cada componente
+    &__space-scroll {
+        padding: 16px 0;
+    }
+
+    &__botao-continuar-conversa {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    &__contador {
+        color: #545454;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: normal;
+
+        & .contador-label {
+            font-weight: unset;
+            padding-right: 6px;
+
+            @media screen and (max-width: 427px) {
+                display: none !important;
+            }
+        }
+
+        @media screen and (max-width: 390px) {
+            width: auto !important;
+        }
+
+        @media screen and (max-width: 670px) {
+            margin: 0 3rem 0 1rem;
+        }
+
+        @media screen and (max-width: 460px) {
+            margin: 0 52px 0 0;
+        }
+
+        & span {
+            font-weight: 500;
+            color: #767676;
+
+            .App-dark & {
+                color: #7e848c !important;
+            }
+        }
+
+        .App-dark & {
+            color: #7e848c !important;
+        }
+    }
+
+    &__icon-input {
+        overflow: hidden;
+        display: flex;
+    }
+
+    & .icon-temperatura {
+        .App-dark & {
+            color: #ececec;
+        }
+    }
+
+    .Mui-disabled .icon-mic:before {
+        color: #b0b0b0;
+    }
+
+    &.chat-blocked {
+        gap: 6px;
+
+        .icon-alert-circle {
+            margin-right: 1px;
+        }
+
+        .chat-box__dica-link {
+            margin: 0 4px;
+        }
+    }
+
+    &__dica-link {
+        cursor: pointer;
+        font-size: 12px;
+        background-color: transparent;
+        color: #545454;
+    }
+
+    #botao_rolagem {
+        @media screen and (max-width: 900px) {
+            bottom: 180px;
+        }
+    }
+
+    #input {
+        display: none;
+    }
+}
+
+.message__thumbnail-container {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.message__thumbnail {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: cover;
+    border-radius: 4px;
+}

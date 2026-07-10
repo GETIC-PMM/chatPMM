@@ -1,0 +1,369 @@
+.list-comment-manager {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #fff;
+  height: 100%;
+  margin-top: 63px;
+
+  .App-dark & {
+    background-color: #121212;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 24px 16px 24px;
+    border-bottom: 1px solid #e0e0e0;
+    min-height: 40px;
+    background-color: #fff;
+
+    h5 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+      display: block;
+    }
+
+    .App-dark & {
+      background-color: #121212;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    padding: 0 24px;
+  }
+
+  &__filter-select {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  &__filter-date {
+    flex: 1;
+    min-width: 300px;
+    position: relative;
+
+    .MuiFormControl-root {
+      width: 100%;
+    }
+
+    .icon-calendar {
+      font-size: 20px;
+    }
+
+    .MuiInputBase-input {
+      font-size: 12px;
+    }
+
+    .MuiPickersInputBase-sectionsContainer {
+      padding: 11.94px 0 !important;
+    }
+
+    .MuiPickersOutlinedInput-root {
+      border-radius: 8px !important;
+    }
+  }
+
+  &__filter-search {
+    flex: 1;
+    width: 100%;
+
+    & > label {
+      color: #aaa;
+    }
+
+    .icon-x {
+      font-size: 16px;
+    }
+
+    .icon-search {
+      font-size: 20px;
+    }
+  }
+
+  &__apply-btn {
+    text-transform: none;
+    padding: 8px 24px;
+    height: 40px;
+  }
+
+  &__search-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 24px;
+  }
+
+  &__search-label {
+    font-weight: 500;
+    color: #666;
+  }
+
+  &__search {
+    width: 100%;
+  }
+
+  &__selection-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 0 24px;
+  }
+
+  &__itens-selecionados {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__table {
+    box-shadow: none;
+    max-height: 600px;
+    overflow: auto;
+    margin: 0 24px;
+    max-width: calc(100% - 48px);
+
+    table {
+      width: 100%;
+      table-layout: auto;
+    }
+
+    .MuiTableHead-root {
+      background-color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      .MuiTableCell-root {
+        font-weight: 600;
+        font-size: 14px;
+        color: #2d2d2f;
+        border-bottom: 1px solid #e0e0e0;
+
+        .App-dark & {
+          background-color: #2e2e2e;
+          color: #cecece;
+        }
+      }
+    }
+
+    .MuiTableCell-root {
+      font-size: 14px;
+      color: #49494b;
+      padding: 16px;
+      border-bottom: 1px solid #e0e0e0;
+
+      .App-dark & {
+        color: #cecece;
+      }
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 14px;
+      border-bottom: 1px solid #e0e0e0;
+
+      .App-dark & {
+        background-color: #121212;
+      }
+    }
+
+    td {
+      font-size: 14px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+  }
+
+  &__table-row {
+    cursor: pointer;
+
+    &:hover {
+      background-color: #f9f9f9;
+    }
+  }
+
+  &__acoes-cell {
+    vertical-align: middle;
+
+    .MuiBox-root {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px 24px 24px 24px;
+    gap: 24px;
+
+    .MuiFormControl-root {
+      width: auto;
+      min-width: auto;
+      flex-shrink: 0;
+    }
+
+    .MuiTablePagination-root {
+      display: flex;
+      align-items: center;
+      width: auto;
+      overflow: visible;
+    }
+
+    .MuiTablePagination-toolbar {
+      padding: 0;
+      min-height: auto;
+      width: auto;
+      flex-wrap: nowrap;
+    }
+
+    .MuiTablePagination-selectLabel {
+      color: #3a71c7;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .MuiTablePagination-select {
+      color: #3a71c7;
+      border: none;
+      padding-left: 8px;
+      padding-right: 32px;
+
+      &:focus {
+        background-color: transparent;
+      }
+    }
+
+    .MuiTablePagination-displayedRows {
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .MuiOutlinedInput-notchedOutline {
+      border: none;
+    }
+
+    .MuiInputBase-root {
+      border: none;
+      width: auto;
+      min-width: auto;
+      max-width: fit-content;
+    }
+
+    .MuiTablePagination-spacer {
+      display: none;
+    }
+
+    .MuiTablePagination-actions {
+      margin-left: 0;
+    }
+
+    .MuiTypography-root {
+      font-size: 12px;
+      font-weight: 500;
+      color: #1976d2;
+
+      &:first-of-type {
+        color: #2d2d2f;
+
+        .App-dark & {
+          color: #cecece;
+        }
+      }
+    }
+  }
+
+  &__items-per-page {
+    width: auto;
+    min-width: auto;
+    max-width: fit-content;
+
+    .MuiOutlinedInput-notchedOutline {
+      border: none;
+    }
+
+    .MuiInputBase-root {
+      width: auto;
+      min-width: auto;
+    }
+
+    .MuiSelect-select {
+      color: #1976d2;
+      padding-right: 32px;
+      padding-left: 8px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+  }
+
+  &__select-placeholder {
+    color: #aaa;
+  }
+
+  &__select-clear-btn {
+    margin-right: 8px !important;
+
+    .icon-x {
+      font-size: 16px;
+    }
+  }
+
+  &__filter-date-clear-btn {
+    position: absolute !important;
+    right: 40px;
+    top: 7px;
+    z-index: 1;
+
+    .icon-x {
+      font-size: 16px;
+    }
+  }
+
+  &__sortable-cell {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  &__sort-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__comentario-cell {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__empty-cell {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  &__selection-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__selecionar-todos-btn {
+    margin-left: 16px;
+    text-transform: none;
+  }
+
+  &__pagination-actions {
+    display: flex;
+    gap: 8px;
+  }
+}

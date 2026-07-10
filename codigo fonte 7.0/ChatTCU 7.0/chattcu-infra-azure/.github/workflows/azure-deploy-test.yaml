@@ -1,0 +1,179 @@
+name: Azure Deploy Test
+
+on:
+  push:
+    branches-ignore:
+      - 'main'
+    pull_request:
+      - ready_for_review
+      - review_requested
+      - opened
+      - reopened
+
+permissions:
+  id-token: write
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  defender:
+    runs-on: ubuntu-latest
+    environment: what-if
+    permissions:
+      id-token: write
+      contents: read
+      actions: write
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.SUBSCRIPTION_ID_DEV }}
+      # - name: Build Bicep Files
+      #   uses: azure/cli@v2
+      #   with:
+      #     azcliversion: latest
+      #     inlineScript: |
+      #       chmod +x $GITHUB_WORKSPACE/bicep_build.sh
+      #       $GITHUB_WORKSPACE/bicep_build.sh
+      - name: Microsoft Security DevOps
+        uses: microsoft/security-devops-action@latest
+        id: msdo
+      - name: Upload Microsoft Security DevOps scan results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.msdo.outputs.sarifFile }}
+          category: 'microsoft-security'
+      # - name: Trivy Vulnerability Scanner
+      #   uses: aquasecurity/trivy-action@0.28.0
+      #   with:
+      #     format: 'sarif'
+      #     exit-code: '1'
+      #     scan-type: 'config'
+      #     output: 'trivy-results.sarif'
+      #     scan-ref: /home/runner/work/chattcu-infra-azure/chattcu-infra-azure/trivy
+      #     cache: false
+      #   continue-on-error: true
+      
+      # - name: Upload Trivy scan results to GitHub Security tab
+      #   uses: github/codeql-action/upload-sarif@v3
+      #   with:
+      #     sarif_file: 'trivy-results.sarif'
+      #     category: 'trivy'
+
+  test-dev:
+    runs-on: ubuntu-latest
+    needs: defender
+    environment: what-if
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.SUBSCRIPTION_ID_DEV }}
+      - name: Check Keyvault
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p keyvaults/keyvaults-dev.bicepparam
+      - name: Check APIM
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p apim/apim-dev.bicepparam
+      - name: Check Open AI
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p openai/openai-dev.bicepparam
+      - name: Check Quota API
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p quota-api-for-apim/quota-dev.bicepparam
+      - name: Check Databases
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p databases/databases-dev.bicepparam
+      - name: Check Functions
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p functions/functions-dev.bicepparam
+      - name: Check Network
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p network/network-dev.bicepparam
+
+  test-prod:
+    runs-on: ubuntu-latest
+    environment: what-if
+    needs: test-dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.SUBSCRIPTION_ID_PROD_002 }}
+      - name: Check Keyvault
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p keyvaults/keyvaults-prod.bicepparam
+      - name: Check APIM
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p apim/apim-prod.bicepparam
+      - name: Check Open AI
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p openai/openai-prod.bicepparam
+      - name: Check Quota API
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p quota-api-for-apim/quota-prod.bicepparam
+      - name: Check Databases
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p databases/databases-prod.bicepparam
+      - name: Check Functions
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p functions/functions-prod.bicepparam
+      - name: Check Network
+        uses: azure/cli@v2
+        with:
+          azcliversion: latest
+          inlineScript: |
+            az deployment sub what-if -l eastus -p network/network-prod.bicepparam
+      

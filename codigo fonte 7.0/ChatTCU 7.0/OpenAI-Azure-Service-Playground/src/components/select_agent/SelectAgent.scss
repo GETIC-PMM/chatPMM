@@ -1,0 +1,101 @@
+.select-agent {
+    .App-dark & {
+        background-color: unset !important;
+    }
+
+    .icon-layers {
+        font-size: 14px !important;
+        color: #4460f1;
+
+        .App-dark & {
+            color: #4460f1;
+        }
+    }
+
+    &__model-box {
+        display: flex;
+        justify-content: center;
+        text-align: left;
+        &.disabled {
+            opacity: 0.8 !important;
+        }
+
+        .App-dark & {
+            background-color: #212121 !important;
+        }
+    }
+
+    &__button-model {
+        color: #2d2d2f !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        padding: 0;
+
+        & span {
+            & svg {
+                .App-dark & {
+                    color: #4460f1 !important;
+                }
+            }
+        }
+    }
+
+    &__button {
+        color: #4460f1 !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        gap: 6px !important;
+        align-items: center !important;
+
+        .App-dark & {
+            color: #4460f1 !important;
+            background-color: #212121 !important;
+        }
+
+        & svg {
+            .App-dark & {
+                color: #4460f1 !important;
+            }
+        }
+
+        & .icon-chevron-down {
+            color: #4460f1 !important;
+        }
+
+        // Remove margins do MUI para usar apenas o gap
+        & .MuiButton-startIcon,
+        & [class*="MuiButton-startIcon"] {
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+        }
+
+        & .MuiButton-endIcon,
+        & [class*="MuiButton-endIcon"] {
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+        }
+
+        &:disabled {
+            opacity: 0.8 !important;
+        }
+    }
+
+    &__label {
+        color: #4460f1 !important;
+        display: flex;
+        align-items: center;
+        line-height: 1 !important;
+        margin-top: 2px;
+    }
+
+    &__list-item-icone {
+        min-width: 32px !important;
+        font-size: 18px;
+
+        & span:before {
+            .App-dark & {
+                color: #fff !important;
+            }
+        }
+    }
+}

@@ -1,0 +1,47 @@
+<!--
+    IMPORTANT:
+    - Policy fragment are included as-is whenever they are referenced.
+    - If using variables. Ensure they are setup before use.
+    - Copy and paste your code here or simply start coding
+-->
+<fragment>
+	<choose>
+		<when condition="@(context.Variables.ContainsKey("listBackends") == false)">
+			<set-variable name="listBackends" value="@{
+                JArray backends = new JArray();
+                backends.Add(new JObject()
+                {
+                    { "backend-id", "openai-tcu-eastus-002" },
+                    { "priority", 1},
+                    { "isThrottling", false },
+                    { "retryAfter", DateTime.MinValue }
+                });
+                backends.Add(new JObject()
+                {
+                    { "backend-id", "openai-tcu-eastus-003" },
+                    { "priority", 1},
+                    { "isThrottling", false },
+                    { "retryAfter", DateTime.MinValue }
+                });
+                backends.Add(new JObject()
+                {
+                    { "backend-id", "openai-tcu-eastus-004" },
+                    { "priority", 1},
+                    { "isThrottling", false },
+                    { "retryAfter", DateTime.MinValue }
+                });
+                backends.Add(new JObject()
+                {
+                    { "backend-id", "openai-tcu-eastus-005" },
+                    { "priority", 1},
+                    { "isThrottling", false },
+                    { "retryAfter", DateTime.MinValue }
+                });
+
+                return backends;
+            }" />
+			<!-- And store the variable into cache again -->
+			<cache-store-value key="listBackends" value="@((JArray)context.Variables["listBackends"])" duration="60" />
+		</when>
+	</choose>
+</fragment>

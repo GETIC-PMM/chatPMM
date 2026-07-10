@@ -1,0 +1,57 @@
+.filter-field {
+    margin-bottom: 12px !important;
+    font-size: 12px !important;
+}
+
+.select-base {
+    height: 45px;
+    .MuiSelect-icon {
+        .App-dark & {
+            color: #efecf4 !important;
+        }
+    }
+}
+
+.select-base .MuiSelect-select[value=""] {
+    color: #aaa !important;
+}
+
+.select-base .MuiSelect-select:not([value=""]) {
+    color: #2d2d2f !important;
+
+    .App-dark & {
+        color: #cecece !important;
+    }
+}
+
+.select-base-item.Mui-selected {
+    border-radius: 8px !important;
+}
+
+.select-base .MuiSelect-select {
+    text-align: left !important;
+    display: flex;
+    align-items: center;
+}
+
+.select-base-item {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    display: block !important;
+    margin: 0 1rem !important;
+    text-align: left !important;
+}
+.select-base-item-default {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    display: block !important;
+    margin: 0 1rem !important;
+    text-align: left !important;
+    color: #aaa !important;
+
+    &.Mui-selected {
+        border-radius: 8px !important;
+    }
+}

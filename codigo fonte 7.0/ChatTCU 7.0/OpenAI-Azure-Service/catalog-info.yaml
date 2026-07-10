@@ -1,0 +1,17 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  annotations:
+    backstage.io/kubernetes-deployment: openai-azure-backend-deploy
+    backstage.io/kubernetes-namespace: openai-azure
+    tcu/criado-por-script: 'true'
+    sonarqube.org/project-key: br.gov.tcu.apps:openai-azure-service
+  description: 'Backend ChatTCU'
+  tags:
+    - openai-azure
+  labels: {}
+  name: openai-azure-backend-deploy
+spec:
+  lifecycle: production
+  owner: group:nia
+  type: service

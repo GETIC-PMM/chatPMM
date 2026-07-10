@@ -1,0 +1,48 @@
+[MASTER]
+# Lista de pastas/arquivos a serem ignorados
+ignore=materials,flask_session
+
+# Número de jobs paralelos (0 para automático)  
+jobs=0
+
+# Ignorar certos erros de importação para módulos que são instalados via pip
+ignored-modules=azure,azure.identity,azure.keyvault.secrets,azure.monitor.opentelemetry,dotenv
+
+# Configuração para não falhar o pre-commit mesmo com erros
+fail-under=-10
+
+[MESSAGES CONTROL]
+# Desabilitar apenas mensagens específicas que não queremos
+disable=
+    logging-fstring-interpolation,
+    broad-exception-caught,
+    missing-module-docstring,
+    missing-function-docstring,
+    import-error,
+    E0611
+
+# Forçar que warnings sejam mostrados mesmo com score alto
+confidence=
+
+[FORMAT]
+# Máximo de caracteres por linha (alinhado com Black)
+max-line-length=130
+
+[TYPECHECK]
+# Ignorar erros quando não conseguir inferir o tipo
+ignored-classes=DefaultAzureCredential,SecretClient
+
+[SIMILARITIES]
+# Configurações para detecção de código duplicado
+ignore-imports=no
+# Número mínimo de linhas similares para reportar duplicação (reduzido para detectar mais)
+min-similarity-lines=4
+# Não ignorar comentários para detectar blocos similares
+ignore-comments=no
+ignore-docstrings=yes
+
+[REPORTS]
+# Configurações de relatório para mostrar detalhes
+score=no
+reports=no
+msg-template={path}:{line}:{column}: {msg_id}: {msg} ({symbol})

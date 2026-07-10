@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  annotations:
+    backstage.io/kubernetes-deployment: openai-azure-playground-frontend-deploy
+    backstage.io/kubernetes-namespace: openai-azure
+    tcu/criado-por-script: 'true'
+    sonarqube.org/project-key: br.gov.tcu.apps:openai-azure-service-playground
+  description: 'ChatTCU Playground Frontend'
+  labels: {}
+  name: openai-azure-playground-frontend-deploy
+spec:
+  lifecycle: production
+  owner: group:nia
+  type: website

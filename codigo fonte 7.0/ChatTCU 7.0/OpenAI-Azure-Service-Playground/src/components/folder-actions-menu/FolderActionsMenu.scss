@@ -1,0 +1,53 @@
+.folder-actions {
+
+    &__limpar-conversa {
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+        
+        & span {
+            &::before{
+                .App-dark & {
+                    color: #cecece !important
+                }
+            }
+        }
+    }
+
+    &__texto {
+        font-size: 14px !important;
+    }
+
+    &__tres-pontos-upload {
+        font-size: 14px !important;
+        color: #444746;
+
+        &:hover:not(:disabled) {
+            color: #717172;
+        }
+
+        &:disabled {
+            opacity: 0.3 !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+            
+            & span {
+                opacity: 0.3 !important;
+                color: #999 !important;
+            }
+        }
+
+        .App-dark & {
+            color: #cecece !important;
+            
+            &:disabled {
+                opacity: 0.3 !important;
+                
+                & span {
+                    opacity: 0.3 !important;
+                    color: #666 !important;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,69 @@
+.situacao-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 99px;
+    cursor: pointer;
+    user-select: none;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+
+    &__label {
+        flex: 1;
+    }
+
+    &__icon {
+        font-size: 12px;
+    }
+
+    // Pendente (cinza)
+    &--pendente {
+        color: #444444;
+        background-color: #ececec;
+
+        .situacao-select__icon {
+            color: #444444;
+        }
+    }
+
+    // Verificado (azul)
+    &--verificado {
+        color: #1565c0;
+        background-color: #e3f2fd;
+
+        .situacao-select__icon {
+            color: #1565c0;
+        }
+    }
+
+    // Bug (vermelho)
+    &--bug {
+        color: #990000;
+        background-color: #ffe0e0;
+
+        .situacao-select__icon {
+            color: #990000;
+        }
+    }
+
+    // Melhoria (laranja)
+    &--melhoria {
+        color: #e65100;
+        background-color: #fff3e0;
+
+        .situacao-select__icon {
+            color: #e65100;
+        }
+    }
+
+    // Arquivado (verde)
+    &--arquivado {
+        color: #006600;
+        background-color: #daf4cd;
+        .situacao-select__icon {
+            color: #006600;
+        }
+    }
+}

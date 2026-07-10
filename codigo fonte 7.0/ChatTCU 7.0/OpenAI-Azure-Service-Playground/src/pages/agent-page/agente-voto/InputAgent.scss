@@ -1,0 +1,339 @@
+@use "../../../components/sass/mixins" as *;
+.input-agent {
+    &__modelos-bases {
+        display: flex;
+        justify-content: center;
+        background-color: #f6f7fe;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+        padding: 6px 0;
+        width: 100%;
+
+        .select-knowledge-base__especialista {
+            box-shadow: none !important;
+            background-color: unset !important;
+        }
+
+        .App-dark & {
+            background-color: #212121;
+        }
+    }
+    &__bloco-input {
+        padding: 16px 20px 0 16px;
+        margin-top: auto;
+        position: relative;
+        max-width: 850px;
+        width: 100%;
+        -webkit-align-self: center;
+        -ms-flex-item-align: center;
+        align-self: center;
+
+        @media (min-width: 1024px) and (max-width: 1366px) {
+            max-width: 680px;
+        }
+
+        &-agente {
+            width: 236px !important;
+            border-radius: 6px;
+            background: #fff;
+            box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.16);
+            margin-left: 50px;
+            display: flex;
+            flex-direction: column;
+            padding-top: 4px;
+            padding-bottom: 4px;
+            position: absolute;
+            bottom: 90px;
+            z-index: 999;
+
+            @media screen and (max-width: 500px) {
+                width: 80vw !important;
+            }
+
+            .App-dark & {
+                background-color: #2f2f2f !important;
+            }
+
+            &:empty {
+                display: none !important;
+            }
+
+            & li {
+                flex-direction: row;
+                display: flex;
+                justify-content: center;
+                align-content: flex-start;
+                flex-wrap: wrap;
+                margin-top: 4px !important;
+
+                &:last-child {
+                    & .menu-aling-box-divisor {
+                        display: none !important;
+                    }
+                }
+            }
+
+            &-lista {
+                &-item {
+                    padding: 8px !important;
+                    padding-left: 12px !important;
+                    padding-right: 12px !important;
+                    min-height: 0px !important;
+                    height: 40px;
+                    gap: 12px !important;
+
+                    .App-dark & {
+                        color: #cecece !important;
+                    }
+
+                    &-icone {
+                        display: flex;
+                        width: 30px;
+                        height: 30px;
+                        background-color: #fff !important;
+                        border-radius: 60px;
+                        align-items: center;
+                        justify-content: center;
+                        border: 1px solid #949495;
+                        color: #49494b;
+                        min-width: unset !important;
+
+                        .App-dark & {
+                            color: #cecece !important;
+                            background-color: #212121 !important;
+                        }
+                    }
+
+                    &-nome > span {
+                        font-size: 14px !important;
+
+                        .Mui-selected & {
+                            font-weight: 700 !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &__message {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        @media screen and (max-width: 670px) {
+            margin: 0 0 0 0.4rem;
+            gap: 2px;
+        }
+
+        &__botao-stop {
+            display: flex;
+            justify-content: center;
+            background-color: #e1e6fd !important;
+
+            .App-dark & {
+                background-color: #2f2f2f !important;
+            }
+
+            & .icon-square-filled {
+                color: #4460f1;
+                font-size: 14px;
+
+                .App-dark & {
+                    color: #88a6ff !important;
+                }
+            }
+        }
+    }
+
+    &__custom-textfield {
+        @include input-estilizado;
+        transition: all 0.3s ease;
+
+        &--expanded {
+            .MuiOutlinedInput-root {
+                max-height: 600px;
+            }
+        }
+
+        .MuiOutlinedInput-root {
+            border-radius: 8px !important;
+            background-color: #fefefe !important;
+            border: 1px solid #949495;
+            color: #49494b;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: flex-start;
+            padding: 1rem 0 0 0 !important;
+            transition: all 0.3s ease;
+
+            .App-dark & {
+                background-color: #2f2f2f !important;
+            }
+
+            & > textarea {
+                //desabilita zoom automático no input (textarea)
+                touch-action: none !important;
+                padding: 0 1rem 0 1rem;
+                box-sizing: border-box;
+                overflow-y: auto !important;
+
+                @media screen and (max-width: 415px) {
+                    font-size: 16px !important;
+                }
+
+                @include barra-de-rolagem;
+
+                &::placeholder {
+                    font-size: 0.85rem !important;
+                }
+
+                //desabilita o zoom automático para outros estados do input
+                &:active,
+                ::after,
+                :focus,
+                select,
+                :focus-visible,
+                :focus-within {
+                    touch-action: none !important;
+                }
+
+                .App-dark & {
+                    color: #cecece !important;
+                }
+            }
+        }
+
+        // Adiciona padding-right ao textarea quando o ícone de expandir está visível
+        &:has(.input-agent__expand-icon-container) {
+            .MuiOutlinedInput-root > textarea {
+                padding-right: 40px !important;
+            }
+        }
+    }
+
+    &__contador {
+        padding: 0 1rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__icones {
+        display: flex;
+        align-items: center;
+    }
+
+    &__icon-file {
+        display: flex;
+        flex-direction: row;
+        align-content: flex-start;
+        max-width: 40px;
+
+        .icon-paper-clip {
+            font-size: 18px;
+            color: #2d2d2f;
+
+            .App-dark & {
+                color: #ececec;
+            }
+        }
+
+        .Mui-disabled .icon-paper-clip {
+            color: #b0b0b0;
+        }
+    }
+
+    &__icon-image {
+        font-size: 18px;
+        color: #2d2d2f !important;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+
+    & .icon-mic {
+        font-size: 18px;
+        color: #2d2d2f;
+
+        .App-dark & {
+            color: #ececec;
+        }
+    }
+
+    & .icon-temperatura {
+        .App-dark & {
+            color: #ececec;
+        }
+    }
+
+    .Mui-disabled .icon-mic:before {
+        color: #b0b0b0;
+    }
+
+    &__botao-enviar {
+        .icon-send {
+            font-size: var(--fonte-tamanho-16);
+            color: var(--cor-texto-desabilitado);
+            .App-dark & {
+                color: #49494b;
+            }
+        }
+
+        & .active-icon {
+            color: #4460f1 !important;
+
+            .App-dark & {
+                color: #88a6ff;
+            }
+        }
+    }
+
+    &__mensagem-atencao {
+        color: #767676;
+        text-align: center;
+        font-size: 12px;
+        line-height: normal;
+        padding: 0.5rem 0;
+    }
+
+    &__expand-icon-container {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 10;
+    }
+
+    &__expand-icon-button {
+        padding: 4px !important;
+
+        .icon-maximize,
+        .icon-minimize {
+            font-size: 16px;
+            color: #49494b;
+
+            .App-dark & {
+                color: #cecece;
+            }
+        }
+
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+
+            .App-dark & {
+                background-color: rgba(255, 255, 255, 0.08);
+            }
+        }
+    }
+}
+
+// Classe do InputBox para compatibilidade com estrutura atual do TSX
+.input-box__contador {
+    padding: 0 1rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

@@ -1,0 +1,15 @@
+name: Automatiza issue no Project NIA
+
+on:
+    issues:
+        types:
+            - opened
+
+jobs:
+    add-issue-to-project:
+        uses: TCU-TI/nia-github-workflows/.github/workflows/nia-project-issue-automation.yml@main
+        with:
+            projeto: 'ChatTCU' # OBRIGATÓRIO – nome do campo Projeto
+            dominio-tecnico: 'Frontend' # OBRIGATÓRIO – nome do campo Domínio Técnico
+        secrets:
+            nia-project-token: ${{ secrets.NIA_PROJECT_TOKEN }}

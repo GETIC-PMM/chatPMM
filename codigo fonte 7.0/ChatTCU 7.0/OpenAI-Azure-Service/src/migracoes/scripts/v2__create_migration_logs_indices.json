@@ -1,0 +1,76 @@
+{
+  "tipo": "CRIAR_INDICES",
+  "database": "chattcu",
+  "colecao": "migration_logs",
+  "indices": [
+    {
+      "nome": "idx_script_index",
+      "campos": [
+        {
+          "nome": "script_index",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Índice para script_index - identifica cada migração (sem unique no CosmosDB)"
+    },
+    {
+      "nome": "idx_nome_arquivo",
+      "campos": [
+        {
+          "nome": "nome_arquivo",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Buscar migração por nome do arquivo"
+    },
+    {
+      "nome": "idx_data_hora",
+      "campos": [
+        {
+          "nome": "data_hora",
+          "ordem": -1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Listar migrações por data/hora (descending)"
+    },
+    {
+      "nome": "idx_sucesso",
+      "campos": [
+        {
+          "nome": "sucesso",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Filtrar migrações bem-sucedidas vs falhadas"
+    },
+    {
+      "nome": "idx_script_data",
+      "campos": [
+        {
+          "nome": "script_index",
+          "ordem": 1
+        },
+        {
+          "nome": "data_hora",
+          "ordem": -1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Composite: encontrar histórico de execução de uma migração específica"
+    }
+  ]
+}

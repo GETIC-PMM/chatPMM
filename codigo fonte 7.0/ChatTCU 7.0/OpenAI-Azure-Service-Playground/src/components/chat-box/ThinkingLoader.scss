@@ -1,0 +1,130 @@
+.thinking-loader {
+  background: var(--thinking-bg);
+  padding: 8px 0;
+  color: var(--thinking-text);
+  max-width: 100%;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 4px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    background-color: unset !important;
+
+    &__chevron {
+      display: flex;
+      align-items: center;
+      line-height: 1;
+      font-size: 14px;
+      color: #949495;
+    }
+  }
+
+  &__title {
+    background: none;
+    color: #5d5d5d !important;
+    font-weight: 600;
+    opacity: 1;
+
+    &--loading {
+      animation: thinking-loader-shine 1.5s infinite ease-in-out;
+    }
+
+    &--expanded {
+      text-align: left;
+      animation: none;
+    }
+  }
+
+  &__dots {
+    span {
+      animation: thinking-loader-blink 1.4s infinite both;
+      font-weight: bold;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+
+  &__reasoning-track {
+    position: relative;
+    margin-top: 8px;
+    padding-left: 32px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 14px;
+      bottom: 22px;
+      border-left: 1.5px solid #1f1e1d26;
+    }
+  }
+
+  &__reasoning-track-icon {
+    position: absolute;
+    left: 8px;
+    font-size: 16px;
+    color: #717172;
+    background: transparent;
+    line-height: 1;
+    transform: translateX(-50%);
+
+    &--dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #717172;
+      font-size: 0;
+    }
+
+    &--start {
+      top: 0;
+    }
+
+    &--end {
+      bottom: 0;
+    }
+  }
+
+  &__reasoning {
+    color: #828282 !important;
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 14px;
+  }
+}
+
+@keyframes thinking-loader-shine {
+  0% {
+    background-position: -200% 0;
+  }
+  50% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes thinking-loader-blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,5 @@
+resources:
+  - ../../base
+  - ing.yaml
+patches:
+  - path: patch-deploy.yaml

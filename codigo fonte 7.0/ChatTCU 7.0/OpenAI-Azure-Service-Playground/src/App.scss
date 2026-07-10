@@ -1,0 +1,239 @@
+body {
+  height: 100%;
+}
+
+.App {
+  text-align: center;
+  overflow: hidden;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@media print {
+  /*Escondendo objetos que não devem aparecer na impressão*/
+  nav,
+  footer,
+  video,
+  audio,
+  object,
+  embed,
+  .chat-box__bloco-input,
+  .sidebar,
+  .chat-box__botao-rolagem,
+  .toolbar,
+  .message-item__icones-texto,
+  .highlighter__icon {
+    display: none !important;
+  }
+
+  //ajuste de conteúdo pra ser exibido na impressão
+  body,
+  .chat-box__container,
+  .chat-box {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /*Personalizando links*/
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+}
+
+/* ==========================================================================
+   # DESIGN TOKENS
+   ========================================================================== */
+:root {
+  // Sombras e Elevações
+  --sombra-pequena: 0 4px 8px rgba(45, 45, 47, 0.1);
+  --sombra-media: 0 8px 24px rgba(45, 45, 47, 0.2);
+  --sombra-grande: 0 16px 32px rgba(45, 45, 47, 0.2);
+  --sombra-extra-grande: 0 0 48px rgba(45, 45, 47, 0.4);
+
+  // Família de Fontes
+  --fonte-roboto: "Roboto", sans-serif;
+
+  // Pesos das Fontes
+  --fonte-peso-400: 400; // Regular
+  --fonte-peso-500: 500; // Medium
+  --fonte-peso-600: 600; // Semibold
+
+  // Tamanhos das Fontes
+  --fonte-tamanho-12: 12px;
+  --fonte-tamanho-14: 14px;
+  --fonte-tamanho-16: 16px;
+  --fonte-tamanho-18: 18px;
+  --fonte-tamanho-20: 20px;
+  --fonte-tamanho-24: 24px;
+  --fonte-tamanho-32: 32px;
+
+  // Alturas das Linhas
+  --linha-altura-14: 14px;
+  --linha-altura-16: 16px;
+  --linha-altura-18: 18px;
+  --linha-altura-20: 20px;
+  --linha-altura-24: 24px;
+  --linha-altura-28: 28px;
+  --linha-altura-32: 32px;
+
+  // Cores - Tons de Cinza
+  --cor-cinza-50: #fefefe;
+  --cor-cinza-100: #f2f2f2;
+  --cor-cinza-200: #ebebeb;
+  --cor-cinza-300: #b6b6b7;
+  --cor-cinza-400: #949495;
+  --cor-cinza-500: #717172;
+  --cor-cinza-600: #49494b;
+  --cor-cinza-700: #2d2d2f;
+  --cor-cinza-transparente-10: rgba(45, 45, 47, 0.1);
+  --cor-cinza-transparente-20: rgba(45, 45, 47, 0.2);
+  --cor-cinza-transparente-40: rgba(45, 45, 47, 0.4);
+  --cor-cinza-transparente-64: rgba(45, 45, 47, 0.64);
+
+  // Cores - Tons de Azul
+  --cor-azul-100: #f2f7ff;
+  --cor-azul-200: #e0ebff;
+  --cor-azul-300: #8eb6ff;
+  --cor-azul-400: #5a93f8;
+  --cor-azul-500: #3a71c7;
+  --cor-azul-600: #1c519b;
+  --cor-azul-700: #0d264a;
+
+  // Cores - Tons de Verde
+  --cor-verde-100: #ebfaf3;
+  --cor-verde-200: #cff4e2;
+  --cor-verde-300: #68c99a;
+  --cor-verde-400: #55a37d;
+  --cor-verde-500: #407c5f;
+  --cor-verde-600: #2a513e;
+  --cor-verde-700: #172b21;
+
+  // Cores - Tons de Amarelo
+  --cor-amarelo-100: #fff7da;
+  --cor-amarelo-200: #ffeba3;
+  --cor-amarelo-300: #ffc72e;
+  --cor-amarelo-400: #eaac00;
+  --cor-amarelo-500: #b78f00;
+  --cor-amarelo-600: #5c4700;
+  --cor-amarelo-700: #302600;
+
+  // Cores - Tons de Vermelho
+  --cor-vermelho-100: #fcf6f6;
+  --cor-vermelho-200: #f7e7e7;
+  --cor-vermelho-300: #e0a8a8;
+  --cor-vermelho-400: #d17d7d;
+  --cor-vermelho-500: #c04b4b;
+  --cor-vermelho-600: #950f0f;
+  --cor-vermelho-700: #530808;
+
+  // Cores - Tons de Roxo
+  --cor-roxo-100: #fbf4ff;
+  --cor-roxo-200: #f4e5fe;
+  --cor-roxo-300: #d7a0fb;
+  --cor-roxo-400: #c372f0;
+  --cor-roxo-500: #ac44c3;
+  --cor-roxo-600: #880080;
+  --cor-roxo-700: #4d0047;
+
+  // Cores - Fundos Semânticos
+  --cor-fundo-principal: var(--cor-cinza-100);
+  --cor-fundo-container: var(--cor-cinza-50);
+  --cor-fundo-modal: var(--cor-cinza-50);
+
+  // Cores - Textos Semânticos
+  --cor-texto-primario: var(--cor-cinza-700);
+  --cor-texto-secundario: var(--cor-cinza-600);
+  --cor-texto-terciario: var(--cor-cinza-500);
+  --cor-texto-desabilitado: var(--cor-cinza-400);
+  --cor-texto-inverso: var(--cor-cinza-50);
+  --cor-texto-erro: var(--cor-vermelho-600);
+  --cor-texto-sucesso: var(--cor-verde-600);
+  --cor-texto-aviso: var(--cor-amarelo-500);
+  --cor-texto-informacao: var(--cor-azul-500);
+
+  // Cores - Marca TCU
+  --cor-tcu-verde: #008237;
+  --cor-tcu-amarelo: #ffcc00;
+  --cor-tcu-azul: #2b2171;
+
+  // Bordas - Raios
+  --borda-raio-0: 0;
+  --borda-raio-4: 4px;
+  --borda-raio-6: 6px;
+  --borda-raio-8: 8px;
+  --borda-raio-16: 16px;
+  --borda-raio-24: 24px;
+  --borda-raio-redondo: 100px;
+
+  // Bordas - Espessuras
+  --borda-espessura-0: 0;
+  --borda-espessura-1: 1px;
+  --borda-espessura-15: 1.5px;
+  --borda-espessura-2: 2px;
+  --borda-espessura-4: 4px;
+  --borda-espessura-8: 8px;
+
+  // Espaçamentos
+  --espacamento-2: 2px;
+  --espacamento-4: 4px;
+  --espacamento-8: 8px;
+  --espacamento-12: 12px;
+  --espacamento-16: 16px;
+  --espacamento-24: 24px;
+  --espacamento-32: 32px;
+  --espacamento-40: 40px;
+  --espacamento-48: 48px;
+  --espacamento-56: 56px;
+  --espacamento-64: 64px;
+
+  // Tamanhos de Ícones
+  --icone-tamanho-8: 8px;
+  --icone-tamanho-12: 12px;
+  --icone-tamanho-16: 16px;
+  --icone-tamanho-20: 20px;
+  --icone-tamanho-24: 24px;
+  --icone-tamanho-32: 32px;
+  --icone-tamanho-40: 40px;
+  --icone-tamanho-48: 48px;
+  --icone-tamanho-56: 56px;
+}
+
+// Modo Escuro - Sobrescritas
+.App-dark {
+  // Cores - Tons de Cinza (Modo Escuro)
+  --cor-cinza-50: #242424;
+  --cor-cinza-100: #2e2e2e;
+  --cor-cinza-200: #303030;
+  --cor-cinza-300: #525252;
+  --cor-cinza-400: #6c6c6c;
+  --cor-cinza-500: #8f8f8f;
+  --cor-cinza-600: #c2c2c2;
+  --cor-cinza-700: #f9f9f9;
+  --cor-cinza-transparente-10: rgba(0, 0, 0, 0.16);
+  --cor-cinza-transparente-20: rgba(0, 0, 0, 0.24);
+  --cor-cinza-transparente-40: rgba(0, 0, 0, 0.4);
+  --cor-cinza-transparente-64: rgba(36, 36, 36, 0.64);
+
+  // Cores - Tons de Azul (Modo Escuro)
+  --cor-azul-100: #002558;
+  --cor-azul-200: #0044a5;
+  --cor-azul-300: #0067f9;
+  --cor-azul-400: #4794ff;
+  --cor-azul-500: #87b9ff;
+  --cor-azul-600: #deecff;
+  --cor-azul-700: #f2f8ff;
+
+  // Cores - Fundos Semânticos (Modo Escuro)
+  --cor-fundo-principal: var(--cor-cinza-50);
+  --cor-fundo-container: var(--cor-cinza-100);
+
+  // Cores - Textos Semânticos (Modo Escuro)
+  --cor-texto-primario: var(--cor-cinza-700);
+  --cor-texto-secundario: var(--cor-cinza-600);
+  --cor-texto-terciario: var(--cor-cinza-500);
+  --cor-texto-desabilitado: var(--cor-cinza-400);
+  --cor-texto-inverso: var(--cor-cinza-50);
+}

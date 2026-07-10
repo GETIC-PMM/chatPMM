@@ -1,0 +1,40 @@
+# Definicao de linguagem e versao
+# Para tornar adaptativo, usar 'python3' deixa o pre-commit escolher a instalação python3 ativa.
+# (Opcional) Rode scripts/adapt_precommit_python.py para sobrescrever com a versão exata (ex: python3.11) antes de instalar hooks.
+default_language_version:
+  python: python3
+# Estagios do git onde os hooks serao executados
+default_install_hook_types: [pre-commit, pre-push]
+repos:
+  # Repositorio isort - ordena os imports    
+  - repo: https://github.com/pycqa/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        name: isort (python)
+        args: ["--profile", "black"]
+  # Repositorio Black - formata o codigo python
+  - repo: https://github.com/psf/black
+    rev: 24.2.0
+    hooks:
+      - id: black
+  # Repositorio local - executa o pytest      
+  - repo: local
+    hooks:
+      # Hook pylint local para ter controle total
+      - id: pylint-custom
+        name: pylint-custom
+        entry: bash
+        args: [-c, 'pylint --rcfile=.pylintrc --fail-under=-10 --msg-template="{path}:{line}:{column}: {msg_id}: {msg} ({symbol})" "$@" 2>&1 || true', --]
+        language: system
+        types: [python]
+        exclude: ^(tests/|notebooks/|scripts/|docs/)
+        verbose: true
+      # Hook pytest
+      - id: pytest
+        name: pytest
+        stages: [pre-push]
+        types: [python]
+        entry: pytest
+        language: system
+        pass_filenames: false

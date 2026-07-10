@@ -1,0 +1,84 @@
+.chat-page {
+    &__root {
+        display: flex;
+        width: 100%;
+        min-height: 100dvh;
+        overflow: hidden;
+    }
+
+    &__nav {
+        transition: all 250ms ease-in;
+
+        @media (min-width: 768px) {
+            flex-shrink: 0;
+        }
+    }
+
+    &__drawer-temporary {
+        @media (min-width: 900px) {
+            display: none;
+        }
+
+        .MuiDrawer-paper {
+            box-sizing: border-box;
+            width: 400px;
+            background-image: unset !important;
+
+            @media (min-width: 1367px) {
+                width: 530px;
+            }
+        }
+    }
+
+    &__drawer-permanent {
+        .MuiDrawer-paper {
+            box-sizing: border-box;
+            transition: all 250ms ease-in;
+            border: none;
+            position: fixed;
+            height: 100dvh;
+            overflow: auto;
+            border-color: rgba(0, 0, 0, 0.12);
+        }
+
+        .App-dark & {
+            .MuiDrawer-paper {
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+        }
+    }
+
+    &__sidebar-toggle {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px !important;
+        transition:
+            left 250ms ease-in,
+            background-color 200ms ease !important;
+
+        .icon-sidebar {
+            font-size: 18px;
+            color: #49494b;
+
+            .App-dark & {
+                color: #ececec;
+            }
+        }
+
+        &:hover {
+            background-color: #e1e6fd !important;
+
+            .App-dark & {
+                background-color: #2f2f2f !important;
+            }
+        }
+    }
+
+    &__main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        min-height: 0;
+    }
+}

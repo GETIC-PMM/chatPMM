@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chattcu-gabi-backend-deploy
+  namespace: openai-azure
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: chattcu-gabi-backend
+      tier: backend
+      team: sesin
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: chattcu-gabi-backend
+        tier: backend
+        team: sesin
+    spec:
+      containers:
+        - name: chattcu-gabi-backend
+          image: ${image-name}-${module-name}:${tag-imagem-docker}
+          resources:
+            requests:
+              cpu: 50m
+              memory: 1Gi
+            limits:
+              cpu: 1000m
+              memory: 4Gi
+          livenessProbe:
+            httpGet:
+              path: /api/health/check
+              port: app-port
+            initialDelaySeconds: 20
+            failureThreshold: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /api/health/check
+              port: app-port
+            initialDelaySeconds: 20
+            failureThreshold: 5
+            periodSeconds: 10
+            timeoutSeconds: 1
+          env:
+            - name: GET_HOSTS_FROM
+              value: dns
+            - name: PROFILE
+              value: ${profile}
+
+          ports:
+            - name: app-port
+              containerPort: 8000

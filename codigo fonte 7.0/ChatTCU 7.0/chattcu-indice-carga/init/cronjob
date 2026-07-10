@@ -1,0 +1,25 @@
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# ==== FORMATO CORRETO PARA /etc/cron.d/ ====
+# Precisa especificar o USUÁRIO após os 5 campos de tempo
+* * * * * root echo "Cron ativo cronjob: $(date)" >> /var/log/cron_ativo.log
+
+# ==== COMPARAÇÃO DOS FORMATOS ====
+# ERRADO (sem usuário):  * * * * * comando
+# CORRETO (com usuário): * * * * * root comando
+
+# ==== BLOCO DE TESTE: Executa em horários específicos para teste ====
+20 19 * * * root /app/init/run_with_env_normas.sh
+30 19 * * * root /app/init/run_with_env_juris.sh
+
+# ==== BLOCO DE PRODUÇÃO: Executa toda quinta-feira ====
+0 22 * * 4 root /app/init/run_with_env_normas.sh
+0 23 * * 4 root /app/init/run_with_env_juris.sh
+
+# ==== BLOCO DE PRODUÇÃO: Executa toda sexta-feira ====
+0 8 * * 5 root /app/init/run_with_env_normas.sh
+30 8 * * 5 root /app/init/run_with_env_juris.sh
+
+# ==== BLOCO DE PRODUÇÃO: Executa todo dia 1º do mês ====
+0 0 1 1,4,7,10 * python3 /app/src/services/limpa_cron_log.py

@@ -1,0 +1,351 @@
+.list-accordion {
+    padding: 0 !important;
+}
+.list-folder {
+    background-color: transparent;
+
+    .MuiAccordion-root {
+        box-shadow: none !important;
+        border: 1px solid #cfcfcf !important;
+        border-radius: 8px !important;
+
+        .App-dark & {
+            border-color: #444444 !important;
+        }
+
+        &:before {
+            display: none !important;
+        }
+    }
+
+    &__checkbox {
+        padding: 0 !important;
+        margin-right: 0.5rem !important;
+    }
+
+    .MuiPaper-root {
+        box-shadow: none !important;
+        border-radius: 8px !important;
+
+        .App-dark & {
+            border-color: #444444 !important;
+        }
+    }
+
+    &__itens {
+        height: 42px;
+        gap: 12px;
+        padding: 1rem;
+
+        .folder-actions .icon-more-vertical,
+        .file-actions .icon-more-vertical {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        &:hover .folder-actions .icon-more-vertical,
+        &:hover .file-actions .icon-more-vertical {
+            opacity: 1;
+        }
+
+        &:hover {
+            background-color: #e1e6fd !important;
+            cursor: pointer;
+        }
+    }
+
+    &__subitens {
+        height: 41px;
+
+        .folder-actions .icon-more-vertical,
+        .file-actions .icon-more-vertical {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        &:hover .folder-actions .icon-more-vertical,
+        &:hover .file-actions .icon-more-vertical {
+            opacity: 1;
+        }
+
+        &:hover {
+            background-color: #e1e6fd !important;
+            cursor: pointer;
+        }
+    }
+
+    .folder-actions--menu-open .icon-more-vertical,
+    .file-actions--menu-open .icon-more-vertical {
+        opacity: 1 !important;
+    }
+
+    @media (max-width: 768px) {
+        &__itens .folder-actions .icon-more-vertical,
+        &__subitens .file-actions .icon-more-vertical {
+            opacity: 1;
+        }
+    }
+
+    .box-children {
+        position: relative;
+        padding-left: 0;
+
+        .list-folder__subitens {
+            display: flex;
+            gap: 1rem;
+            padding: 0 1rem;
+
+            // Itens fixos não devem encolher quando o nome for longo
+            > .MuiCheckbox-root,
+            > .list-folder__chevron-file,
+            > .box-circular-progress,
+            > [class^="icon-"] {
+                flex-shrink: 0;
+            }
+
+            &:before {
+                content: "";
+                position: absolute;
+                top: 0px;
+                left: 25px;
+                width: 2px;
+                height: 40px;
+                border-left: 1px solid #e4e4e7;
+
+                z-index: 2;
+
+                .App-dark & {
+                    border-color: #444444;
+                }
+            }
+        }
+    }
+
+    &__icon-button {
+        cursor: pointer;
+        padding: 4px;
+    }
+
+    &__icon-small {
+        font-size: 15px;
+    }
+
+    &__chevron {
+        margin-right: 8px;
+        font-size: 14px;
+        color: inherit;
+    }
+
+    &__title-accordion {
+        width: 100%;
+    }
+
+    &__header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+        flex: 1;
+    }
+
+    &__titulo-arquivos {
+        text-align: left;
+        color: #2d2d2f;
+        font-size: 13px !important;
+        line-height: 1rem !important;
+        font-weight: 500 !important;
+        flex: 1;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+
+        &--expanded {
+            color: var(--cor-primaria-azul) !important;
+
+            .App-dark & {
+                color: var(--cor-primaria-azul) !important;
+            }
+        }
+    }
+
+    &__accordion-summary {
+        flex-direction: row-reverse;
+        width: 100%;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: bold;
+        min-height: 52px !important;
+        position: relative;
+        color: #4460f1;
+
+        .MuiAccordionSummary-content {
+            width: 100%;
+            margin: 0 !important;
+            display: flex;
+            align-items: center;
+        }
+
+        &::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1.5px;
+            border-radius: 2px;
+            transition: background 0.2s;
+            background: transparent;
+        }
+
+        &.Mui-expanded {
+            color: #4460f1;
+
+            &::after {
+                background: #4460f1;
+            }
+        }
+
+        & .Mui-expanded {
+            margin: 8px 0;
+        }
+    }
+
+    .icon-chevron-right,
+    .icon-chevron-down,
+    .icon-chevron-up {
+        font-size: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+
+        .App-dark & {
+            color: #cecece;
+        }
+    }
+
+    .icon-pdf,
+    .icon-doc-word,
+    .icon-xls-excel,
+    .icon-video,
+    .icon-volume,
+    .icon-link {
+        color: #71717b !important;
+        font-size: 16px;
+    }
+
+    &__icon-disabled {
+        color: transparent !important;
+    }
+
+    &__tab-counter {
+        padding: 2px 6px;
+        background-color: #eceffe;
+        border-radius: 99px;
+        color: #4460f1 !important;
+        font-weight: 600 !important;
+        font-size: 11px !important;
+
+        .App-dark & {
+            background-color: #212121 !important;
+            color: #ececec;
+        }
+    }
+
+    &__name {
+        flex: 1;
+        min-width: 0;
+
+        & .MuiTypography-root {
+            font-size: 13px;
+            color: #2d2d2f;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            flex: 1;
+            min-width: 0;
+            text-align: justify;
+
+            .App-dark & {
+                color: #cecece !important;
+            }
+        }
+
+        &-children {
+            flex: 1;
+            min-width: 0;
+
+            & .MuiTypography-root {
+                font-size: 13px !important;
+                color: #2d2d2f;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow: hidden;
+                font-weight: 400 !important;
+                flex: 1;
+                min-width: 0;
+                text-align: left;
+
+                .App-dark & {
+                    color: #cecece !important;
+                }
+            }
+        }
+    }
+
+    .MuiCircularProgress-indeterminate,
+    .box-circular-progress {
+        padding: 9px;
+        width: unset !important;
+        height: unset !important;
+    }
+
+    &__contador {
+        padding: 4px 8px;
+        background-color: #eceffe;
+        border-radius: 99px;
+        color: #4460f1 !important;
+        font-weight: 500 !important;
+        font-size: 10px !important;
+
+        .App-dark & {
+            background-color: #212121 !important;
+            color: #ececec;
+        }
+    }
+
+    &__bp-icon {
+        border-radius: 4px;
+        width: 14px;
+        height: 14px;
+        background-color: #fff;
+        border: 0.3px solid #717172;
+
+        .App-dark & {
+            background-color: #121212 !important;
+        }
+
+        &-desabilitado {
+            border-radius: 4px;
+            width: 14px;
+            height: 14px;
+            background-color: #ededed;
+            border: 0.3px solid #b6b6b7;
+
+            .App-dark & {
+                background-color: #282828 !important;
+            }
+        }
+
+        &:hover {
+            background-color: #ebf1f5;
+        }
+    }
+
+    &__chevron-file {
+        width: 12px;
+    }
+}

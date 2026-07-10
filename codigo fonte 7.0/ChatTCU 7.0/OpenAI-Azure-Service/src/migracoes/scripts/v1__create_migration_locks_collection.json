@@ -1,0 +1,20 @@
+{
+  "tipo": "CRIAR_INDICES",
+  "database": "chattcu",
+  "colecao": "migration_locks",
+  "indices": [
+    {
+      "nome": "idx_expires_at_ttl",
+      "campos": [
+        {
+          "nome": "expires_at",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "expireAfterSeconds": 0
+      },
+      "descricao": "TTL index para limpeza automática de locks expirados"
+    }
+  ]
+}

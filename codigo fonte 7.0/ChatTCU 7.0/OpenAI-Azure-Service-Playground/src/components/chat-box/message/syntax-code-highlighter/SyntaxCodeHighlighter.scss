@@ -1,0 +1,70 @@
+@use "../../../sass/mixins" as *;
+
+.syntax-highlighter {
+    width: 760px;
+    overflow-x: auto;
+
+    @include barra-de-rolagem;
+
+    @media screen and (max-width: 1280px) {
+        max-width: 580px;
+    }
+
+    @media screen and (max-width: 636px) {
+        max-width: 100%;
+        width: 330px;
+    }
+
+    &__header {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: space-between;
+        height: 45px;
+        padding: 0 1rem;
+        border-radius: 8px 8px 0px 0px;
+        background: #eceffe;
+        color: #49494b;
+        min-width: max-content;
+
+        .App-dark & {
+            background-color: #252525 !important;
+            color: #cececc;
+        }
+    }
+
+    .icon-check {
+        font-size: 16px;
+        color: #10b981 !important;
+    }
+
+    .icon-copy {
+        font-size: 20px;
+        color: #71717b !important;
+        cursor: pointer;
+
+        .App-dark & {
+            color: #a3a3a3 !important;
+        }
+    }
+
+    &__custom {
+        border-radius: 0 0 22px 22px;
+        background-color: #f6f7fe !important;
+        box-shadow: --sombra-pequena;
+        color: #49494b !important;
+        overflow-x: auto;
+        padding: 0 1rem !important;
+
+        .App-dark & {
+            background-color: #1e1f21 !important;
+            color: #ececec !important;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+    }
+}

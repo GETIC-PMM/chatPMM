@@ -1,0 +1,219 @@
+@use "../sass/mixins" as *;
+
+.dialog-temperature {
+    &__select-value {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__select-paper {
+        max-height: 50% !important;
+
+        @include barra-de-rolagem;
+        }
+
+    &__menu-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    &__vendor-label {
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        color: #9b9da1 !important;
+        line-height: 1 !important;
+        padding: 10px 16px 4px !important;
+        letter-spacing: 0.6px;
+        background-color: transparent !important;
+        position: static !important;
+
+        &--default {
+            color: #4460f1 !important;
+        }
+    }
+
+    &__menu-item-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__menu-item-check {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 1px solid #7fc599;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__menu-item-check-icon {
+        color: #7fc599;
+        font-size: 10px;
+    }
+
+    &__prompt-input {
+        // aplicado no input do MUI TextField
+        font-size: 12px;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: var(--espacamento-24) !important;
+        min-width: 600px;
+
+        @media screen and (max-width: 500px) {
+            min-width: 100%;
+        }
+
+        .App-dark & {
+            color: #cecece !important;
+            background-color: #212121 !important;
+        }
+    }
+
+    &__pin-icon {
+        font-size: 16px;
+        color: #4460f1 !important;
+    }
+
+    &__description {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &__description-highlight {
+        font-size: var(--fonte-tamanho-12) !important;
+        color: var(--cor-texto-terciario) !important;
+    }
+
+    &__slider-container {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--cor-texto-primario) !important;
+
+        & .icon-x {
+            font-size: var(--fonte-tamanho-18);
+            .App-dark & {
+                color: #cecece !important;
+                background-color: #212121 !important;
+            }
+        }
+
+        & h3 {
+            .App-dark & {
+                color: #cecece !important;
+            }
+        }
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--espacamento-8);
+
+        & textarea {
+            @include barra-de-rolagem;
+        }
+
+        &--bordered {
+            border: 1px solid #b6b6b7;
+            border-radius: 8px;
+            padding: 24px;
+        }
+    }
+
+    &__section-header {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 8px;
+    }
+
+    &__section-header-title {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        color: #2d2d2f !important;
+
+        .App-dark & {
+            color: #ccc !important;
+        }
+    }
+
+    &__section-header-subtitle {
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        color: #717172 !important;
+
+        .App-dark & {
+            color: #cecece !important;
+        }
+    }
+
+    &__title {
+        font-size: var(--fonte-tamanho-20) !important;
+        color: var(--cor-texto-primario) !important;
+        font-weight: var(--fonte-peso-500) !important;
+        display: flex;
+        align-items: center;
+
+        .App-dark & {
+            color: #ccc !important;
+        }
+    }
+
+    &__section-title {
+        font-size: var(--fonte-tamanho-14) !important;
+        color: var(--cor-texto-primario) !important;
+        font-weight: var(--fonte-peso-600) !important;
+
+        .App-dark & {
+            color: #ccc !important;
+        }
+
+        .icon-help-circle {
+            font-size: var(--fonte-tamanho-14);
+
+            .App-dark & {
+                color: #cecece !important;
+            }
+        }
+    }
+
+    &__section-substitle {
+        font-size: var(--fonte-tamanho-12) !important;
+        color: var(--cor-texto-terciario) !important;
+
+        .App-dark & {
+            color: #cecece !important;
+        }
+    }
+
+    &__number {
+        font-weight: bold;
+        font-size: var(--fonte-tamanho-12);
+    }
+
+    &__botao {
+        & button {
+            & span {
+                .App-dark & {
+                    text-transform: none !important;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,14 @@
+.upload-drop-down {
+    // &__box-button {
+    //     display: flex;
+    //     width: 70px;
+    //     justify-content: flex-start;
+    // }
+
+    &__button-upload {
+        display: flex !important;
+        gap: 4px !important;
+        flex-direction: row-reverse !important;
+        color: #4460f1 !important;
+    }
+}

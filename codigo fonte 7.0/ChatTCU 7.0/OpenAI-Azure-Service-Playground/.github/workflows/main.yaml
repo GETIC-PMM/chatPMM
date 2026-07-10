@@ -1,0 +1,236 @@
+name: CI/CD Playground (checa código, build, deploy prod)
+
+on:
+    workflow_dispatch:
+    push:
+        branches:
+            - main
+        paths:
+            - .github/workflows/**
+            - k8s/**
+            - src/**
+            - tests/**
+            - Dockerfile
+            - package.json
+            - package-lock.json
+            - env/**
+            - appPackage/**
+            - infra/**
+            - aad.manifest.json
+            - m365agents.yml
+
+env:
+    NAMESPACE: openai-azure
+
+jobs:
+    detectar-mudancas:
+        name: Detectar arquivos alterados
+        runs-on: aks-runner
+        outputs:
+            app: ${{ steps.changes.outputs.app }}
+            teams: ${{ steps.changes.outputs.teams }}
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 2
+
+            - name: Verifica quais paths foram alterados
+              id: changes
+              run: |
+                  changed=$(git diff --name-only HEAD~1 HEAD)
+                  app=$(echo "$changed" | grep -qE '^(src/|tests/|k8s/|\.github/|Dockerfile|package\.json|package-lock\.json)' && echo true || echo false)
+                  teams=$(echo "$changed" | grep -qE '^(env/|appPackage/|infra/|aad\.manifest\.json|m365agents\.yml)' && echo true || echo false)
+                  echo "app=$app" >> $GITHUB_OUTPUT
+                  echo "teams=$teams" >> $GITHUB_OUTPUT
+
+    checa-codigo-e-efetua-build:
+        name: Validação de Código e Efetua build e push da imagem
+        needs: detectar-mudancas
+        if: needs.detectar-mudancas.outputs.app == 'true'
+        runs-on: aks-runner
+        outputs:
+            docker-tag-prod: ${{ steps.meta-prod.outputs.tags }}
+            docker-tag-dev: ${{ steps.meta-dev.outputs.tags }}
+
+        steps:
+            - name: Executa o checkout
+              uses: actions/checkout@v4
+
+            - name: Configura o Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: 'npm'
+                  cache-dependency-path: package-lock.json
+
+            - name: Instala dependências
+              env:
+                  NODE_OPTIONS: --max-old-space-size=8192
+              run: npm ci
+
+            - name: Verifica lint e formatação
+              env:
+                  NODE_OPTIONS: --max-old-space-size=8192
+              run: npm run lint && npm run format:check
+
+            - name: Executa testes unitários
+              env:
+                  NODE_OPTIONS: --max-old-space-size=8192
+              run: npm run test:ci
+
+            - name: SonarQube Scan
+              uses: SonarSource/sonarqube-scan-action@v5.3.0
+              with:
+                  projectBaseDir: .
+              env:
+                  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+                  SONAR_ROOT_CERT: ${{ vars.SRV_CA01 }}
+                  SONAR_HOST_URL: https://sonar.cpic.tcu.gov.br/
+                  NODE_OPTIONS: --max-old-space-size=8192
+
+            - name: Executa Build da aplicação React (dev/aceite)
+              env:
+                  NODE_OPTIONS: --max-old-space-size=8192
+              run: npm run build -- --mode staging
+
+            - name: Configura o ambiente Docker
+              uses: tcu-ti/github-actions/setup-docker@main
+              with:
+                  dockerhub-username: ${{ vars.DOCKERHUB_USERNAME }}
+                  dockerhub-token: ${{ secrets.DOCKERHUB_TOKEN }}
+                  harbor-user: ${{ vars.HARBOR_USER }}
+                  harbor-token: ${{ secrets.USR_HARBOR_JENKINS_PW }}
+
+            - name: Constrói metadados da imagem (dev)
+              id: meta-dev
+              uses: docker/metadata-action@v5
+              with:
+                  images: ${{ vars.REGISTRY }}/aplicacoes/openai-azure-playground-frontend
+                  tags: |
+                      type=sha,suffix=-dev
+
+            - name: Executa o build e push da imagem (dev)
+              uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  push: true
+                  tags: ${{ steps.meta-dev.outputs.tags }}
+                  labels: ${{ steps.meta-dev.outputs.labels }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+
+            - name: Executa Build da aplicação React (prod)
+              env:
+                  NODE_OPTIONS: --max-old-space-size=8192
+              run: npm run build
+
+            - name: Constrói metadados da imagem (prod)
+              id: meta-prod
+              uses: docker/metadata-action@v5
+              with:
+                  images: ${{ vars.REGISTRY }}/aplicacoes/openai-azure-playground-frontend
+                  tags: |
+                      type=sha
+
+            - name: Executa o build e push da imagem (prod)
+              uses: docker/build-push-action@v6
+              with:
+                  context: .
+                  push: true
+                  tags: ${{ steps.meta-prod.outputs.tags }}
+                  labels: ${{ steps.meta-prod.outputs.labels }}
+                  cache-from: type=gha
+                  cache-to: type=gha,mode=max
+
+    teamsapp-deploy:
+        name: Provision e Deploy do Teams App
+        needs: detectar-mudancas
+        if: needs.detectar-mudancas.outputs.teams == 'true' || needs.detectar-mudancas.outputs.app == 'true'
+        runs-on: aks-runner
+        strategy:
+            matrix:
+                include:
+                    - env: dev
+                    - env: prod
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Instala libsecret (dependência do atk auth)
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y libsecret-1-dev
+
+            - name: Configura Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            - name: Instala CLI do Microsoft 365 Agents Toolkit
+              run: npm install -g @microsoft/m365agentstoolkit-cli
+
+            - name: Autenticar no Azure usando Service Principal
+              run: |
+                  npx atk auth login azure --username ${{ secrets.AZURE_CLIENT_ID }} \
+                    --service-principal true \
+                    --tenant ${{ secrets.AZURE_TENANT_ID }} \
+                    --password ${{ secrets.AZURE_CLIENT_SECRET }} \
+                    --interactive false
+
+            - name: Executa provision do ChatTCU no Teams
+              if: needs.detectar-mudancas.outputs.teams == 'true'
+              env:
+                  NODE_OPTIONS: --max-old-space-size=6144
+              run: npx atk provision --env ${{ matrix.env }} --interactive false
+
+            - name: Executa deploy do ChatTCU no Teams
+              env:
+                  NODE_OPTIONS: --max-old-space-size=6144
+              run: npx atk deploy --env ${{ matrix.env }} --interactive false
+
+    deploy-para-o-rancher:
+        name: Deploy nos Ambientes
+        needs: [detectar-mudancas, checa-codigo-e-efetua-build]
+        if: needs.detectar-mudancas.outputs.app == 'true'
+        runs-on: aks-runner
+        strategy:
+            matrix:
+                include:
+                    - env: dev
+                      kustomize_path: k8s/overlays/dev/
+                    - env: aceite
+                      kustomize_path: k8s/overlays/aceite/
+                    - env: prod
+                      kustomize_path: k8s/overlays/prod/
+
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup kubectl
+              uses: azure/setup-kubectl@v4
+              with:
+                  version: latest
+
+            - uses: Azure/k8s-set-context@v4
+              with:
+                  kubeconfig: >-
+                      ${{ matrix.env == 'dev' && secrets.KUBE_CONFIG_DESENVOL ||
+                      matrix.env == 'aceite' && secrets.KUBE_CONFIG_ACEITE ||
+                      matrix.env == 'prod' && secrets.KUBE_CONFIG_PRODUCAO }}
+
+            - uses: azure/k8s-bake@v3
+              id: bake
+              with:
+                  renderEngine: kustomize
+                  kustomizationPath: ${{ matrix.kustomize_path }}
+                  kubectl-version: 'latest'
+
+            - name: Deploy no ambiente ${{ matrix.env }}
+              uses: Azure/k8s-deploy@v5
+              with:
+                  namespace: ${{ env.NAMESPACE }}
+                  images: >-
+                      ${{ (matrix.env == 'dev' || matrix.env == 'aceite')
+                      && needs.checa-codigo-e-efetua-build.outputs.docker-tag-dev
+                      || needs.checa-codigo-e-efetua-build.outputs.docker-tag-prod }}
+                  manifests: ${{ steps.bake.outputs.manifestsBundle }}

@@ -1,0 +1,1713 @@
+[
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a6ff"
+  },
+  "model_key": "gpt-5.5-thinking",
+  "model_type": "LLM",
+  "display_name": "GPT-5.5 Thinking",
+  "deployment_name": "gpt-5.5",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 1050000,
+  "max_words": 680000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Forte capacidade de racioc\u00ednio, alta precis\u00e3o nas respostas e excelente desempenho em tarefas complexas, criativas e anal\u00edticas.",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": true,
+  "min_reasoning_effort": "medium",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": true,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 1
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a700"
+  },
+  "model_key": "gpt-5.4-pro",
+  "model_type": "LLM",
+  "display_name": "GPT-5.4 Pro",
+  "deployment_name": "gpt-5.4-pro",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 1050000,
+  "max_words": 680000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Modelo de linguagem geral, oferece respostas mais precisas, conversas mais naturais e compreens\u00e3o contextual aprimorada para uma ampla gama de casos de uso.",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": true,
+  "min_reasoning_effort": "medium",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 2
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a701"
+  },
+  "model_key": "gpt-5.4-thinking",
+  "model_type": "LLM",
+  "display_name": "GPT-5.4 Thinking",
+  "deployment_name": "gpt-5.4",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 1050000,
+  "max_words": 680000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Modelo avan\u00e7ado focado em racioc\u00ednio profundo, capaz de analisar problemas complexos com mais clareza e precis\u00e3o. Destaca-se na resolu\u00e7\u00e3o passo a passo, compreens\u00e3o de contextos desafiadores e gera\u00e7\u00e3o de respostas mais estruturadas, sendo ideal para tarefas que exigem l\u00f3gica, planejamento e an\u00e1lise detalhada.",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": true,
+  "min_reasoning_effort": "none",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": true,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 3
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a702"
+  },
+  "model_key": "gpt-5.3-instant",
+  "model_type": "LLM",
+  "display_name": "GPT-5.3 Instant",
+  "deployment_name": "gpt-5.3-chat",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 128000,
+  "max_words": 60000,
+  "max_tokens_out": 16384,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Respostas mais r\u00e1pidas, mais precisas e busca na web aprimorada. Oferece uma experi\u00eancia de conversa mais natural e fluida, com menos ressalvas desnecess\u00e1rias",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": false,
+  "min_reasoning_effort": "none",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 4
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a703"
+  },
+  "model_key": "gpt-5.2-thinking",
+  "model_type": "LLM",
+  "display_name": "GPT-5.2 Thinking",
+  "deployment_name": "gpt-5.2",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 400000,
+  "max_words": 200000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Voltado para racioc\u00ednio estruturado, capaz de lidar com problemas complexos com boa precis\u00e3o e clareza, sendo eficiente em an\u00e1lises passo a passo e tarefas que exigem l\u00f3gica",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": false,
+  "min_reasoning_effort": "none",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 5
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a704"
+  },
+  "model_key": "gpt-5.2-instant",
+  "model_type": "LLM",
+  "display_name": "GPT-5.2 Instant",
+  "deployment_name": "gpt-5-mini",
+  "version": "2024-12-01-preview",
+  "responses_api_version": null,
+  "max_tokens": 128000,
+  "max_words": 60000,
+  "max_tokens_out": 16384,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Otimizado para respostas r\u00e1pidas, oferecendo boa qualidade com baixa lat\u00eancia, sendo ideal para intera\u00e7\u00f5es \u00e1geis e tarefas do dia a dia.",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": false,
+  "min_reasoning_effort": "none",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": true,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": true,
+  "posicao": 6
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a705"
+  },
+  "model_key": "GPT-5.1 Thinking",
+  "model_type": "LLM",
+  "display_name": "GPT-5.1 Thinking",
+  "deployment_name": "gpt-5.1",
+  "version": "2024-12-01-preview",
+  "responses_api_version": null,
+  "max_tokens": 400000,
+  "max_words": 200000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Avan\u00e7ado de racioc\u00ednio, agora mais f\u00e1cil de entender e mais r\u00e1pido em tarefas simples, mais persistente em tarefas complexas",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": false,
+  "min_reasoning_effort": "none",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 7
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a706"
+  },
+  "model_key": "GPT-5.1 Instant",
+  "model_type": "LLM",
+  "display_name": "GPT-5.1 Instant",
+  "deployment_name": "gpt-5.1-chat",
+  "version": "2024-12-01-preview",
+  "responses_api_version": null,
+  "max_tokens": 128000,
+  "max_words": 60000,
+  "max_tokens_out": 16384,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Mais acolhedor por padr\u00e3o, mais conversacional e melhor em seguir suas instru\u00e7\u00f5es.",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": false,
+  "min_reasoning_effort": "none",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 8
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a707"
+  },
+  "model_key": "GPT-5 Thinking",
+  "model_type": "LLM",
+  "display_name": "GPT-5 Thinking",
+  "deployment_name": "gpt-5",
+  "version": "2024-12-01-preview",
+  "responses_api_version": null,
+  "max_tokens": 400000,
+  "max_words": 200000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Melhorias significativas em capacidades de racioc\u00ednio e velocidade de processamento.",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": false,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 9
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a708"
+  },
+  "model_key": "GPT-5 Instant",
+  "model_type": "LLM",
+  "display_name": "GPT-5 Instant",
+  "deployment_name": "gpt-5-chat",
+  "version": "2024-12-01-preview",
+  "responses_api_version": null,
+  "max_tokens": 128000,
+  "max_words": 60000,
+  "max_tokens_out": 16384,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Combina intelig\u00eancia e velocidade para todos os cen\u00e1rios",
+  "tiktoken_modelo": "gpt-5-",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.3e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 10
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a709"
+  },
+  "model_key": "GPT-4.1",
+  "model_type": "LLM",
+  "display_name": "GPT-4.1",
+  "deployment_name": "gpt-4.1",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 1047576,
+  "max_words": 680000,
+  "max_tokens_out": 32768,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Projetado para racioc\u00ednio complexo e tarefas de alta dificuldade, equipado com a capacidade de lidar com contextos ultra longos de mais de um milh\u00e3o de tokens",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": false,
+  "output_reasoning": false,
+  "min_temperatura": 0,
+  "min_top_p": 0.95,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 2e-06,
+   "output": 8e-06,
+   "input_cached_tokens": 5e-07,
+   "output_reasoning_tokens": 0,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 11
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a70a"
+  },
+  "model_key": "GPT-4o",
+  "model_type": "LLM",
+  "display_name": "GPT-4o",
+  "deployment_name": "gpt-4o",
+  "version": "2024-02-15-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 128000,
+  "max_words": 60000,
+  "max_tokens_out": 16384,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Combina intelig\u00eancia e velocidade para todos os cen\u00e1rios",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": false,
+  "output_reasoning": false,
+  "min_temperatura": 0,
+  "min_top_p": 0.95,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 2.5e-06,
+   "output": 1e-05,
+   "input_cached_tokens": 1.25e-06,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 12
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a70b"
+  },
+  "model_key": "o1",
+  "model_type": "LLM",
+  "display_name": "o1",
+  "deployment_name": "o1",
+  "version": "2024-12-01-preview",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 60000,
+  "max_tokens_out": 100000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Otimizado para tarefas de racioc\u00ednio em STEM (ci\u00eancia, tecnologia, engenharia e matem\u00e1tica), com foco especial em matem\u00e1tica e codifica\u00e7\u00e3o",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": false,
+  "reasoning_support": true,
+  "min_reasoning_effort": null,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": false,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.5e-05,
+   "output": 6e-05,
+   "input_cached_tokens": 7.5e-06,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 13
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a70c"
+  },
+  "model_key": "o3",
+  "model_type": "LLM",
+  "display_name": "o3",
+  "deployment_name": "o3",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 200000,
+  "max_words": 60000,
+  "max_tokens_out": 100000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Sistema de racioc\u00ednio multimodal capaz de \"pensar com imagens\", fornecendo excelente solu\u00e7\u00f5es para cen\u00e1rios complexos que exigem an\u00e1lise profunda",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": true,
+  "min_reasoning_effort": "low",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": true,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 2e-06,
+   "output": 8e-06,
+   "input_cached_tokens": 5e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 14
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a70d"
+  },
+  "model_key": "o4-mini",
+  "model_type": "LLM",
+  "display_name": "o4-mini",
+  "deployment_name": "o4-mini",
+  "version": "2024-12-01-preview",
+  "responses_api_version": "2025-11-15-preview",
+  "max_tokens": 200000,
+  "max_words": 60000,
+  "max_tokens_out": 100000,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-chat-gpt",
+  "description": "Econ\u00f4mico, com intelig\u00eancia textual excepcional e capacidades avan\u00e7adas de racioc\u00ednio multimodal",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AZURE",
+  "regiao": null,
+  "stream_support": true,
+  "reasoning_support": true,
+  "min_reasoning_effort": "low",
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "output_reasoning": true,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 1.1e-06,
+   "output": 4.4e-06,
+   "input_cached_tokens": 2.8e-07,
+   "tokenizer_config": {
+    "tokensPerName": -1,
+    "tokenizerModel": "gpt-4o",
+    "tokensPerMessage": 4
+   }
+  },
+  "ativo": false,
+  "posicao": 15
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a70e"
+  },
+  "model_key": "claude-4-7-opus",
+  "model_type": "LLM",
+  "display_name": "Claude 4.7 Opus",
+  "deployment_name": "us.anthropic.claude-opus-4-7",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 64000,
+  "icon": "icon-ia-claude",
+  "description": "Com avan\u00e7os revolucion\u00e1rios em planejamento ag\u00eantico, codifica\u00e7\u00e3o, racioc\u00ednio. Com pensamento adaptativo, ele se destaca em programa\u00e7\u00e3o complexa, an\u00e1lise financeira e trabalho de conhecimento empresarial.",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.5e-05,
+   "input_tokens": 1.5e-05,
+   "output": 7.5e-05,
+   "output_tokens": 7.5e-05,
+   "cache_read_input_tokens": 1.5e-06,
+   "cache_creation_input_tokens": 1.875e-05
+  },
+  "ativo": false,
+  "posicao": 16
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a70f"
+  },
+  "model_key": "claude-4-6-opus",
+  "model_type": "LLM",
+  "display_name": "Claude 4.6 Opus",
+  "deployment_name": "us.anthropic.claude-opus-4-6-v1",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 64000,
+  "icon": "icon-ia-claude",
+  "description": "Inteligente, eficiente e muito bom para programa\u00e7\u00e3o, agentes e uso de computadores. Apresenta desempenho significativamente superior em tarefas cotidianas, como pesquisas aprofundadas",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.5e-05,
+   "input_tokens": 1.5e-05,
+   "output": 7.5e-05,
+   "output_tokens": 7.5e-05,
+   "cache_read_input_tokens": 1.5e-06,
+   "cache_creation_input_tokens": 1.875e-05
+  },
+  "ativo": false,
+  "posicao": 17
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a710"
+  },
+  "model_key": "Claude 4.5 Opus",
+  "model_type": "LLM",
+  "display_name": "Claude 4.5 Opus",
+  "deployment_name": "us.anthropic.claude-opus-4-5-20251101-v1:0",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 64000,
+  "max_reasoning_tokens": 32000,
+  "icon": "icon-ia-claude",
+  "description": "",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.5e-05,
+   "input_tokens": 1.5e-05,
+   "output": 7.5e-05,
+   "output_tokens": 7.5e-05,
+   "cache_read_input_tokens": 1.5e-06,
+   "cache_creation_input_tokens": 1.875e-05
+  },
+  "ativo": false,
+  "posicao": 18
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a711"
+  },
+  "model_key": "Claude 4.1 Opus",
+  "model_type": "LLM",
+  "display_name": "Claude 4.1 Opus",
+  "deployment_name": "us.anthropic.claude-opus-4-1-20250805-v1:0",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 8192,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-claude",
+  "description": "Para tarefas ag\u00eanticas, codifica\u00e7\u00e3o no mundo real e racioc\u00ednio profundo",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.5e-05,
+   "input_tokens": 1.5e-05,
+   "output": 7.5e-05,
+   "output_tokens": 7.5e-05,
+   "cache_read_input_tokens": 1.5e-06,
+   "cache_creation_input_tokens": 1.875e-05
+  },
+  "ativo": false,
+  "posicao": 19
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a712"
+  },
+  "model_key": "Claude 4 Opus",
+  "model_type": "LLM",
+  "display_name": "Claude 4 Opus",
+  "deployment_name": "us.anthropic.claude-opus-4-20250514-v1:0",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 8192,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-claude",
+  "description": "Campe\u00e3o em programa\u00e7\u00e3o, racioc\u00ednio profundo, fluxos de trabalho ag\u00eanticos - Bases de c\u00f3digo em larga escala, pesquisa, agentes de IA empresariais",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.5e-05,
+   "input_tokens": 1.5e-05,
+   "output": 7.5e-05,
+   "output_tokens": 7.5e-05,
+   "cache_read_input_tokens": 1.5e-06,
+   "cache_creation_input_tokens": 1.875e-05
+  },
+  "ativo": false,
+  "posicao": 20
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a713"
+  },
+  "model_key": "Claude 4.6 Sonnet",
+  "model_type": "LLM",
+  "display_name": "Claude 4.6 Sonnet",
+  "deployment_name": "us.anthropic.claude-sonnet-4-6",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 128000,
+  "max_reasoning_tokens": 64000,
+  "icon": "icon-ia-claude",
+  "description": "",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 3.3e-06,
+   "input_tokens": 3.3e-06,
+   "output": 1.65e-05,
+   "output_tokens": 1.65e-05,
+   "cache_read_input_tokens": 3.3e-07,
+   "cache_creation_input_tokens": 4.125e-05
+  },
+  "ativo": false,
+  "posicao": 21
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a714"
+  },
+  "model_key": "Claude 4.5 Sonnet",
+  "model_type": "LLM",
+  "display_name": "Claude 4.5 Sonnet",
+  "deployment_name": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 64000,
+  "max_reasoning_tokens": 32000,
+  "icon": "icon-ia-claude",
+  "description": "R\u00e1pido, eficiente, tarefas de alto volume - Revis\u00f5es de c\u00f3digo, corre\u00e7\u00f5es de bugs, assistentes de IA em produ\u00e7\u00e3o",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 3.3e-06,
+   "input_tokens": 3.3e-06,
+   "output": 1.65e-05,
+   "output_tokens": 1.65e-05,
+   "cache_read_input_tokens": 3.3e-07,
+   "cache_creation_input_tokens": 4.125e-05
+  },
+  "ativo": false,
+  "posicao": 22
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a715"
+  },
+  "model_key": "Claude 4 Sonnet",
+  "model_type": "LLM",
+  "display_name": "Claude 4 Sonnet",
+  "deployment_name": "us.anthropic.claude-sonnet-4-20250514-v1:0",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 8192,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-claude",
+  "description": "R\u00e1pido, eficiente, tarefas de alto volume - Revis\u00f5es de c\u00f3digo, corre\u00e7\u00f5es de bugs, assistentes de IA em produ\u00e7\u00e3o",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 3.3e-06,
+   "input_tokens": 3.3e-06,
+   "output": 1.65e-05,
+   "output_tokens": 1.65e-05,
+   "cache_read_input_tokens": 3.3e-07,
+   "cache_creation_input_tokens": 4.125e-05
+  },
+  "ativo": false,
+  "posicao": 23
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a716"
+  },
+  "model_key": "Claude 3.7 Sonnet",
+  "model_type": "LLM",
+  "display_name": "Claude 3.7 Sonnet",
+  "deployment_name": "us.anthropic.claude-3-7-sonnet-20250219-v1:0",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 200000,
+  "max_words": 95000,
+  "max_tokens_out": 64000,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-claude",
+  "description": "Excelente em racioc\u00ednio, programa\u00e7\u00e3o e desenvolvimento web",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 3.3e-06,
+   "input_tokens": 3.3e-06,
+   "output": 1.65e-05,
+   "output_tokens": 1.65e-05,
+   "cache_read_input_tokens": 3.3e-07,
+   "cache_creation_input_tokens": 4.125e-05
+  },
+  "ativo": false,
+  "posicao": 24
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a717"
+  },
+  "model_key": "WHISPER",
+  "model_type": "ASR",
+  "deployment_name": "whisper",
+  "version": "2024-05-01-preview",
+  "responses_api_version": null,
+  "max_tokens": 0,
+  "max_words": 0,
+  "max_tokens_out": 0,
+  "max_reasoning_tokens": 0,
+  "icon": "",
+  "description": "",
+  "tiktoken_modelo": "",
+  "tiktoken_encodding": "",
+  "fornecedora": "AZURE",
+  "stream_support": false,
+  "reasoning_support": false,
+  "output_reasoning": false,
+  "regiao": null,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": false,
+   "image": false,
+   "audio": true,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "ativo": false,
+  "posicao": 25
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a718"
+  },
+  "model_key": "gemini-3.1-pro-preview",
+  "model_type": "LLM",
+  "display_name": "Gemini 3.1 Pro",
+  "deployment_name": "gemini-3.1-pro-preview",
+  "version": "2024-02-15-preview",
+  "responses_api_version": null,
+  "max_tokens": 1048576,
+  "max_words": 680000,
+  "max_tokens_out": 65535,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-gemini",
+  "description": "Modelo avan\u00e7ado em fase de testes, focado em alta capacidade de compreens\u00e3o e gera\u00e7\u00e3o de conte\u00fado, com bom desempenho em tarefas complexas e multimodais.",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "VERTEXAI",
+  "regiao": "global",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": true,
+   "video": true
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 2e-06,
+   "output": 1.2e-05
+  },
+  "ativo": false,
+  "posicao": 26
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a719"
+  },
+  "model_key": "gemini-3.1-flash-lite",
+  "model_type": "LLM",
+  "display_name": "Gemini 3.1 Flash Lite",
+  "deployment_name": "gemini-3.1-flash-lite-preview",
+  "version": "2024-02-15-preview",
+  "responses_api_version": null,
+  "max_tokens": 1048576,
+  "max_words": 680000,
+  "max_tokens_out": 65535,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-gemini",
+  "description": "Modelo ultraleve otimizado para cen\u00e1rio de baixa lat\u00eancia e alta vaz\u00e3o, a op\u00e7\u00e3o mais r\u00e1pida da fam\u00edlia Gemini, ideal para perguntas e respostas r\u00e1pidas, classifica\u00e7\u00e3o de conte\u00fado e outras tarefas leves.",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "VERTEXAI",
+  "regiao": "global",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": true,
+   "video": true
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 2e-06,
+   "output": 1.2e-05
+  },
+  "ativo": false,
+  "posicao": 27
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a71a"
+  },
+  "model_key": "gemini-3-Pro",
+  "model_type": "LLM",
+  "display_name": "Gemini 3 Pro",
+  "deployment_name": "gemini-3-pro-preview",
+  "version": "2024-02-15-preview",
+  "responses_api_version": null,
+  "max_tokens": 1048576,
+  "max_words": 680000,
+  "max_tokens_out": 65535,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-gemini",
+  "description": "",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "VERTEXAI",
+  "regiao": "global",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": true,
+   "video": true
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 2e-06,
+   "output": 1.2e-05
+  },
+  "ativo": false,
+  "posicao": 28
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a71b"
+  },
+  "model_key": "gemini-3-flash",
+  "model_type": "LLM",
+  "display_name": "Gemini 3 Flash",
+  "deployment_name": "gemini-3-flash-preview",
+  "version": "2024-02-15-preview",
+  "responses_api_version": null,
+  "max_tokens": 1048576,
+  "max_words": 680000,
+  "max_tokens_out": 65535,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-gemini",
+  "description": "Modelo de pr\u00f3xima gera\u00e7\u00e3o com resposta r\u00e1pida, projetada para casos de uso de baixa lat\u00eancia e alta taxa de processamento, proporcionando desempenho \u00e1gil e confi\u00e1vel para intera\u00e7\u00f5es em tempo real.",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "VERTEXAI",
+  "regiao": "global",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": true,
+   "video": true
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": true,
+  "langfuse_pricing": {
+   "input": 5e-07,
+   "output": 3e-06
+  },
+  "ativo": false,
+  "posicao": 29
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a71c"
+  },
+  "model_key": "Gemini 2.5 Pro",
+  "model_type": "LLM",
+  "display_name": "Gemini 2.5 Pro",
+  "deployment_name": "gemini-2.5-pro",
+  "version": "2024-02-15-preview",
+  "responses_api_version": null,
+  "max_tokens": 1048576,
+  "max_words": 680000,
+  "max_tokens_out": 65535,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-gemini",
+  "description": "Resolu\u00e7\u00e3o de problemas complexos, compreens\u00e3o de conte\u00fado multimodal e programa\u00e7\u00e3o avan\u00e7ada",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "VERTEXAI",
+  "regiao": "us-central1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": true,
+   "video": true
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.25e-06,
+   "output": 1e-05
+  },
+  "ativo": false,
+  "posicao": 30
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a71d"
+  },
+  "model_key": "Gemini 2.5 Flash",
+  "model_type": "LLM",
+  "display_name": "Gemini 2.5 Flash",
+  "deployment_name": "gemini-2.5-flash",
+  "version": "2024-02-15-preview",
+  "responses_api_version": null,
+  "max_tokens": 1048576,
+  "max_words": 680000,
+  "max_tokens_out": 65535,
+  "max_reasoning_tokens": 4096,
+  "icon": "icon-ia-gemini",
+  "description": "Leve e eficiente, otimizado para respostas em tempo real, ideal para aplica\u00e7\u00f5es que exigem r\u00e1pido processamento e cen\u00e1rios sens\u00edveis \u00e0 lat\u00eancia, oferecendo o melhor equil\u00edbrio entre velocidade e custo para tarefas di\u00e1rias de IA",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "VERTEXAI",
+  "regiao": "us-central1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": true,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": true,
+   "video": true
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 3e-07,
+   "output": 2.5e-06
+  },
+  "ativo": false,
+  "posicao": 31
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a71e"
+  },
+  "model_key": "DeepSeek R1",
+  "model_type": "LLM",
+  "display_name": "DeepSeek R1",
+  "deployment_name": "us.deepseek.r1-v1:0",
+  "version": "",
+  "responses_api_version": null,
+  "max_tokens": 128000,
+  "max_words": 60000,
+  "max_tokens_out": 32768,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-ia-deepseek",
+  "description": "Racioc\u00ednio l\u00f3gico avan\u00e7ado, resolu\u00e7\u00e3o de problemas matem\u00e1ticos e tomada de decis\u00f5es em tempo real",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "AWS",
+  "regiao": "us-east-1",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": true,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "langfuse_pricing": {
+   "input": 1.35e-06,
+   "output": 5.4e-06
+  },
+  "ativo": false,
+  "posicao": 32
+ },
+ {
+  "_id": {
+   "$oid": "6a456d5852fdcb229a48a71f"
+  },
+  "model_key": "TOOL_ROUTER",
+  "model_type": "LLM",
+  "display_name": "Gemini 3.1 Flash Lite",
+  "deployment_name": "gemini-3.1-flash-lite-preview",
+  "version": "2024-02-15-preview",
+  "responses_api_version": null,
+  "max_tokens": 1048576,
+  "max_words": 680000,
+  "max_tokens_out": 65535,
+  "max_reasoning_tokens": 0,
+  "icon": "icon-ia-gemini",
+  "description": "",
+  "tiktoken_modelo": "gpt-4o-2024-08-06",
+  "tiktoken_encodding": "o200k_base",
+  "fornecedora": "VERTEXAI",
+  "regiao": "global",
+  "stream_support": true,
+  "reasoning_support": true,
+  "output_reasoning": true,
+  "min_temperatura": 1,
+  "min_top_p": 1,
+  "disponivel": false,
+  "is_beta": false,
+  "legado": false,
+  "inputs": {
+   "text": true,
+   "image": true,
+   "audio": true,
+   "video": true
+  },
+  "outputs": {
+   "text": true,
+   "image": false,
+   "audio": false,
+   "video": false
+  },
+  "web_search_support": false,
+  "ativo": false,
+  "posicao": 33
+ }
+]

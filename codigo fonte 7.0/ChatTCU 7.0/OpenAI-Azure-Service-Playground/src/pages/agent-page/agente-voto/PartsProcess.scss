@@ -1,0 +1,197 @@
+@use "../../../components/sass/mixins" as *;
+
+.parts-process {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    align-self: center;
+    max-width: 740px;
+    width: 100%;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-left: 3rem;
+
+    .App-dark & {
+        color: #ececec;
+    }
+
+    &__cabecalho {
+        gap: 8px !important;
+        display: flex;
+        align-items: center;
+
+        & .icon-search {
+            font-size: 18px;
+            color: #717172;
+
+            .App-dark & {
+                color: #ececec;
+            }
+        }
+    }
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 1rem 0;
+        overflow-y: auto;
+        min-height: 20vh;
+        max-height: 28vh;
+        max-width: 90vw;
+        width: 100%;
+
+        @include barra-de-rolagem;
+    }
+
+    &__processo-label {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    &__box-data {
+        height: 16px;
+        line-height: 1px;
+        text-align: left;
+
+        @media screen and (max-width: 950px) {
+            line-height: unset;
+            height: auto;
+        }
+    }
+
+    &__peca {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        text-align: left !important;
+        color: var(--cor-texto-secundario);
+        .App-dark & {
+            color: #ececec;
+        }
+    }
+
+    &__data {
+        font-size: 12px;
+        color: var(--cor-texto-terciario);
+        font-weight: 400;
+    }
+
+    &__peca-combo {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        gap: 1rem;
+        padding-top: 0px;
+        margin-top: 0px;
+    }
+
+    &__box-form {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        padding: 0.5rem 0.5rem 0.5rem 0;
+
+        & span:nth-of-type(2) {
+            width: 100%;
+        }
+    }
+
+    &__form {
+        gap: 4px;
+        width: 100%;
+    }
+
+    &__nenhuma-peca {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 1rem;
+
+        .icon-folder-open {
+            font-size: 20px;
+        }
+
+        &-icon {
+            padding: 10px 12px;
+            border-radius: 16px;
+            background-color: #f5f5f5;
+
+            .App-dark & {
+                background-color: #3a3a3a !important;
+            }
+        }
+
+        &-title {
+            font-size: 14px;
+            color: var(--cor-texto-secundario);
+            font-weight: 500;
+        }
+
+        &-subtitle {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--cor-texto-terciario);
+            max-width: 220px;
+        }
+
+        .App-dark & {
+            background-color: #212121;
+            color: #ececec;
+        }
+    }
+
+    &__botoes {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        align-items: center;
+        padding: 10px 0 0;
+        gap: 8px;
+    }
+
+    &__box-dialog {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+        padding: 1rem 0 !important;
+    }
+
+    &__titulo-dialog {
+        color: #7e848c;
+        font-size: 14px;
+    }
+
+    &__peca-dialog {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+    }
+
+    &__data-dialog {
+        font-size: 14px !important;
+        color: #717172 !important;
+    }
+
+    &__divider {
+        .App-dark & {
+            border-color: #4e4e4e !important;
+        }
+    }
+
+    &__botao-inserir-peca {
+        height: 40px !important;
+        min-height: 40px !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        box-sizing: border-box;
+    }
+
+    @media screen and (max-width: 500px) {
+        min-width: 93%;
+    }
+}

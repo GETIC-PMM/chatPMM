@@ -1,0 +1,110 @@
+.upload-preparing {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fff;
+    padding: 0.5rem;
+    border: 1px solid #b6b6b7;
+    border-radius: 8px;
+
+    &__icone {
+        font-size: 18px;
+        width: 25px;
+        height: 25px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .icon-pdf {
+        background: #dc262619;
+        color: #dc2626;
+    }
+
+    .icon-doc-word {
+        background: #2b579a19;
+        color: #2b579a;
+    }
+
+    .icon-xls-excel {
+        background: #21734619;
+        color: #217346;
+    }
+
+    .icon-video {
+        background: #9333ea19;
+        color: #9333ea;
+    }
+
+    .icon-link {
+        background: #0891b219;
+        color: #0891b2;
+    }
+
+    .App-dark & {
+        background-color: #171717 !important;
+        color: #ececec !important;
+
+        .icon-pdf {
+            background: #dc262640;
+            color: #ef4444;
+        }
+        .icon-doc-word {
+            background: #2b579a40;
+            color: #60a5fa;
+        }
+        .icon-xls-excel {
+            background: #21734640;
+            color: #4ade80;
+        }
+        .icon-video {
+            background: #9333ea40;
+            color: #c084fc;
+        }
+        .icon-link {
+            background: #0891b240;
+            color: #22d3ee;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex: 1;
+        overflow: hidden;
+    }
+
+    &__name {
+        color: var(--cor-texto-primario);
+        font-size: 12px !important;
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        max-width: 100%;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+
+    &__arquivo-tamanho {
+        color: var(--cor-texto-secundario);
+        font-size: 10px;
+        font-weight: 400;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+
+    &__arquivo-uso {
+        color: #3a71c7;
+        font-size: 10px;
+        font-weight: 600;
+    }
+}

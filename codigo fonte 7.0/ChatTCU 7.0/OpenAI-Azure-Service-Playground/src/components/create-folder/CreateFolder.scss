@@ -1,0 +1,55 @@
+.create-folder {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  padding: 24px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  border-radius: 8px;
+  max-width: 544px;
+  width: 100%;
+  gap: 1rem;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__titulo {
+    font-weight: 600 !important;
+    font-size: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  &__box {
+    font-size: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  &__close-button {
+    align-self: flex-start;
+    padding: 4px;
+  }
+
+  &__descricao {
+    color: #475467;
+    font-size: 14px;
+  }
+
+  &__textfield {
+    margin: 0 !important;
+  }
+
+  &__botao {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}

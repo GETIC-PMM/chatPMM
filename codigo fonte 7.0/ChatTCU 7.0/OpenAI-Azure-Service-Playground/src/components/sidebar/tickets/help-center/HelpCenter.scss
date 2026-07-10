@@ -1,0 +1,250 @@
+// Mixin para criar variantes de cards
+@mixin stat-card-variant($bg-color, $icon-bg, $text-color) {
+    background: $bg-color !important;
+
+    .central-ajuda__stat-icon {
+        background-color: $icon-bg;
+        color: #fff;
+    }
+
+    .central-ajuda__stat-label,
+    .central-ajuda__stat-value {
+        color: $text-color;
+    }
+}
+
+.central-ajuda {
+    padding: 24px;
+
+    &__stats {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 34px;
+        align-self: stretch;
+    }
+
+    &__stat-card {
+        border-radius: 8px !important;
+        width: 217px;
+        box-shadow: none !important;
+
+        &--problemas {
+            @include stat-card-variant(#f7e7e7, #950f0f, #950f0f);
+
+            .App-dark & {
+                background-color: #332727 !important;
+
+                .central-ajuda__stat-icon {
+                    background-color: #950f0f !important;
+                }
+
+                .central-ajuda__stat-label,
+                .central-ajuda__stat-value {
+                    color: #e3876d !important;
+                }
+            }
+        }
+
+        &--sugestoes {
+            @include stat-card-variant(#e0ebff, #1c519b, #1c519b);
+
+            .App-dark & {
+                background-color: #222b3a !important;
+
+                .central-ajuda__stat-icon {
+                    background-color: #1c519b !important;
+                }
+
+                .central-ajuda__stat-label,
+                .central-ajuda__stat-value {
+                    color: #98b8fc !important;
+                }
+            }
+        }
+
+        &--elogios {
+            @include stat-card-variant(#cff4e2, #2a513e, #2a513e);
+
+            .App-dark & {
+                background-color: #102f23 !important;
+
+                .central-ajuda__stat-icon {
+                    background-color: #2a513e !important;
+                }
+
+                .central-ajuda__stat-label,
+                .central-ajuda__stat-value {
+                    color: #a2cdb6 !important;
+                }
+            }
+        }
+    }
+
+    &__stat-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    &__stat-icon {
+        display: flex;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        justify-content: center !important;
+        align-items: center !important;
+        border-radius: 50% !important;
+        font-size: 24px;
+
+        span {
+            font-size: 24px;
+        }
+    }
+
+    &__stat-label {
+        font-size: 1rem !important;
+        font-weight: 500 !important;
+    }
+
+    &__stat-value {
+        font-size: 36px !important;
+        font-weight: 700 !important;
+    }
+
+    &__charts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 32px;
+        width: 100%;
+
+        @media (max-width: 968px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__chart-item {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid #ebebeb;
+        border-radius: 8px;
+    }
+
+    &__solicitations-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--cor-texto-primario);
+        margin: 0;
+    }
+
+    &__table-container {
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        overflow: hidden;
+
+        th {
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        td {
+            font-size: 14px;
+            color: #49494b;
+            border-bottom: 1px solid #e0e0e0;
+
+            .App-dark & {
+                color: #cecece !important;
+            }
+        }
+    }
+
+    &__historico-cell {
+        width: 1%;
+        white-space: nowrap;
+        text-align: left !important;
+        vertical-align: middle !important;
+
+        .MuiIconButton-root {
+            padding: 0;
+            margin: 0;
+            justify-content: flex-start;
+        }
+    }
+
+    &__historico-icon {
+        color: #757575 !important;
+
+        .icon-history {
+            font-size: 20px;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 24px;
+    }
+
+    &__view-all {
+        text-transform: none !important;
+        font-weight: 500 !important;
+        padding: 8px 24px !important;
+    }
+
+    &__year-selector {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 16px;
+    }
+
+    &__year-select {
+        width: 200px;
+    }
+
+    &__loading {
+        display: flex;
+        justify-content: center;
+        padding: 32px 0;
+    }
+
+    &__empty {
+        text-align: center;
+        padding: 32px 0;
+    }
+
+    &__table-row {
+        cursor: pointer;
+    }
+
+    &__description-cell {
+        max-width: 300px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__attachment-btn {
+        pointer-events: none !important;
+    }
+
+    &__drawer-content {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__drawer-scroll {
+        flex: 1;
+        overflow: auto;
+    }
+}
+
+.central-ajuda__drawer-paper {
+    width: 90% !important;
+    max-width: 90% !important;
+    z-index: 1301 !important;
+}

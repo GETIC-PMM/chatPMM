@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chattcu-backend-ing
+  namespace: openai-azure
+  labels:
+    app: openai-azure
+    tier: backend
+spec:
+  # Mesmo padrão do ingress do front: HTTP simples na porta 80.
+  # O HTTPS/TLS é terminado no PROXY REVERSO NGINX EXTERNO (na frente do cluster).
+  ingressClassName: nginx
+  rules:
+    - host: api.chattcu.mossoro.rn.gov.br
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: chattcu-backend-svc
+                port:
+                  number: 8000

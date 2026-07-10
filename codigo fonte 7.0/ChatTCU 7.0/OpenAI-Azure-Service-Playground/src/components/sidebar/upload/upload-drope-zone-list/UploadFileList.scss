@@ -1,0 +1,80 @@
+@use "../../../sass/mixins.scss" as *;
+
+.upload-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  & .upload-list-box{
+      .App-dark & {
+      background-color: var(--cor-cinza-50) !important;
+    }
+  }
+
+  &-box {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 16px;
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .App-dark & {
+    background-color: var(--cor-cinza-50) !important;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 100px;
+    overflow: auto;
+
+    @include barra-de-rolagem;
+  }
+
+  &__actions-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+  }
+
+  .upload-list__title {
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  &__box-upload {
+    border: 1px solid #949495;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 55.83px;
+
+    .App-dark & {
+      background-color: var(--cor-cinza-50) !important;
+    }
+  }
+
+  &__name {
+    color: var(--cor-texto-primario);
+    font-weight: 500;
+    font-size: 13px;
+    word-break: break-all !important;
+  }
+
+  &__size {
+    font-size: 12px;
+    color: var(--cor-texto-desabilitado);
+  }
+
+  &__remove-btn {
+    .icon-x {
+      font-size: 14px;
+    }
+  }
+}

@@ -1,0 +1,39 @@
+// TextFieldUnio - Componente de campo de texto simples
+.tcu-textfield-mui {
+    // Seguir estilos do FormControlUnio (alturas, border-radius, cores)
+
+    &--small {
+        .MuiOutlinedInput-root {
+            height: 36px !important;
+            border-radius: 8px;
+            font-size: 12px;
+
+            &:not(:hover):not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline {
+                border-color: var(--cor-cinza-400);
+            }
+        }
+    }
+    &--medium {
+        .MuiOutlinedInput-root {
+            height: 44px !important;
+            border-radius: 8px;
+            font-size: 12px;
+
+            &:not(:hover):not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline {
+                border-color: var(--cor-cinza-400);
+            }
+        }
+    }
+
+    &--large {
+        .MuiOutlinedInput-root {
+            height: 52px !important;
+            border-radius: 8px;
+            font-size: 14px;
+
+            &:not(:hover):not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline {
+                border-color: var(--cor-cinza-400);
+            }
+        }
+    }
+}

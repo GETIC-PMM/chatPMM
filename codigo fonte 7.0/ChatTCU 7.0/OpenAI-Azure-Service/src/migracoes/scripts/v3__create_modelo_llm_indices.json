@@ -1,0 +1,102 @@
+{
+  "tipo": "CRIAR_INDICES",
+  "database": "chattcu",
+  "colecao": "modelos_llm",
+  "indices": [
+    {
+      "nome": "idx_model_key",
+      "campos": [
+        {
+          "nome": "model_key",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Índice para model_key - identifica cada modelo (sem unique no CosmosDB)"
+    },
+    {
+      "nome": "idx_fornecedora",
+      "campos": [
+        {
+          "nome": "fornecedora",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Buscar modelos por fornecedora"
+    },
+    {
+      "nome": "idx_model_type",
+      "campos": [
+        {
+          "nome": "model_type",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Buscar modelos por tipo"
+    },
+    {
+      "nome": "idx_disponivel",
+      "campos": [
+        {
+          "nome": "disponivel",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Filtrar por disponibilidade"
+    },
+    {
+      "nome": "idx_ativo",
+      "campos": [
+        {
+          "nome": "ativo",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Filtrar por status ativo"
+    },
+    {
+      "nome": "idx_legado",
+      "campos": [
+        {
+          "nome": "legado",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Identificar modelos legados"
+    },
+    {
+      "nome": "idx_fornecedora_disponivel",
+      "campos": [
+        {
+          "nome": "fornecedora",
+          "ordem": 1
+        },
+        {
+          "nome": "disponivel",
+          "ordem": 1
+        }
+      ],
+      "opcoes": {
+        "background": true
+      },
+      "descricao": "Buscar modelos disponíveis por fornecedora"
+    }
+  ]
+}

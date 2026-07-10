@@ -1,0 +1,45 @@
+<!-- source: https://github.com/Azure-Samples/openai-apim-lb -->
+<policies>
+    <inbound>
+        <base />
+        <!-- Quota Functions -->
+        <set-variable name="user" value="@(context.Request.Headers.GetValueOrDefault(headerName: "usuario", defaultValue: ""))" />
+        <include-fragment fragment-id="quotas-usuarios" />
+        <!--<include-fragment fragment-id="quota-claude" />-->
+        <azure-openai-token-limit counter-key="@(context.Variables.GetValueOrDefault<string>("user"))" tokens-per-minute="@(context.Variables.GetValueOrDefault<int>("tokens_limit"))" estimate-prompt-tokens="false" />
+        <!-- Getting the main variable where we keep the list of backends -->
+        <cache-lookup-value key="listBackends" variable-name="listBackends" />
+        <!-- If we can't find the variable, initialize it -->
+        <include-fragment fragment-id="backend-logic" />
+        <!-- Backend System Managed Identity -->
+        <authentication-managed-identity resource="https://cognitiveservices.azure.com" output-token-variable-name="msi-access-token" ignore-error="false" />
+        <set-header name="Authorization" exists-action="override">
+            <value>@("Bearer " + (string)context.Variables["msi-access-token"])</value>
+        </set-header>
+        <set-variable name="backendIndex" value="-1" />
+        <set-variable name="remainingBackends" value="1" />
+    </inbound>
+    <backend>
+        <include-fragment fragment-id="backend" />
+    </backend>
+    <outbound>
+        <base />
+        <choose>
+            <when condition="@(context.Request.OriginalUrl.ToString().Contains("embeddings"))">
+                <include-fragment fragment-id="quota-update-embeddings-usuarios" />
+                <!--<include-fragment fragment-id="quota-update-embeddings-claude" />-->
+            </when>
+            <otherwise>
+                <include-fragment fragment-id="quota-update-completions-usuarios" />
+                <!--<include-fragment fragment-id="quota-update-completions-claude" />-->
+            </otherwise>
+        </choose>
+        <!-- This will return the used backend URL in the HTTP header response. Remove it if you don't want to expose this data -->
+        <set-header name="x-openai-backend-id" exists-action="override">
+            <value>@(context.Variables.GetValueOrDefault<string>("backend-id", "none"))</value>
+        </set-header>
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

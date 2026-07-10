@@ -1,0 +1,51 @@
+# ============================================================================
+#  Dockerfile LEVE do backend ChatTCU (Prefeitura de Mossoró)
+#  - Sem LibreOffice/Java/ffmpeg → imagem ~300 MB (vs ~1.5 GB da versão completa).
+#  - Mantém poppler-utils (pdftotext), necessário para processar PDFs.
+#  - Use esta versão para o primeiro deploy (chat + RAG normas/jurisprudência).
+#    Se depois precisar EXPORTAR .docx, mude para Dockerfile.mossoro (completo).
+#
+#  Build (Mac, na raiz do projeto OpenAI-Azure-Service):
+#     docker build --platform linux/amd64 -f Dockerfile.mossoro.lite -t chattcu-backend:1.0.0 .
+# ============================================================================
+
+# ---------- Stage 1: builder ----------
+FROM python:3.12-slim-bookworm AS builder
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+ENV UV_LINK_MODE=copy
+ENV UV_COMPILE_BYTECODE=1
+
+WORKDIR /app
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    uv sync --frozen --no-install-project --no-dev --no-editable
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    --mount=type=bind,source=./src,target=./src \
+    uv sync --frozen --no-dev --no-editable
+
+# ---------- Stage 2: runtime ----------
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends poppler-utils ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/.venv /app/.venv
+COPY ./resources/MODELO.docx /app/resources/MODELO.docx
+COPY ./src /app/src
+
+ENV PATH="/app/.venv/bin:$PATH"
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+ENV SSL_CERT_DIR=/etc/ssl/certs
+
+EXPOSE 8000
+ENTRYPOINT ["fastapi", "run", "src/main.py"]

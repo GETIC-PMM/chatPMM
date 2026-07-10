@@ -1,0 +1,119 @@
+.file-upload {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    z-index: 1000;
+    gap: 1.5rem;
+    background-color: #fff;
+
+    @media screen and (max-width: 414px) {
+        width: 100%;
+        padding: 0px;
+        padding-top: 2rem;
+    }
+
+    .App-dark & {
+        background-color: #2f2f2f !important;
+    }
+
+    &__box2 {
+        text-align: start;
+        margin-top: 3rem !important;
+    }
+
+    &__boxDropZone {
+        background-color: #f8f9fb;
+        border-radius: 15px;
+        padding: 20px 16px;
+        gap: 0.75rem;
+        display: flex;
+        flex-direction: column;
+
+        .App-dark & {
+            background-color: #1f2021ed !important;
+        }
+    }
+
+    &__titulo {
+        font-weight: 600 !important;
+        font-size: 14px !important;
+        line-height: 28px !important;
+        margin-left: 5rem !important;
+        color: #7e848c;
+        margin-bottom: -1rem !important;
+    }
+
+    &__button {
+        margin: 2rem 0 0.8rem 0 !important;
+        text-align: left;
+        border: none !important;
+
+        .App-dark & {
+            color: #88a6ff;
+            text-transform: capitalize !important;
+        }
+    }
+
+    &__button-pasta {
+        background-color: #ebf4fd !important;
+        color: #184895 !important;
+        font-size: 0.75rem !important;
+        text-transform: capitalize !important;
+
+        .App-dark & {
+            background-color: #1e252c !important;
+            color: #88a6ff !important;
+        }
+    }
+
+    &__lista {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    & .MuiTypography-root {
+        font-size: 0.8rem;
+        color: #2d2d2f;
+        font-weight: 500;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        flex: 1;
+        min-width: 0;
+
+        .App-dark & {
+            color: #cecece !important;
+        }
+    }
+
+    .MuiOutlinedInput-root {
+        padding-left: 0 !important;
+        background-color: #fff;
+
+        .App-dark & {
+            background-color: #2f2f2f !important;
+            color: #ececec !important;
+        }
+    }
+
+    & .icon-search {
+        font-size: 20px;
+        margin-right: 0.5rem;
+        color: #1a1a1a;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+}
+
+.file-upload__pasta {
+    .MuiOutlinedInput-root {
+        padding-left: 0 !important;
+        background-color: #f9f9f9;
+
+        .App-dark & {
+            background-color: #252525 !important;
+        }
+    }
+}

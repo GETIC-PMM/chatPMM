@@ -1,0 +1,32 @@
+name: 🐞 Bug
+description: Reportar um problema
+title: "[Bug]: "
+labels: ["bug"]
+type: bug
+body:
+  - type: input
+    id: funcionalidade
+    attributes:
+      label: Funcionalidade
+      placeholder: Onde ocorreu o problema?
+    validations:
+      required: true
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição do bug
+    validations:
+      required: true
+
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+    validations:
+      required: true
+
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamento esperado

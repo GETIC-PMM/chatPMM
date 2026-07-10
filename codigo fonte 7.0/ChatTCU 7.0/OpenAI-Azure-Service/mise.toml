@@ -1,0 +1,36 @@
+[tools]
+python = "3.12"
+uv = "latest"
+pre-commit = "latest"
+
+[tasks.setup]
+description = "Instala dependências e configura hooks"
+run = "uv sync && pre-commit install"
+
+[tasks.dev]
+description = "Inicia o servidor FastAPI em modo desenvolvimento"
+run = "uv run uvicorn src.main:app --reload --port 3030"
+
+[tasks.test]
+description = "Executa todos os testes"
+run = "uv run pytest -vv"
+
+[tasks.test-fail-fast]
+description = "Executa testes com fail-fast (para no primeiro erro)"
+run = "uv run pytest -x"
+
+[tasks.test-cov]
+description = "Executa testes com relatório de cobertura"
+run = "uv run pytest --cov=src --cov-report=term-missing"
+
+[tasks.lint]
+description = "Executa ruff check no código"
+run = "uv run ruff check src/ tests/"
+
+[tasks.format]
+description = "Formata código com ruff"
+run = "uv run ruff format ."
+
+[tasks.pre-commit]
+description = "Executa todos os pre-commit hooks"
+run = "pre-commit run --all-files"

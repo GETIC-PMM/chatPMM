@@ -1,0 +1,10 @@
+export type LabelSwitcher =
+    | 'Chats'
+    | 'Arquivos'
+    | 'Compartilhados'
+    | 'Arquivados'
+    | 'Agente de IA'
+    | 'Gabi'
+    | 'Voto Recon'
+    | 'Acórdão de Relação'
+    | 'Rejeição de Embargos de Declaração'

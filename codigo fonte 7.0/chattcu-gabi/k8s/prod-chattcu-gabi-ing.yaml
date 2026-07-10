@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    allow.http: 'false'
+  name: chattcu-gabi-backend-ing
+  namespace: openai-azure
+spec:
+  rules:
+  - host: chat-tcu-gabi.${ambiente}.rancher.tcu.gov.br
+    http:
+      paths:
+      - backend:
+          service:
+            name: chattcu-gabi-backend-svc
+            port:
+              number: 8000
+        path: /api
+        pathType: ImplementationSpecific
+  - host: chat-tcu-gabi.apps.tcu.gov.br
+    http:
+      paths:
+      - backend:
+          service:
+            name: chattcu-gabi-backend-svc
+            port:
+              number: 8000
+        path: /api
+        pathType: ImplementationSpecific
+  - host: openai-azure-gabi.${ambiente}.rancher.tcu.gov.br
+    http:
+      paths:
+      - backend:
+          service:
+            name: chattcu-gabi-backend-svc
+            port:
+              number: 8000
+        path: /api
+        pathType: ImplementationSpecific
+  ingressClassName: ingress-nginx

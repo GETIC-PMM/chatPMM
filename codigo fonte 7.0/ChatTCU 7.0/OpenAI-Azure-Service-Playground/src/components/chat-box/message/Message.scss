@@ -1,0 +1,407 @@
+@use "../../sass/mixins" as *;
+
+.message {
+    &::content,
+    ::before {
+        left: 0.5rem !important;
+        position: relative;
+    }
+
+    &-ultima-atualizacao {
+        display: flex;
+        align-items: flex-start;
+        color: #717172;
+        font-size: 10px;
+        line-height: 160%;
+        padding: 0 0 12px 60px;
+    }
+
+    // Avatar
+    & .MuiAvatar-circular {
+        background-color: transparent !important;
+        width: 40px;
+        height: 40px;
+        align-items: baseline;
+
+        img {
+            height: 30px;
+            width: 30px;
+            object-fit: contain !important;
+        }
+    }
+
+    &__box-paragrafo {
+        display: flex;
+        flex-direction: row;
+        gap: 1.25rem;
+        padding-bottom: 12px;
+
+        @media screen and (max-width: 1373px) and (min-width: 1366px) {
+            max-width: 90%;
+        }
+
+        @media screen and (max-width: 900px) {
+            width: 90%;
+        }
+
+        @media screen and (max-width: 500px) {
+            gap: 0.5rem;
+        }
+
+        & .MuiAvatar-circular {
+            .App-dark & {
+                color: #212121 !important;
+                padding-bottom: 12px;
+            }
+        }
+    }
+
+    &__box-base-paragrafo {
+        width: 100%;
+    }
+
+    &__box-avatar-user-question {
+        display: flex;
+        flex-direction: row;
+        padding: 8px 0;
+        justify-content: flex-end;
+
+        @media screen and (max-width: 500px) {
+            gap: 0.5rem;
+        }
+
+        & .MuiAvatar-circular {
+            .App-dark & {
+                background-color: #2f2f2f !important;
+                color: #cecece !important;
+            }
+        }
+    }
+
+    &__user-question {
+        display: inline-block;
+        font-size: 15px;
+        text-align: left;
+        border-radius: 12px 0 12px 12px;
+        background: #eceffe;
+        padding: 12px;
+        max-width: 60%;
+        margin-left: auto;
+        margin-right: 0;
+        word-break: break-word;
+
+        @media screen and (max-width: 500px) {
+            margin-left: 3rem;
+        }
+
+        .App-dark & {
+            background-color: #2f2f2f;
+            color: #e3e3e3 !important;
+        }
+    }
+
+    &__text {
+        color: var(--cor-texto-secundario);
+        font-size: var(--fonte-tamanho-12);
+        font-weight: 500;
+        line-height: 160%;
+
+        .App-dark & {
+            color: #e3e3e3 !important;
+        }
+    }
+
+    &__box-avatar-text-chattcu {
+        display: flex;
+        max-width: 760px;
+        gap: 1rem;
+        border-radius: 14px;
+
+        @media screen and (max-width: 465px) {
+            max-width: 80vw;
+        }
+
+        .App-dark & {
+            color: #cecece;
+        }
+
+        & .MuiAvatar-circular {
+            background-color: transparent !important;
+            width: 30px;
+            height: 30px;
+        }
+    }
+
+    &__box-paragrafo-chattcu {
+        display: flex;
+        text-align: left;
+        gap: 6px;
+        flex-direction: column;
+        color: #49494b;
+        font-size: 16px;
+        line-height: 160%;
+        word-break: break-word;
+        width: 760px;
+
+        @media screen and (max-width: 1280px) {
+            max-width: 580px;
+        }
+
+        @media screen and (max-width: 1018px) and (min-width: 901px) {
+            max-width: 460px;
+        }
+
+        @media screen and (max-width: 636px) {
+            width: fit-content;
+        }
+
+        & h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-size: 15px;
+        }
+
+        & .message {
+            & pre {
+                white-space: break-spaces;
+                max-width: 100%;
+                overflow-x: auto;
+                word-wrap: break-word;
+
+                & code {
+                    white-space: pre-wrap;
+                    word-wrap: break-word;
+                    max-width: 100%;
+                }
+            }
+
+            & p {
+                display: inline;
+            }
+
+            & ol,
+            ul {
+                padding-left: 1rem;
+                display: inline;
+                position: relative;
+
+                & > li {
+                    display: inline;
+                    left: 0.5rem;
+                    position: relative;
+
+                    &::before {
+                        content: "";
+                        position: relative;
+                        top: 1.5em !important;
+                        margin-top: -3rem !important;
+                    }
+                }
+            }
+        }
+
+        ul {
+            padding-left: 1rem;
+
+            & > li {
+                margin-left: 2rem;
+            }
+        }
+
+        ol {
+            padding-left: 1rem;
+        }
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+
+        // Garantir que elementos pre e code respeitem a largura do container
+        pre {
+            max-width: 100%;
+            overflow-x: auto;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+
+            @include barra-de-rolagem;
+        }
+
+        code {
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        pre code {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .MuiLink-root {
+            background-color: #f2f2f2;
+            padding: 4px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--cor-texto-primario);
+            font-size: 12px;
+            display: inline-flex;
+            min-height: 20px;
+            align-content: center;
+            align-items: center;
+            justify-content: center;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 120%;
+
+            .App-dark & {
+                background-color: #2f2f2f !important;
+                color: #cecece
+            }
+        }
+    }
+
+    &__icones-texto {
+        padding-left: 25px;
+        display: flex;
+    }
+
+    &__feedback {
+        padding-left: 60px;
+    }
+
+    &__table {
+        margin: 24px 0;
+        overflow-x: auto;
+        max-width: 760px;
+        width: 100%;
+        box-shadow: 0 4px 6px rgba(32, 32, 32, 0.1) !important;
+
+        @include barra-de-rolagem;
+
+        & > table {
+            width: max-content;
+            min-width: 760px;
+            border-spacing: 0;
+            table-layout: auto;
+        }
+
+        @media screen and (max-width: 1280px) {
+            max-width: 580px;
+
+            & > table {
+                min-width: 580px;
+            }
+        }
+
+        @media screen and (max-width: 636px) {
+            max-width: 330px;
+
+            & > table {
+                min-width: 330px;
+            }
+        }
+
+        tbody {
+            background-color: #fff;
+
+            .App-dark & {
+                background-color: #131314 !important;
+                color: #ececec !important;
+            }
+        }
+
+        /* Estilo para as células do cabeçalho */
+        th {
+            font-size: 0.8rem !important;
+            font-weight: 500;
+            line-height: 1.25rem;
+            letter-spacing: normal;
+            padding-block: 18.5px;
+            padding-inline: 16px;
+            text-align: left;
+            background-color: #e8edf6;
+
+            .App-dark & {
+                background-color: #444746;
+            }
+        }
+
+        /* Estilo para a primeira célula do cabeçalho */
+        th:first-child {
+            border-top-left-radius: 20px;
+            /* Borda arredondada superior esquerda */
+        }
+
+        /* Estilo para a última célula do cabeçalho */
+        th:last-child {
+            border-top-right-radius: 20px;
+            /* Borda arredondada superior direita */
+        }
+
+        /* Estilo para as células do corpo da tabela */
+        td {
+            font-size: 0.875rem;
+            font-weight: 400;
+            line-height: 1.25rem;
+            letter-spacing: normal;
+            border-top: 1px solid #ccc;
+            padding: 16px;
+
+            .App-dark & {
+                border-top: 1px solid #ececec;
+            }
+        }
+    }
+
+    &__user-actions {
+        display: flex;
+        justify-content: flex-end;
+        padding: 4px 0;
+        margin-right: 0;
+        gap: 4px;
+
+        .message__copy-user-button,
+        .message__create-prompt-button,
+        .message__edit-button {
+            padding: 4px;
+
+            &:hover {
+                background-color: rgba(0, 0, 0, 0.04);
+
+                .App-dark & {
+                    background-color: rgba(255, 255, 255, 0.08);
+                }
+            }
+
+            .icon-copy,
+            .icon-ia-agent-library,
+            .icon-edit {
+                font-size: 16px;
+                color: #767676;
+
+                .App-dark & {
+                    color: #e3e3e3;
+                }
+            }
+
+            // Estilo para o checkmark quando copiado
+            .message__copy-success {
+                font-size: 14px;
+                color: #22c55e;
+                font-weight: bold;
+            }
+        }
+    }
+
+    &__info-footer {
+        font-size: 12px;
+        color: #999;
+        margin-top: 12px;
+        padding-top: 8px;
+    }
+
+    &__info-footer--edited {
+        color: #999;
+    }
+}

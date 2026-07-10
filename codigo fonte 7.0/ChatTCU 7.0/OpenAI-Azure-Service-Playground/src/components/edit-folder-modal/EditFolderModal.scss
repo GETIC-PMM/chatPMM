@@ -1,0 +1,17 @@
+@use "../sass/mixins" as *;
+//importando o mixin da pastas sass
+
+.edit-modal {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  border-radius: 6px;
+  max-width: 600px;
+  width: 100%;
+}

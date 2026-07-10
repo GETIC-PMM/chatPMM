@@ -1,0 +1,293 @@
+.gestao-solicitacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #fff;
+    height: 100%;
+    margin-top: 63px;
+
+    .App-dark & {
+        background-color: #121212 !important;
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 24px 24px 16px 24px;
+        border-bottom: 1px solid #e0e0e0;
+        min-height: 40px;
+        background-color: #fff;
+
+        h5 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            display: block;
+        }
+
+        .App-dark & {
+            background-color: #121212 !important;
+        }
+    }
+
+    &__filters {
+        display: flex;
+        gap: 16px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        padding: 0 24px;
+    }
+
+    &__filter-select {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    &__filter-date {
+        flex: 1;
+        min-width: 300px;
+
+        .MuiPickersInputBase-sectionsContainer {
+            padding: 11.94px 0 !important;
+        }
+
+        .MuiPickersOutlinedInput-root {
+            border-radius: 8px !important;
+        }
+    }
+
+    &__apply-btn {
+        text-transform: none !important;
+        padding: 8px 24px !important;
+        height: 40px;
+    }
+
+    &__search-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 0 24px;
+    }
+
+    &__search-label {
+        font-weight: 500;
+        color: #666;
+    }
+
+    &__search {
+        width: 100%;
+    }
+
+    &__selection-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin: 0 24px;
+    }
+
+    &__table {
+        box-shadow: none !important;
+        max-height: 600px;
+        overflow: auto;
+        margin: 0 24px;
+        max-width: calc(100% - 48px);
+
+        table {
+            width: 100%;
+            table-layout: auto;
+        }
+
+        .MuiTableHead-root {
+            background-color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            .MuiTableCell-root {
+                font-weight: 600;
+                font-size: 14px;
+                color: #2d2d2f;
+                border-bottom: 1px solid #e0e0e0;
+
+                .App-dark & {
+                    background-color: #2e2e2e !important;
+                    color: #cecece !important    ;
+                }
+            }
+        }
+
+        .MuiTableCell-root {
+            font-size: 14px;
+            color: #49494b;
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+
+            .App-dark & {
+                color: #cecece !important;
+            }
+        }
+
+        th {
+            font-weight: 600;
+            font-size: 14px;
+            border-bottom: 1px solid #e0e0e0;
+
+            .App-dark & {
+                background-color: #121212 !important;
+            }
+        }
+
+        td {
+            font-size: 14px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+    }
+
+    &__table-row {
+        &:hover {
+            background-color: #f9f9f9 !important;
+        }
+    }
+
+    // Classe específica para célula Ações
+    &__acoes-cell {
+        vertical-align: middle !important;
+
+        .MuiBox-root {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+        }
+    }
+
+    // Classe específica para célula Histórico
+    &__historico-cell {
+        width: 1%;
+        white-space: nowrap;
+        text-align: left !important;
+        vertical-align: middle !important;
+
+        .MuiIconButton-root {
+            padding: 0;
+            margin: 0;
+            justify-content: flex-start;
+        }
+    }
+
+    &__historico-icon {
+        color: #757575 !important;
+
+        .icon-history {
+            font-size: 20px;
+        }
+    }
+
+    &__pagination {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 16px 24px 24px 24px;
+        gap: 24px;
+
+        .MuiFormControl-root {
+            width: auto !important;
+            min-width: auto !important;
+            flex-shrink: 0;
+        }
+
+        .MuiTablePagination-root {
+            display: flex;
+            align-items: center;
+            width: auto;
+            overflow: visible;
+        }
+
+        .MuiTablePagination-toolbar {
+            padding: 0;
+            min-height: auto;
+            width: auto;
+            flex-wrap: nowrap;
+        }
+
+        .MuiTablePagination-selectLabel {
+            color: #3a71c7;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .MuiTablePagination-select {
+            color: #3a71c7;
+            border: none !important;
+            padding-left: 8px;
+            padding-right: 32px !important;
+
+            &:focus {
+                background-color: transparent;
+            }
+        }
+
+        .MuiTablePagination-displayedRows {
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .MuiOutlinedInput-notchedOutline {
+            border: none !important;
+        }
+
+        .MuiInputBase-root {
+            border: none !important;
+            width: auto !important;
+            min-width: auto !important;
+            max-width: fit-content;
+        }
+
+        .MuiTablePagination-spacer {
+            display: none;
+        }
+
+        .MuiTablePagination-actions {
+            margin-left: 0;
+        }
+
+        .MuiTypography-root {
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            color: #1976d2 !important;
+
+            &:first-of-type {
+                color: #2d2d2f !important;
+
+                .App-dark & {
+                    color: #cecece !important;
+                }
+            }
+        }
+    }
+
+    &__items-per-page {
+        width: auto !important;
+        min-width: auto !important;
+        max-width: fit-content;
+
+        .MuiOutlinedInput-notchedOutline {
+            border: none !important;
+        }
+
+        .MuiInputBase-root {
+            width: auto !important;
+            min-width: auto !important;
+        }
+
+        .MuiSelect-select {
+            color: #1976d2;
+            padding-right: 32px !important;
+            padding-left: 8px;
+            font-size: 12px !important;
+            font-weight: 500 !important;
+        }
+    }
+}

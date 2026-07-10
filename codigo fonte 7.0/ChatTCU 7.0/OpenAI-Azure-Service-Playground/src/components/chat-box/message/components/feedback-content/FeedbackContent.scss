@@ -1,0 +1,80 @@
+.feedback__button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  & .tcu-button-mui{
+    border-color: #B6B6B7 !important;
+    color: --var(--cor-texto-primario);
+
+    .App-dark & {
+      border-color: var(--cor-cinza-200) !important;
+      color: var(--cor-texto-primario) !important;
+    }
+  }
+
+  & .MuiButton-contained{
+    color: #fff;
+  }
+}
+
+.feedback__label{
+  color: #49494b !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  line-height: 150% !important;
+
+  .App-dark & {
+    color: var(--cor-texto-primario) !important;
+  }
+
+  & > span{
+    color: red !important;
+  }
+}
+
+.feedback__subtitle{
+  color: var(--color-text-secondary);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 21px */
+}
+
+.feedback__main{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.feedback__input{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feedback__button-main{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feedback__text{
+  margin-top: 4px !important;
+  color: var(--color-text-secondary) !important;
+  font-size: 14px !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  line-height: 150% !important;
+}
+
+.feedback__input > .MuiDivider-fullWidth {
+  margin-top: 16px !important;
+  border-style: solid;
+  border-color: #ebebeb;
+  border-bottom-width: thin;
+
+  .App-dark & {
+    border-color: var(--cor-cinza-100) !important;
+  }
+}

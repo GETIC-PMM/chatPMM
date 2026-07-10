@@ -1,0 +1,12 @@
+{
+  "shell": {
+    "scripts": {
+      "deploy_whatif_dev":          "az deployment sub what-if -l eastus -p infra/dev.bicepparam",
+      "deploy_whatif_prod":         "az deployment sub what-if -l eastus -p infra/prod.bicepparam",
+      "deploy_dev":                 "az deployment sub create -l eastus -p infra/dev.bicepparam",
+      "deploy_prod":                "az deployment sub create -l eastus -p infra/prod.bicepparam",
+      "set_sub_to_tcu-IA-dese-002": "az account set --subscription \"MSAZ - tcu-IA-dese-002\"",
+      "set_sub_to_tcu-IA-prod-002": "az account set --subscription \"MSAZ - tcu-IA-prod-002\""
+    }
+  }
+}

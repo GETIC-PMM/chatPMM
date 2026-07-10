@@ -1,0 +1,98 @@
+.message-header {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 0 12px;
+    align-items: center;
+
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    &__base {
+        height: 32px !important;
+        border-radius: 8px !important;
+        background: #f1f5fa !important;
+        color: #4460f1 !important;
+        font-size: 12px !important;
+        padding: 8px 4px !important;
+        font-weight: 500;
+        word-break: break-all;
+
+        .App-dark & {
+            background-color: #2f2f2f;
+            color: #88a6ff;
+        }
+
+        & > span {
+            white-space: unset !important;
+        }
+
+        @media screen and (max-width: 520px) {
+            height: auto;
+            min-height: 24px;
+            margin: 4px;
+            text-align: left;
+            padding: 2px;
+            white-space: unset !important;
+        }
+    }
+    &__internet {
+      height: 32px !important;
+      border-radius: 8px !important;
+      background: #ecf3e8 !important;
+      color: #1f3c21 !important;
+      font-size: 12px !important;
+      padding: 8px 4px !important;
+      font-weight: 500;
+      word-break: break-all;
+
+      .App-dark & {
+        background-color: #2f2f2f;
+        color: #88a6ff;
+      }
+
+      & > span {
+        white-space: unset !important;
+      }
+
+      @media screen and (max-width: 520px) {
+        height: auto;
+        min-height: 24px;
+        margin: 4px;
+        text-align: left;
+        padding: 2px;
+        white-space: unset !important;
+      }
+    }
+
+    &__modelo {
+        height: 32px !important;
+        border-radius: 8px !important;
+        background: #f2eaf7 !important;
+        color: #880080 !important;
+        font-size: 12px !important;
+        padding: 8px 4px !important;
+        font-weight: 500;
+        word-break: break-all;
+
+        .App-dark & {
+            background-color: #2f2f2f;
+            color: #88a6ff;
+        }
+
+        & > span {
+            white-space: unset !important;
+        }
+
+        @media screen and (max-width: 520px) {
+            height: auto;
+            min-height: 24px;
+            margin: 4px;
+            text-align: left;
+            padding: 2px;
+            white-space: unset !important;
+        }
+    }
+}

@@ -1,0 +1,31 @@
+.chat-actions {
+    &__box-acoes {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    &--menu-open {
+        .icon-more-vertical {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    }
+
+    &__texto {
+        font-size: 14px !important;
+    }
+
+    &__tres-pontos {
+        font-size: 18px !important;
+
+        .App-dark & {
+            color: #ececec !important;
+        }
+    }
+}
+
+.divider-acoes {
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+}

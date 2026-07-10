@@ -1,0 +1,113 @@
+// Customização do checkbox seguindo o padrão do Design System TCU
+.tcu-checkbox-mui {
+    color: #717172 !important;
+    padding: 0px !important;
+
+    // Estilo do ícone
+    .MuiSvgIcon-root {
+        width: 18px !important;
+        height: 18px !important;
+        border-radius: 4px !important;
+
+        // Garantir que o SVG mantenha o border-radius
+        rect {
+            rx: 4px !important;
+            ry: 4px !important;
+        }
+    }
+
+    // Estilo quando não está selecionado
+    &:not(.Mui-checked) {
+        color: #717172 !important;
+
+        .MuiSvgIcon-root {
+            color: #717172 !important;
+        }
+    }
+
+    // Estilo quando está selecionado
+    &.Mui-checked {
+        color: #4460f1 !important;
+
+        .MuiSvgIcon-root {
+            color: #4460f1 !important;
+
+            // Garantir que o retângulo preenchido mantenha o border-radius
+            rect {
+                rx: 4px !important;
+                ry: 4px !important;
+            }
+
+            // Estilo para o ícone icon-check dentro do SVG
+            .icon-check {
+                color: white !important;
+                font-size: 14px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                width: 100% !important;
+                height: 100% !important;
+            }
+        }
+    }
+
+    // Estilo quando está indeterminado
+    &.MuiCheckbox-indeterminate {
+        color: #4460f1 !important;
+
+        .MuiSvgIcon-root {
+            color: #4460f1 !important;
+
+            rect {
+                rx: 4px !important;
+                ry: 4px !important;
+            }
+        }
+    } // Estilo no hover
+    &:hover {
+        background-color: rgba(68, 96, 241, 0.04) !important;
+        border-radius: 4px !important;
+    }
+
+    // Estilo quando está desabilitado
+    &.Mui-disabled {
+        &:not(.Mui-checked) {
+            color: #d0d5dd !important;
+
+            .MuiSvgIcon-root {
+                color: #d0d5dd !important;
+            }
+        }
+
+        &.Mui-checked {
+            color: #d0d5dd !important;
+
+            .MuiSvgIcon-root {
+                color: #d0d5dd !important;
+
+                rect {
+                    rx: 4px !important;
+                    ry: 4px !important;
+                }
+            }
+        }
+
+        &.MuiCheckbox-indeterminate {
+            color: #d0d5dd !important;
+
+            .MuiSvgIcon-root {
+                color: #d0d5dd !important;
+
+                rect {
+                    rx: 4px !important;
+                    ry: 4px !important;
+                }
+            }
+        }
+    }
+
+    // Garantir que o ripple effect mantenha o border-radius
+    .MuiTouchRipple-root {
+        border-radius: 4px !important;
+    }
+}

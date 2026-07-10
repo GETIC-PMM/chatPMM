@@ -1,0 +1,36 @@
+<policies>
+    <inbound>
+        <base />
+        <!--<include-fragment fragment-id="validate-token-entra-id" />-->
+        <set-variable name="user" value="@(context.Request.Headers.GetValueOrDefault(headerName: "usuario", defaultValue: ""))" />
+        <include-fragment fragment-id="quotas-usuarios" />
+        <!--<include-fragment fragment-id="quota-claude" />-->
+        <azure-openai-token-limit counter-key="@(context.Variables.GetValueOrDefault<string>("user"))" tokens-per-minute="@(context.Variables.GetValueOrDefault<int>("tokens_limit"))" estimate-prompt-tokens="false" />
+        <set-backend-service backend-id="openai-tcu-dev-eastus-001" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+        <set-header name="Codigo" exists-action="override">
+            <value>@((string)context.Variables["user"])</value>
+        </set-header>
+        <set-header name="Desenvol" exists-action="override">
+            <value>@(context.Variables.GetValueOrDefault<string>("is-dev"))</value>
+        </set-header>
+        <choose>
+            <when condition="@(context.Request.OriginalUrl.ToString().Contains("embeddings"))">
+                <include-fragment fragment-id="quota-update-embeddings-usuarios" />
+                <!--<include-fragment fragment-id="quota-update-embeddings-claude" />-->
+            </when>
+            <otherwise>
+                <include-fragment fragment-id="quota-update-completions-usuarios" />
+                <!--<include-fragment fragment-id="quota-update-completions-claude" />-->
+            </otherwise>
+        </choose>
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

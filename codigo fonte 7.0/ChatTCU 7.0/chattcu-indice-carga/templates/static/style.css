@@ -1,0 +1,86 @@
+body {
+    background: #f4f6f8;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 480px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 32px 24px 24px 24px;
+    text-align: center;
+}
+h1 {
+    color: #2d3a4b;
+    margin-bottom: 32px;
+}
+.btn {
+    background: #0078d4;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 14px 32px;
+    font-size: 1.1em;
+    margin: 12px 0;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn:hover {
+    background: #005fa3;
+}
+.tooltip-destaque {
+    color: #0078d4;
+    font-size: 1em;
+    margin-left: 12px;
+}
+.exec-bloco {
+    background: #f8fafc;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 24px 0 0 0;
+    padding: 24px 18px 18px 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.exec-bloco .btn {
+    margin-bottom: 10px;
+}
+.exec-bloco .tooltip-destaque {
+    margin-top: 4px;
+}
+
+
+.tooltip-multiline {
+    position: relative;
+    display: inline-block;
+}
+.tooltip-multiline .tooltiptext {
+    visibility: hidden;
+    width: 260px;
+    background-color: #222;
+    color: #e0e6ed;
+    text-align: left;
+    border-radius: 6px;
+    padding: 10px 14px;
+    position: absolute;
+    z-index: 1;
+    bottom: 120%;
+    left: 50%;
+    margin-left: -130px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 0.65em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    line-height: 1.5;
+    white-space: normal;
+    background: rgba(34,34,34,0.88);
+}
+.tooltip-multiline:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}

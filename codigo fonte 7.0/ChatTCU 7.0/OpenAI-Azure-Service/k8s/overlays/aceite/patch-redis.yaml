@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: redis-chattcu
+  namespace: openai-azure
+spec:
+  containers:
+    - name: redis
+      image: redis:latest
+      command:
+        - redis-server
+      args:
+        - --requirepass
+        - $(REDIS_PASSWORD)
+      env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: chattcu-aceite
+              key: REDIS_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-chattcu-svc
+  namespace: openai-azure
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8001
+      targetPort: 8001
+      name: ui

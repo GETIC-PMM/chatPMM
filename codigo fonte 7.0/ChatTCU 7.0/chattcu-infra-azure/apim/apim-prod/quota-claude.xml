@@ -1,0 +1,42 @@
+<!--
+    IMPORTANT:
+    - Policy fragment are included as-is whenever they are referenced.
+    - If using variables. Ensure they are setup before use.
+    - Copy and paste your code here or simply start coding
+-->
+<fragment>
+	<set-variable name="QuotaURL" value="@("{{QuotaQueryURL}}".Replace("{keyId}", "claude-aws-quota"))" />
+	<wait for="all">
+		<send-request mode="new" response-variable-name="varResponseBody" timeout="30" ignore-error="false">
+			<set-url>@(context.Variables.GetValueOrDefault<string>("QuotaURL"))</set-url>
+			<set-method>get</set-method>
+			<set-header name="x-functions-key" exists-action="override">
+				<value>{{QuotaQueryKey}}</value>
+			</set-header>
+		</send-request>
+	</wait>
+	<set-variable name="amountValueIsNull" value="@(((IResponse)context.Variables["varResponseBody"]).Body.As<JObject>()["Amount"])" />
+	<choose>
+		<when condition="@(string.IsNullOrEmpty(context.Variables.GetValueOrDefault<JValue>("amountValueIsNull").ToString()))">
+			<set-variable name="amountValue" value="@((double)(1))" />
+		</when>
+		<otherwise>
+			<set-variable name="amountValue" value="@((double)context.Variables.GetValueOrDefault<JValue>("amountValueIsNull"))" />
+		</otherwise>
+	</choose>
+	<choose>
+		<when condition="@(context.Variables.GetValueOrDefault<double>("amountValue") <= 0.00)">
+			<return-response>
+				<set-status code="429" reason="Too Many Requests" />
+				<set-header name="Content-Type" exists-action="override">
+					<value>application/json</value>
+				</set-header>
+				<set-body>@{
+                        return new JObject(
+                                new JProperty("statusCode", 429),
+                                new JProperty("message", "Global monthly spend amount reached!")
+                                ).ToString(); }</set-body>
+			</return-response>
+		</when>
+	</choose>
+</fragment>

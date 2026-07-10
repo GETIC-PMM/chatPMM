@@ -1,0 +1,41 @@
+// FormControlUnio - Componente para casos complexos com FormControl
+
+.tcu-form-control-mui {
+    .MuiSelect-select {
+        display: flex !important;
+        align-items: center !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    &.tcu-form-control-mui--small {
+        .MuiOutlinedInput-root {
+            height: 36px !important;
+
+            &:not(:hover):not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline {
+                border-color: var(--cor-cinza-400);
+            }
+        }
+    }
+    // Tamanho small - 36px altura, padding 10px vertical e 12px horizontal
+    &.tcu-form-control-mui--medium {
+        .MuiOutlinedInput-root {
+            height: 44px !important;
+
+            &:not(:hover):not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline {
+                border-color: var(--cor-cinza-400);
+            }
+        }
+    }
+
+    // Tamanho medium - 44px altura, padding 12px
+    &.tcu-form-control-mui--large {
+        .MuiOutlinedInput-root {
+            height: 52px !important;
+
+            &:not(:hover):not(.Mui-focused):not(.Mui-error) .MuiOutlinedInput-notchedOutline {
+                border-color: var(--cor-cinza-400);
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+# ============================================================================
+#  Dockerfile self-contained do backend ChatTCU (Prefeitura de Mossoró)
+#  - Não usa a imagem base privada do TCU (registry.rancher.tcu.gov.br).
+#  - Reconstrói o ambiente a partir de python:3.12-slim público, juntando o
+#    que estava no Dockerfile.base (Java + LibreOffice + poppler + ffmpeg).
+#  Build (no Mac, na raiz do projeto OpenAI-Azure-Service):
+#     docker build -f Dockerfile.mossoro -t chattcu-backend:1.0.0 .
+# ============================================================================
+
+# ---------- Stage 1: builder (instala as dependências Python via uv) ----------
+FROM python:3.12-slim-bookworm AS builder
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+ENV UV_LINK_MODE=copy
+ENV UV_COMPILE_BYTECODE=1
+
+WORKDIR /app
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    uv sync --frozen --no-install-project --no-dev --no-editable
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    --mount=type=bind,source=./src,target=./src \
+    uv sync --frozen --no-dev --no-editable
+
+# ---------- Stage 2: runtime ----------
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app
+
+# Dependências de sistema. LibreOffice instalado DIRETO do repositório do Debian
+# (o blob que o TCU usava saiu do ar). O pacote coloca o binário `soffice` em
+# /usr/bin, que é exatamente o que o backend chama no Linux (docx_to_pdf_converter.py).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+    poppler-utils \
+    ca-certificates \
+    libreoffice-writer \
+    libreoffice-calc \
+    default-jre-headless \
+    fonts-liberation \
+    libxslt1.1 \
+    ffmpeg \
+    libxinerama1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /app/.venv /app/.venv
+COPY ./resources/MODELO.docx /app/resources/MODELO.docx
+COPY ./src /app/src
+
+ENV PATH="/app/.venv/bin:$PATH"
+ENV REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+ENV SSL_CERT_DIR=/etc/ssl/certs
+
+EXPOSE 8000
+# fastapi run sobe na porta 8000 por padrão
+ENTRYPOINT ["fastapi", "run", "src/main.py"]

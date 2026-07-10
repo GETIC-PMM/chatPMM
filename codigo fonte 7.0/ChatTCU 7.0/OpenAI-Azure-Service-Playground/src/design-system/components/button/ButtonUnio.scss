@@ -1,0 +1,60 @@
+// Customização dos tamanhos dos botões Material-UI
+.tcu-button-mui {
+    // Estilos base para todos os botões
+    text-transform: none !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+
+    // Tamanho pequeno - 36px de altura
+    &--small {
+        height: 36px !important;
+        padding: 8px 12px !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+    }
+
+    // Tamanho médio - 44px de altura (padrão MUI customizado)
+    &--medium {
+        height: 44px !important;
+        padding: 12px 16px !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+    }
+
+    // Tamanho grande - 52px de altura
+    &--large {
+        height: 52px !important;
+        padding: 14px 16px !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+    }
+
+    // Customização específica para variant="outlined"
+    &.MuiButton-outlined {
+        border: 1.5px solid !important;
+
+        &:hover {
+            border-width: 1.5px !important;
+        }
+
+        // Ajustar padding para compensar a borda e manter o mesmo tamanho do contained
+        &.tcu-button-mui--small {
+            padding: 6.5px 10.5px !important;
+        }
+
+        &.tcu-button-mui--medium {
+            padding: 10.5px 14.5px !important;
+        }
+
+        &.tcu-button-mui--large {
+            padding: 14.5px 22.5px !important;
+        }
+    }
+
+    // Mantém todos os estilos originais do MUI para:
+    // - variant="contained" (padrão)
+    // - variant="outlined"
+    // - variant="text"
+    // - cores (primary, secondary, etc.)
+    // - estados (hover, focus, disabled)
+}

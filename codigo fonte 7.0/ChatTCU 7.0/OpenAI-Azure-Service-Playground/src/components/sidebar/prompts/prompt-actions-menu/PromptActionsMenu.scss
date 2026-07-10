@@ -1,0 +1,87 @@
+.prompt-actions {
+  &__limpar-conversa {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    .icon-star-filled {
+      font-size: 14px !important;
+      color: var(--cor-amarelo-300) !important;
+
+      .App-dark & {
+        color: #cecece !important;
+      }
+    }
+  }
+
+  &__texto {
+    font-size: 14px !important;
+  }
+
+  &__tres-pontos-upload {
+    font-size: 14px !important;
+    color: #b6b6b7;
+
+    &:hover {
+      color: #717172;
+    }
+
+    .App-dark & {
+      color: #cecece !important;
+    }
+  }
+
+  &__divider {
+    &--hidden {
+      display: none !important;
+    }
+  }
+}
+
+// Estilos para o properties dialog (migrados do PropertiesDialog.scss)
+.properties-dialog {
+  &__container {
+    position: relative !important;
+    display: flex;
+    padding: 24px;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 8px;
+    background: #f7f7f7;
+
+    .App-dark & {
+      background-color: #212428;
+      color: #c2c2c2;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__label {
+    color: #2d2d2f;
+    font-size: 14px;
+    font-weight: 600;
+
+    .App-dark & {
+      color: #fff !important;
+    }
+  }
+
+  &__value {
+    color: #333;
+    font-size: 14px;
+    padding: 8px;
+    border-radius: 4px;
+    background: #fff;
+    word-break: break-word;
+
+    .App-dark & {
+      background-color: #2a2d31;
+      color: #c2c2c2;
+    }
+  }
+}

@@ -1,0 +1,233 @@
+// Chip input de arquivos
+@use "../sass/mixins" as *;
+
+.input-file {
+    &__container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 100%;
+
+        overflow-y: auto;
+        max-height: 150px;
+
+        padding: 0.5rem 1rem;
+        transition: all 0.3s ease;
+
+        @include barra-de-rolagem;
+
+        &--expanded {
+            max-height: 300px;
+            padding: 1rem;
+        }
+
+        @media screen and (max-width: 670px) {
+            margin: 0;
+        }
+    }
+
+    &__clear-all-button {
+        color: #1a1a1a !important;
+
+        .App-dark & {
+            color: #cecece !important;
+        }
+    }
+
+    &__chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border: 1px solid #cfcfcf;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+
+        transition:
+            background 0.15s ease,
+            border-color 0.15s ease,
+            transform 0.1s ease;
+
+        &:hover {
+            background: #f1f5f9;
+            border-color: var(--cor-texto-terciario);
+
+            .icon-pdf,
+            .icon-doc-word,
+            .icon-xls-excel,
+            .icon-video,
+            .icon-link {
+                transform: scale(1.05);
+            }
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
+
+        /* ---------- ICONS ---------- */
+
+        .icon-pdf,
+        .icon-doc-word,
+        .icon-xls-excel,
+        .icon-video,
+        .icon-link {
+            width: 25px;
+            height: 25px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+
+        .icon-pdf {
+            background: #dc262619;
+            color: #dc2626;
+        }
+
+        .icon-doc-word {
+            background: #2b579a19;
+            color: #2b579a;
+        }
+
+        .icon-xls-excel {
+            background: #21734619;
+            color: #217346;
+        }
+
+        .icon-video {
+            background: #9333ea19;
+            color: #9333ea;
+        }
+
+        .icon-link {
+            background: #0891b219;
+            color: #0891b2;
+        }
+
+        /* ---------- DARK MODE ---------- */
+
+        .App-dark & {
+            color: #cecece;
+            border: 1px solid #3d4953;
+            background: #212121;
+
+            &:hover {
+                background: #2a2a2a;
+                border-color: #4b5563;
+            }
+
+            .icon-pdf {
+                background: #dc262640;
+                color: #ef4444;
+            }
+
+            .icon-doc-word {
+                background: #2b579a40;
+                color: #60a5fa;
+            }
+
+            .icon-xls-excel {
+                background: #21734640;
+                color: #4ade80;
+            }
+
+            .icon-video {
+                background: #9333ea40;
+                color: #c084fc;
+            }
+
+            .icon-link {
+                background: #0891b240;
+                color: #22d3ee;
+            }
+        }
+
+        /* ---------- INFO ---------- */
+
+        &-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            min-width: 0; // importante para ellipsis funcionar
+        }
+
+        /* ---------- FOLDER NAME ---------- */
+
+        &-folder-name {
+            font-size: 10px;
+            color: #9ca3af;
+            font-weight: 400;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+
+            .App-dark & {
+                color: #7e848c !important;
+            }
+        }
+
+        /* ---------- FILE NAME ---------- */
+
+        &-name {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            font-size: 12px;
+            max-width: 220px;
+            color: var(--cor-texto-secundario);
+            font-weight: var(--fonte-peso-400);
+
+            .App-dark & {
+                color: #cecece !important;
+            }
+
+            @media screen and (max-width: 500px) {
+                max-width: 160px;
+            }
+
+            @media screen and (max-width: 360px) {
+                max-width: 120px;
+            }
+        }
+
+        /* ---------- DELETE BUTTON ---------- */
+
+        &-delete-button {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            border-radius: 6px;
+            color: #1a1a1a;
+
+            transition:
+                background 0.15s ease,
+                opacity 0.15s ease;
+
+            .icon-x {
+                font-size: 14px;
+            }
+
+            &:hover {
+                background: rgba(0, 0, 0, 0.06);
+            }
+
+            .App-dark & {
+                color: #cecece;
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.08);
+                }
+            }
+        }
+    }
+}

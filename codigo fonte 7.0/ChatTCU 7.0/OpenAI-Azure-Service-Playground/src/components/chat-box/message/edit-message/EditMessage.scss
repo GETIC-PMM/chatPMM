@@ -1,0 +1,85 @@
+@use "../../../sass/mixins" as *;
+
+.edit-message {
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1.5px solid #c4c4c4;
+    background-color: #f8f9fa;
+    padding: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+
+    .App-dark & {
+        background-color: #2a2a2a;
+        border-color: #c4c4c4;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    &__textfield {
+        width: 100%;
+
+        .MuiOutlinedInput-root {
+            background-color: #ffffff;
+            color: #212121;
+
+            fieldset {
+                border-color: #c4c4c4;
+            }
+
+            &:hover fieldset {
+                border-color: #1976d2;
+            }
+
+            &.Mui-focused fieldset {
+                border-color: #1976d2;
+            }
+
+            .App-dark & {
+                background-color: #1e1e1e;
+                color: #e3e3e3;
+
+                fieldset {
+                    border-color: #555555;
+                }
+
+                &:hover fieldset {
+                    border-color: #4460f1;
+                }
+
+                &.Mui-focused fieldset {
+                    border-color: #4460f1;
+                }
+
+                textarea {
+                    color: #e3e3e3;
+
+                    &::placeholder {
+                        color: #888888;
+                        opacity: 1;
+                    }
+                }
+            }
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+    }
+
+    &__buttons {
+        display: flex;
+        gap: 8px;
+    }
+
+    &__hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #6c757d;
+
+        .App-dark & {
+            color: #9e9e9e;
+        }
+    }
+}

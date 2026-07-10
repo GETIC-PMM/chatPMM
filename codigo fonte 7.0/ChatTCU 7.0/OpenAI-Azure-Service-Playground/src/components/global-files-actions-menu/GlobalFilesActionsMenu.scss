@@ -1,0 +1,113 @@
+.global-files-actions {
+    display: flex;
+    align-items: center;
+
+    &__button {
+        font-size: 14px !important;
+        color: #444746;
+
+        &:hover:not(:disabled) {
+            color: #717172;
+            background-color: rgba(0, 0, 0, 0.04);
+        }
+
+        &:disabled {
+            opacity: 0.3 !important;
+            cursor: not-allowed !important;
+            pointer-events: none !important;
+
+            & span {
+                opacity: 0.3 !important;
+                color: #999 !important;
+            }
+        }
+
+        .App-dark & {
+            color: #cecece !important;
+
+            &:hover:not(:disabled) {
+                background-color: rgba(255, 255, 255, 0.08);
+            }
+
+            &:disabled {
+                opacity: 0.3 !important;
+
+                & span {
+                    opacity: 0.3 !important;
+                    color: #666 !important;
+                }
+            }
+        }
+    }
+
+    &__menu {
+        .MuiPaper-root {
+            border-radius: 8px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    &__delete-item {
+        padding: 8px 16px;
+
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+
+            .App-dark & {
+                background-color: rgba(255, 255, 255, 0.08);
+            }
+        }
+    }
+
+    &__menu-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        & span {
+            &::before {
+                .App-dark & {
+                    color: #cecece !important;
+                }
+            }
+        }
+    }
+
+    &__text {
+        font-size: 14px !important;
+        color: #444746;
+
+        .App-dark & {
+            color: #cecece !important;
+        }
+    }
+
+    .icon-trash {
+        font-size: 18px;
+        color: #444746;
+
+        .App-dark & {
+            color: #cecece !important;
+        }
+    }
+    &__move-item {
+        padding: 8px 16px;
+
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+
+            .App-dark & {
+                background-color: rgba(255, 255, 255, 0.08);
+            }
+        }
+    }
+
+    .icon-drag {
+        font-size: 18px;
+        color: #444746;
+
+        .App-dark & {
+            color: #cecece !important;
+        }
+    }
+}

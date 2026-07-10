@@ -1,0 +1,36 @@
+.citation-button {
+    &__box-referencia {
+        max-width: 500px;
+        display: inline;
+        margin: 0 10px 0 0px;
+        cursor: pointer;
+        position: relative;
+        left: 0.5rem;
+    }
+
+    &__referencia {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        vertical-align: top !important;
+        top: -1px !important;
+        min-width: 16px !important;
+        height: 16px !important;
+        width: 16px !important;
+        background-color: #f1f3fa !important;
+        color: #4460f1 !important;
+        font-weight: 500 !important;
+        font-size: var(--fonte-tamanho-12) !important;
+        border-radius: 4px !important;
+
+        &.toggled {
+            background-color: #4460f1 !important;
+            color: #fff !important;
+        }
+
+        .App-dark & {
+            background-color: #293144 !important;
+            color: #88a6ff !important;
+        }
+    }
+}

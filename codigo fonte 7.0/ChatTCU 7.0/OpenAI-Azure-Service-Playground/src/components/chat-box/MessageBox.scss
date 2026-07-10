@@ -1,0 +1,70 @@
+@use "../sass/mixins" as *;
+
+.message-box {
+    &__scroll {
+        height: 100%;
+        overflow-y: auto;
+        width: 100%;
+        @include barra-de-rolagem;
+    }
+
+    &__container {
+        padding: 1rem;
+        margin: 0 auto;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        max-width: 850px;
+        transition: max-width 0.3s ease;
+
+        // Quando há mensagem em edição, expande o container
+        &:has(.message--editing) {
+            max-width: 1400px;
+        }
+
+        @media screen and (max-width: 900px) {
+            padding-bottom: 0px;
+        }
+
+        @media screen and (max-width: 512px) {
+            padding: 24px 12px;
+        }
+
+        @media (min-width: 1024px) and (max-width: 1366px) {
+            max-width: 680px;
+            
+            &:has(.message--editing) {
+                max-width: 1000px;
+            }
+        }
+    }
+
+    &__selects-box {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__selects {
+        display: flex;
+        justify-self: flex-end;
+    }
+
+    &__botao-rolagem {
+        background-color: #f6f7fe !important;
+        color: #4460f1 !important;
+        box-shadow: none !important;
+
+        .icon-arrow-down {
+            font-size: 20px;
+        }
+
+        &.oculto {
+            display: none;
+        }
+        .App-dark & {
+            background-color: #2a485b !important;
+            color: #cecece !important;
+        }
+    }
+}

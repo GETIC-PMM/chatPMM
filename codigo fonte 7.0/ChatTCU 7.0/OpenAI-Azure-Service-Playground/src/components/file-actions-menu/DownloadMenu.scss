@@ -1,0 +1,16 @@
+.download-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    &__content {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        width: 100%;
+    }
+
+    &__label {
+        font-size: 14px !important;
+    }
+}

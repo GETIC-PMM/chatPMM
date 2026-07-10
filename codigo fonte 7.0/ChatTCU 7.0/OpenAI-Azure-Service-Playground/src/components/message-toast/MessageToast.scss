@@ -1,0 +1,81 @@
+.mensagem {
+    &__container {
+        display: flex;
+        align-items: center;
+        font-size: 0.875rem !important;
+        padding: 0 12px !important;
+        margin-top: 50px;
+
+        .MuiAlert-action {
+            padding: 0px;
+            display: flex;
+            align-items: center;
+
+            .MuiIconButton-root {
+                margin-left: 4px;
+                color: inherit;
+
+                .icon-x {
+                    display: flex;
+                    font-size: 16px;
+                    color: inherit;
+                }
+            }
+        }
+    }
+
+    &__erro {
+        color: var(--cor-vermelho-500) !important;
+        border: 1px solid var(--cor-vermelho-500);
+        margin-bottom: 60px;
+        background-color: #feeceb !important;
+        font-weight: 400 !important;
+        text-align: left !important;
+
+        & .icon-alert-circle {
+            font-size: 18px;
+        }
+    }
+
+    &__sucesso {
+        color: var(--cor-verde-500) !important;
+        border: 1px solid var(--cor-verde-500);
+        background-color: #edf7ed !important;
+        font-weight: 400 !important;
+        text-align: left !important;
+
+        & .icon-ok-chek-circle {
+            font-size: 18px;
+        }
+    }
+
+    &__info {
+        color: var(--cor-azul-500) !important;
+        border: 1px solid var(--cor-azul-500);
+        background-color: #e9f4fe !important;
+        font-weight: 400 !important;
+        text-align: left !important;
+
+        & .icon-info {
+            font-size: 18px;
+        }
+    }
+
+    &__warning {
+        color: var(--cor-amarelo-500) !important;
+        border: 1px solid var(--cor-amarelo-500);
+        background-color: #fff5e5 !important;
+        font-weight: 400 !important;
+        text-align: left !important;// Alinha o texto à esquerda
+
+        & .icon-alert-triangle {
+            font-size: 18px;
+        }
+
+        .MuiSvgIcon-root {
+            .App-dark & {
+                color: #663d00 !important;
+            }
+        }
+    }
+}

@@ -1,0 +1,109 @@
+.prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  .icon-edit,
+  .icon-clone,
+  .icon-star {
+    font-size: var(--fonte-tamanho-16) !important;
+    color: var(--cor-cinza-600) !important;
+
+    .App-dark & {
+      color: #cecece;
+    }
+  }
+
+  .icon-copy {
+    font-size: var(--fonte-tamanho-18);
+
+    .App-dark & {
+      color: #cecece;
+    }
+  }
+
+  .icon-star-filled {
+    font-size: var(--fonte-tamanho-16);
+    color: var(--cor-amarelo-300) !important;
+
+    .App-dark & {
+      color: #cecece !important;
+    }
+  }
+
+  .icon-check {
+    font-size: var(--fonte-tamanho-18) !important;
+    color: var(--cor-verde-400);
+
+    .App-dark & {
+      color: var(--cor-verde-400) !important;
+    }
+  }
+
+  // ✅ Animação simples: só o bounce do botão
+  .MuiIconButton-root {
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+
+      .App-dark & {
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    // Estado "copiado" - só bounce, sem background
+    &.copied {
+      animation: copyBounce 1s ease-out forwards;
+
+      .icon-check {
+        animation: checkAppear 0.3s ease-out;
+      }
+    }
+  }
+}
+
+// ✅ Animação simplificada: só o bounce
+@keyframes copyBounce {
+  0% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.15);
+  }
+  20% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Animação do ícone de check aparecendo
+@keyframes checkAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Acessibilidade: respeita preferência de animação reduzida
+@media (prefers-reduced-motion: reduce) {
+  .prompt-actions {
+    .MuiIconButton-root.copied {
+      animation: none;
+
+      .icon-check {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  }
+}

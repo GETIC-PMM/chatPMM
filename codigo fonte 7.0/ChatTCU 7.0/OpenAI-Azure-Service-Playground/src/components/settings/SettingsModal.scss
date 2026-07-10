@@ -1,0 +1,145 @@
+.settings-modal {
+    &__main {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+        height: 100%;
+
+        .App-dark & {
+            background: #2d2d2f;
+        }
+    }
+
+    &__paper {
+        @media screen and (max-width: 550px) {
+            width: calc(100% - 12px) !important;
+            margin: 12px !important;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex: 1;
+
+        @media screen and (max-width: 550px) {
+            flex-direction: column;
+        }
+
+        .App-dark & {
+            background: #2d2d2f;
+        }
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .icon-x {
+            font-size: 16px;
+
+            @media screen and (max-width: 550px) {
+                display: none;
+            }
+        }
+    }
+
+    &__section-title {
+        font-size: var(--fonte-tamanho-20) !important;
+        font-weight: var(--fonte-peso-600) !important;
+
+        @media screen and (max-width: 550px) {
+            font-size: var(--fonte-tamanho-12) !important;
+        }
+
+        .App-dark & {
+            color: #ffffff !important;
+        }
+    }
+
+    &__content {
+        padding: 0 !important;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    &__nav {
+        @media screen and (max-width: 550px) {
+            display: flex;
+            flex-direction: row;
+        }
+        &-icon {
+            min-width: 0 !important;
+
+            .icon-sliders {
+                font-size: 20px;
+                font-weight: 500;
+            }
+
+            .icon-theme-config {
+                font-size: 20px;
+                font-weight: 600;
+                color: #49494b !important;
+
+                .App-dark & {
+                color: #fff !important;
+            }
+            }
+        }
+
+        &-item {
+            display: flex;
+            gap: 8px;
+
+            @media screen and (max-width: 550px) {
+                padding: 8px 12px !important;
+            }
+
+            &--active {
+                border-radius: 8px !important;
+            }
+        }
+
+        &-text {
+            & .MuiTypography-root {
+                font-weight: var(--fonte-peso-500) !important;
+                white-space: nowrap !important;
+            }
+        }
+    }
+
+    &__sidebar-title {
+        display: flex;
+        justify-content: space-between !important;
+        align-items: center;
+    }
+
+    &__sidebar {
+        width: 225px;
+        background: #eceffe;
+        padding: 24px 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        & .icon-x {
+            font-size: 16px;
+
+            @media screen and (min-width: 550px) {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 550px) {
+            width: 100%;
+        }
+
+        .App-dark & {
+            background: #49494b;
+        }
+    }
+}

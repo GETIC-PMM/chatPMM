@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openai-azure-backend-deploy
+  namespace: openai-azure
+spec:
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: openai-azure
+      tier: backend
+      team: sesin
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: openai-azure
+        tier: backend
+        team: sesin
+    spec:
+      containers:
+        - name: openai-azure-backend
+          image: registry.rancher.tcu.gov.br/aplicacoes/openai-azure-backend:${GIT_HASH}
+          resources:
+            requests:
+              cpu: 50m
+            limits:
+              cpu: 1000m
+          livenessProbe:
+            httpGet:
+              path: /api/health/check
+              port: app-port
+            initialDelaySeconds: 20
+            failureThreshold: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /api/health/check
+              port: app-port
+            initialDelaySeconds: 20
+            failureThreshold: 5
+            periodSeconds: 10
+            timeoutSeconds: 1
+          env:
+            - name: GET_HOSTS_FROM
+              value: dns
+            - name: REQUESTS_CA_BUNDLE
+              value: /etc/ssl/certs/ca-certificates.crt
+            - name: SSL_CERT_DIR
+              value: /etc/ssl/certs
+            - name: LANGFUSE_HOST
+              value: http://langfuse-web:3000
+            - name: OTEL_PYTHON_FASTAPI_EXCLUDED_URLS
+              value: "api/health/.*"
+          ports:
+            - name: app-port
+              containerPort: 8000

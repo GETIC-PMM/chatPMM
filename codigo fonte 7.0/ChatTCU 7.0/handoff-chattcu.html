@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ChatTCU — Deploy na Prefeitura de Mossoró (Handoff)</title>
+<style>
+  @page { margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1a1a1a; line-height: 1.5; font-size: 12px; }
+  h1 { font-size: 24px; border-bottom: 3px solid #2563eb; padding-bottom: 8px; margin-top: 0; }
+  h2 { font-size: 17px; color: #1d4ed8; margin-top: 26px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 14px; color: #334155; margin-top: 18px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 11px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 6px; overflow-x: auto; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 10.5px; line-height: 1.45; white-space: pre-wrap; word-break: break-all; }
+  pre code { background: none; color: inherit; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 11px; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; }
+  .lead { color: #475569; font-size: 13px; }
+  .box { border-left: 4px solid #2563eb; background: #f8fafc; padding: 8px 12px; margin: 10px 0; border-radius: 0 4px 4px 0; }
+  .warn { border-left-color: #d97706; background: #fffbeb; }
+  .ok { border-left-color: #16a34a; background: #f0fdf4; }
+  .danger { border-left-color: #dc2626; background: #fef2f2; }
+  .pill { display: inline-block; background: #dbeafe; color: #1e40af; padding: 1px 8px; border-radius: 10px; font-size: 10px; font-weight: 600; }
+  .done { background: #dcfce7; color: #166534; }
+  .pending { background: #fef9c3; color: #854d0e; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .mono { font-family: "SF Mono", Menlo, monospace; font-size: 10.5px; }
+  .small { font-size: 10px; color: #64748b; }
+  hr { border: none; border-top: 1px solid #e2e8f0; margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<h1>ChatTCU — Deploy na Prefeitura de Mossoró</h1>
+<p class="lead">Documento de handoff. Registra tudo que foi feito para portar o ChatTCU (originalmente do TCU) para a infraestrutura da Prefeitura de Mossoró: infra Azure própria, backend em Kubernetes (RKE2) e ajustes de código. Gerado em 2026-07-03.</p>
+
+<div class="box warn">
+<strong>Estado atual:</strong> Front <span class="pill done">no ar</span> · Infra Azure <span class="pill done">criada</span> · Backend <span class="pill done">rodando no cluster</span> · Auth Entra ID <span class="pill done">resolvido</span> · Envio de mensagem <span class="pill pending">em ajuste (rebuild pendente)</span> · Carga das bases <span class="pill pending">pendente</span>.
+</div>
+
+<h2>1. Arquitetura — os 4 componentes</h2>
+<table>
+<tr><th>Repositório</th><th>Papel</th><th>Stack</th></tr>
+<tr><td><code>OpenAI-Azure-Service</code></td><td>Backend (API do chat)</td><td>Python / FastAPI</td></tr>
+<tr><td><code>OpenAI-Azure-Service-Playground</code></td><td>Frontend (interface web)</td><td>React + Vite + Nginx</td></tr>
+<tr><td><code>chattcu-indice-carga</code></td><td>Pipeline de ingestão (a "carga") — popula os índices de busca</td><td>Python / FastAPI</td></tr>
+<tr><td><code>chattcu-infra-azure</code></td><td>Infra como código original do TCU (Bicep) — <em>não usada</em>; foi substituída pela <code>infra-enxuta</code></td><td>Bicep</td></tr>
+</table>
+<p><strong>Fluxo:</strong> usuário → Front (React) → Backend (FastAPI) → busca no <em>Azure AI Search</em> (RAG) + gera resposta no <em>Azure OpenAI</em>; histórico no <em>Cosmos DB</em>. A <em>carga</em> mantém o AI Search populado com normas/jurisprudência.</p>
+
+<h2>2. Infraestrutura Azure criada (pasta <code>infra-enxuta/</code>)</h2>
+<p>Bicep enxuto (sem private endpoints, locks, policies, VNet privada ou APIM do TCU; acesso público habilitado). Arquivos: <code>main.bicep</code>, <code>main.bicepparam</code>, <code>README.md</code>, <code>dados-deploy.md</code> (segredos — não comitar).</p>
+
+<h3>Contexto Azure</h3>
+<table>
+<tr><td>Subscription ID</td><td class="mono">1b07e401-59ae-4e11-a0bb-70c47493de98</td></tr>
+<tr><td>Tenant ID</td><td class="mono">be5b0aff-9b95-4525-a0c4-efb01e59e9dd (prefeiturademossoro.com.br)</td></tr>
+<tr><td>Resource Group</td><td class="mono">rg-chattcu</td></tr>
+<tr><td>Região</td><td class="mono">eastus</td></tr>
+</table>
+
+<h3>Recursos provisionados</h3>
+<table>
+<tr><th>Recurso</th><th>Nome</th><th>Endpoint</th></tr>
+<tr><td>Key Vault</td><td class="mono">kv-chattcu-dlnd5p</td><td class="mono">https://kv-chattcu-dlnd5p.vault.azure.net/</td></tr>
+<tr><td>Azure OpenAI</td><td class="mono">chattcu-openai-dlnd5pjqqtoey</td><td class="mono">https://chattcu-openai-dlnd5pjqqtoey.openai.azure.com/</td></tr>
+<tr><td>AI Search</td><td class="mono">srch-chattcu-dlnd5pjqqtoey</td><td class="mono">https://srch-chattcu-dlnd5pjqqtoey.search.windows.net</td></tr>
+<tr><td>Cosmos (MongoDB)</td><td class="mono">cosmos-chattcu-dlnd5pjqqtoey</td><td class="mono">…mongo.cosmos.azure.com:10255</td></tr>
+<tr><td>Storage</td><td class="mono">stchattcudlnd5pjq</td><td>container blob: <code>documentos</code></td></tr>
+<tr><td>Redis</td><td class="mono">redis-chattcu-dlnd5pjqqtoey</td><td class="mono">…redis.cache.windows.net:6380</td></tr>
+<tr><td>App Insights / Log Analytics</td><td class="mono">appi-chattcu / log-chattcu</td><td>—</td></tr>
+</table>
+
+<h3>Modelos Azure OpenAI (deployments)</h3>
+<table>
+<tr><th>Deployment</th><th>Modelo</th><th>Versão</th><th>SKU / quota</th></tr>
+<tr><td class="mono">gpt-5-mini</td><td>gpt-5-mini</td><td>2025-08-07</td><td>GlobalStandard (500)</td></tr>
+<tr><td class="mono">text-embedding-3-large</td><td>text-embedding-3-large</td><td>1</td><td>Standard (350)</td></tr>
+</table>
+<p class="small">Observação: gpt-4o e gpt-5.1 estavam <em>Deprecating</em> ou com quota 0 em eastus; gpt-5-mini foi o modelo de chat viável. O Key Vault já guarda todos os segredos (Cosmos, Search, OpenAI, Blob, App Insights) com os nomes que o backend lê.</p>
+
+<h2>3. App Registrations (Entra ID) e autenticação</h2>
+<table>
+<tr><th>App</th><th>Client ID</th></tr>
+<tr><td>chattcu-browser (front)</td><td class="mono">f53db3dd-e263-4730-a25c-3f61d1963638</td></tr>
+<tr><td>chattcu-api (back)</td><td class="mono">227d78e7-d8ae-4dc5-82bb-65e66b7e46ff</td></tr>
+</table>
+<div class="box ok">
+<strong>Correção de auth aplicada:</strong> no App <code>chattcu-api</code> → Manifest → <code>accessTokenAcceptedVersion: 2</code>. Isso faz o token vir como <strong>v2</strong> com <code>aud = GUID</code> (227d78e7…), que casa com a config do backend. Sem isso, o token vinha como v1 (<code>aud = api://…</code>) e dava 401.
+</div>
+
+<h3>Service Principal (backend lê o Key Vault dentro do cluster)</h3>
+<p>App <code>chattcu-backend-sp</code>, com role <strong>Key Vault Secrets User</strong> em <code>kv-chattcu-dlnd5p</code>. Injetado no pod como variáveis <code>AZURE_CLIENT_ID/SECRET/TENANT_ID</code> (secret <code>chattcu-azure-sp</code>).</p>
+<table>
+<tr><td>AZURE_CLIENT_ID</td><td class="mono">ecf1c399-142e-48a9-adcb-cf99b029adc7</td></tr>
+<tr><td>AZURE_TENANT_ID</td><td class="mono">be5b0aff-9b95-4525-a0c4-efb01e59e9dd</td></tr>
+<tr><td>AZURE_CLIENT_SECRET</td><td class="mono">(no arquivo dados-deploy.md / secret do cluster)</td></tr>
+</table>
+
+<h2>4. Cluster Kubernetes (RKE2)</h2>
+<table>
+<tr><th>Nó</th><th>IP</th><th>Papel</th></tr>
+<tr><td class="mono">k8s-master-01</td><td class="mono">172.16.10.156</td><td>control-plane, etcd</td></tr>
+<tr><td class="mono">k8s-worker-01</td><td class="mono">172.16.10.157</td><td>worker (roda o backend)</td></tr>
+</table>
+<ul>
+<li>Distribuição: <strong>RKE2</strong> (containerd). Namespace: <code>openai-azure</code> (o front já vivia nele).</li>
+<li>Sem registry: imagem buildada no Mac → <code>docker save</code> → <code>scp</code> → import no containerd do worker.</li>
+<li><code>ctr</code> do RKE2: <code>/var/lib/rancher/rke2/bin/ctr</code>, socket <code>/run/k3s/containerd/containerd.sock</code>, namespace <code>k8s.io</code>.</li>
+<li>TLS: terminado num <strong>proxy reverso nginx externo</strong> (fora do cluster), via Certbot. Ingress interno é HTTP (porta 80), classe <code>nginx</code>.</li>
+<li>Hosts: front <code>chattcu.mossoro.rn.gov.br</code> · backend <code>api.chattcu.mossoro.rn.gov.br</code>.</li>
+</ul>
+
+<h2>5. Arquivos criados para o deploy do backend</h2>
+<table>
+<tr><th>Arquivo</th><th>O que é</th></tr>
+<tr><td class="mono">OpenAI-Azure-Service/Dockerfile.mossoro</td><td>Imagem self-contained (sem base privada do TCU). LibreOffice via apt do Debian (o blob do TCU saiu do ar). Também existe <code>Dockerfile.mossoro.lite</code> (sem LibreOffice, ~300MB).</td></tr>
+<tr><td class="mono">OpenAI-Azure-Service/.env.local</td><td>Config + auth do backend (vira o secret <code>chattcu-backend-env</code>). NÃO comitar.</td></tr>
+<tr><td class="mono">OpenAI-Azure-Service/k8s-mossoro/</td><td><code>deployment.yaml</code>, <code>service.yaml</code>, <code>ingress.yaml</code>, <code>README.md</code>.</td></tr>
+</table>
+<p>Detalhes do deployment: imagem <code>docker.io/library/chattcu-backend:1.0.0</code> com <code>imagePullPolicy: Never</code>, <code>nodeSelector: k8s-worker-01</code>, <code>envFrom</code> dos secrets <code>chattcu-backend-env</code> e <code>chattcu-azure-sp</code>, health em <code>/api/health/check</code>.</p>
+
+<h2>6. Alterações de código feitas no backend</h2>
+<p>Ajustes para funcionar fora do ambiente do TCU (sem SIGA, com token v2 e front mandando campos nulos):</p>
+<table>
+<tr><th>Arquivo</th><th>Mudança</th><th>Motivo</th></tr>
+<tr><td class="mono">src/infrastructure/security_tokens.py</td><td>Campos <code>siga_*</code> (codigo_usuario, nome, codigo_lotacao, lotacao, nome_lotacao_completo, login) → <code>Optional</code> com <code>default=""</code> e aliases para claims padrão do Entra ID (<code>oid, sub, name, preferred_username, upn</code>).</td><td>Sem SIGA, esses campos não existem no token. Antes: 401 (ValidationError).</td></tr>
+<tr><td class="mono">src/domain/mensagem.py</td><td><code>chat_id: str = None</code> → <code>Optional[str]</code>; <code>feedback: Feedback = None</code> → <code>Optional[Feedback]</code>.</td><td>Front envia <code>null</code> ao iniciar chat novo.</td></tr>
+<tr><td class="mono">src/domain/chat.py</td><td><code>id: str = None</code> → <code>Optional[str]</code>.</td><td>Idem (chat novo sem id).</td></tr>
+</table>
+
+<h2>7. Modelos LLM no Cosmos</h2>
+<p>As migrations do backend inserem 33 modelos com <code>deployment_name</code> do TCU (inexistentes na nossa conta). Foi rodado (via <code>kubectl exec</code> no pod) um update no Cosmos: desativou todos e deixou <strong>1 ativo</strong> — <code>model_key: gpt-5.2-instant</code> apontando para <code>deployment_name: gpt-5-mini</code>, <code>fornecedora: AZURE</code>, com reasoning/web_search desligados.</p>
+<div class="box">
+<span class="small">O sincronizador só LÊ do Cosmos para a memória (não sobrescreve), então a edição persiste após restart. Comando usado:</span>
+<pre><code>kubectl -n openai-azure exec -it deploy/chattcu-backend -- python -c '
+from src.conf.env import get_configs
+from pymongo import MongoClient
+c = get_configs()
+col = MongoClient(c.AZURE_COSMOS_CONNECT_STR.get_secret_value())["chattcu"]["modelos_llm"]
+col.update_many({}, {"$set": {"disponivel": False, "ativo": False}})
+col.update_one({"model_key": "gpt-5.2-instant"}, {"$set": {
+    "disponivel": True, "ativo": True, "deployment_name": "gpt-5-mini",
+    "fornecedora": "AZURE", "reasoning_support": False,
+    "output_reasoning": False, "web_search_support": False}})
+'</code></pre>
+</div>
+
+<h2>8. Próximos passos (onde paramos)</h2>
+<ol>
+<li><span class="pill pending">EM ANDAMENTO</span> <strong>Rebuild pendente:</strong> foram feitas as 3 correções de código (item 6). Falta rebuildar a imagem, reimportar no worker e reiniciar. Ao mandar mensagem no front, o próximo erro esperado é a comunicação com o <code>gpt-5-mini</code> (ex.: API version / deployment). Ajustar o campo <code>version</code> do modelo no Cosmos se necessário.</li>
+<li><span class="pill pending">PENDENTE</span> <strong>Carga das bases de conhecimento</strong> (repo <code>chattcu-indice-carga</code>): rodar só os scripts <em>abertos</em> — <code>normas</code> e <code>jurisprudencia_selecionada</code> (dados públicos do TCU). Os scripts <code>agp_*</code> e <code>perfis_*</code> dependem de sistemas internos do TCU e NÃO funcionam fora dele. Env da carga: <code>PROFILE=local</code>, <code>ENDPOINT</code>=OpenAI, <code>SEARCHSERVICE_DEV=srch-chattcu-dlnd5pjqqtoey</code>, <code>AZURE_COSMOS_CONNECT_STR</code>, <code>API_VERSION=2023-12-01-preview</code>. Requer roles AAD (Search Index Data Contributor, Cognitive Services OpenAI User) para o principal que roda a carga.</li>
+<li><span class="pill pending">OPCIONAL</span> Desligar o exporter de telemetria (Langfuse/OpenTelemetry) que gera ruído <code>Failed to export span batch code: 401</code> nos logs (inofensivo).</li>
+</ol>
+
+<h2>9. Ciclo de rebuild/redeploy do backend (referência)</h2>
+<p><strong>No Mac</strong> (raiz do <code>OpenAI-Azure-Service</code>):</p>
+<pre><code>docker build --platform linux/amd64 --provenance=false --sbom=false \
+  -f Dockerfile.mossoro -t chattcu-backend:1.0.0 .
+docker save chattcu-backend:1.0.0 | gzip > chattcu-backend-1.0.0.tar.gz
+scp chattcu-backend-1.0.0.tar.gz direti@172.16.10.157:/tmp/</code></pre>
+<p><strong>No worker</strong> (172.16.10.157):</p>
+<pre><code>CTR="sudo /var/lib/rancher/rke2/bin/ctr -a /run/k3s/containerd/containerd.sock -n k8s.io"
+gunzip -c /tmp/chattcu-backend-1.0.0.tar.gz | $CTR images import -</code></pre>
+<p><strong>No master</strong> (172.16.10.156):</p>
+<pre><code>kubectl -n openai-azure rollout restart deploy/chattcu-backend
+kubectl -n openai-azure get pods -w
+kubectl -n openai-azure logs -f deploy/chattcu-backend</code></pre>
+
+<div class="box danger">
+<strong>Notas importantes de build:</strong>
+<ul>
+<li><code>--provenance=false --sbom=false</code> é obrigatório: sem isso o <code>docker save</code> gera um <em>OCI image index</em> multi-plataforma, e o containerd do RKE2 dá <code>ErrImageNeverPull</code> (precisa ser <em>manifest</em> único).</li>
+<li><code>--platform linux/amd64</code>: o Mac (Apple Silicon) builda arm64 por padrão; os nós são x86_64.</li>
+<li>Reusar a tag <code>1.0.0</code> sobrescreve a imagem no containerd; o <code>rollout restart</code> pega a nova.</li>
+</ul>
+</div>
+
+<h2>10. Comandos de diagnóstico úteis</h2>
+<pre><code># Segredos no Key Vault
+az keyvault secret list --vault-name kv-chattcu-dlnd5p --query "[].name" -o table
+az keyvault secret show --vault-name kv-chattcu-dlnd5p --name AZURE-COSMOS-CONNECT-STR --query value -o tsv
+
+# Pods / logs
+kubectl -n openai-azure get pods -o wide
+kubectl -n openai-azure logs -f deploy/chattcu-backend
+
+# Health check (via cluster e via HTTPS público)
+kubectl -n openai-azure run curltest --rm -it --image=curlimages/curl --restart=Never -- \
+  curl -s http://chattcu-backend-svc.openai-azure:8000/api/health/check
+curl https://api.chattcu.mossoro.rn.gov.br/api/health/check
+
+# Imagens no containerd do worker
+sudo /var/lib/rancher/rke2/bin/ctr -a /run/k3s/containerd/containerd.sock -n k8s.io images ls | grep chattcu</code></pre>
+
+<p class="small" style="margin-top:24px; border-top:1px solid #e2e8f0; padding-top:10px;">Handoff gerado para continuidade do trabalho. Arquivos de referência do projeto: <code>infra-enxuta/dados-deploy.md</code> (segredos), <code>infra-enxuta/README.md</code>, <code>OpenAI-Azure-Service/k8s-mossoro/README.md</code>.</p>
+
+</body>
+</html>

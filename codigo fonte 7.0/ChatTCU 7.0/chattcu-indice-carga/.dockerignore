@@ -1,0 +1,26 @@
+__pycache__/
+venv/
+.git/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.vscode/
+.DS_Store
+logs/
+flask_session/
+.env
+.env.*
+variables.sh
+dist/
+build/
+*.egg-info/
+*.sqlite3
+*.db
+*.log
+*.zip
+kubernetes/
+# Ignore Teste local
+Dockerfile.dev.min
+Dockerfile.dev.local
+requirements_test_min.txt

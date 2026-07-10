@@ -1,0 +1,124 @@
+// Customização do Toggle (Switch) Material-UI
+.tcu-toggle-mui {
+    // Estilos base para todos os toggles
+    &.MuiSwitch-root {
+        width: 42px;
+        height: 24px;
+        padding: 0;
+        margin: 12px;
+
+        .MuiSwitch-switchBase {
+            padding: 2px;
+            transition-duration: 300ms;
+
+            &.Mui-checked {
+                transform: translateX(18px);
+
+                & + .MuiSwitch-track {
+                    opacity: 1;
+                    border: 0;
+                    background-color: var(--mui-palette-primary-main, #1976d2);
+                }
+
+                // Força a bolinha a ficar branca quando ativo
+                .MuiSwitch-thumb {
+                    background-color: #ffffff;
+                }
+
+                &.Mui-disabled + .MuiSwitch-track {
+                    opacity: 0.5;
+                }
+            }
+
+            &.Mui-disabled .MuiSwitch-thumb {
+                opacity: 0.5;
+            }
+
+            &.Mui-disabled + .MuiSwitch-track {
+                opacity: 0.3;
+            }
+        }
+
+        .MuiSwitch-thumb {
+            box-sizing: border-box;
+            width: 20px;
+            height: 20px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .MuiSwitch-track {
+            border-radius: 12px;
+            background-color: rgba(0, 0, 0, 0.25);
+            opacity: 1;
+            transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    }
+
+    // Tamanho pequeno - 32px de largura
+    &--small {
+        &.MuiSwitch-root {
+            width: 32px;
+            height: 18px;
+
+            .MuiSwitch-switchBase {
+                padding: 1.5px;
+
+                &.Mui-checked {
+                    transform: translateX(14px);
+                }
+            }
+
+            .MuiSwitch-thumb {
+                width: 15px;
+                height: 15px;
+            }
+
+            .MuiSwitch-track {
+                border-radius: 9px;
+            }
+        }
+    }
+
+    // Tamanho grande - 56px de largura
+    &--large {
+        &.MuiSwitch-root {
+            width: 56px;
+            height: 30px;
+
+            .MuiSwitch-switchBase {
+                padding: 3px;
+
+                &.Mui-checked {
+                    transform: translateX(26px);
+                }
+            }
+
+            .MuiSwitch-thumb {
+                width: 24px;
+                height: 24px;
+            }
+
+            .MuiSwitch-track {
+                border-radius: 15px;
+            }
+        }
+    }
+}
+
+// Wrapper para quando tiver label
+.tcu-toggle-wrapper {
+    margin: 0;
+
+    .MuiFormControlLabel-label {
+        font-size: 14px;
+        font-weight: 400;
+        user-select: none;
+    }
+
+    &--disabled {
+        .MuiFormControlLabel-label {
+            opacity: 0.5;
+        }
+    }
+}

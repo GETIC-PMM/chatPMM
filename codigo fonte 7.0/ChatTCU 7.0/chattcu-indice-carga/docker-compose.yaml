@@ -1,0 +1,12 @@
+services:
+  chattcu-indice-carga:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev.local
+      # dockerfile: Dockerfile.dev.min
+    container_name: chattcu-indice-carga
+    ports:
+      - "8400:8400"
+    volumes:
+      - ~/.azure:/root/.azure
+      - ./src:/app/src
